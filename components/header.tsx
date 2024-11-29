@@ -1,8 +1,13 @@
-import {  LogInIcon, LogOutIcon } from "lucide-react";
+"use client"
+import { LogInIcon, LogOutIcon } from "lucide-react";
 import { Button } from "./ui/button";
 import { Card } from "./ui/card";
+import { usePathname } from 'next/navigation'
 
 export function Header() {
+    const path = usePathname()
+
+    if (path !== '/') return null
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
@@ -16,7 +21,7 @@ export function Header() {
                 </h1>
 
                 <Button size="icon" variant="secondary" className="text-primary">
-                    <LogInIcon/>
+                    <LogInIcon />
                 </Button>
                 {/* 
             {status === 'unauthenticated' && (

@@ -8,12 +8,11 @@ import { ArrowDown } from "lucide-react";
 export function ProductItem() {
 
     return (
-        <Link href={`/`} className="h-full min-h-[236px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px]">
+        <Link href={`/product`} className="h-full min-h-[236px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px]">
             <Card className="overflow-hidden border-none relative">
                 <Badge className="absolute left-2 top-2 h-[22px] w-14" >
                     <ArrowDown size={16}/>
-                    <span>
-                        
+                    <span>     
                         10%
                     </span>
                 </Badge>
