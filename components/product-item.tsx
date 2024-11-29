@@ -10,8 +10,8 @@ export function ProductItem() {
     return (
         <Link href={`/product`} className="h-full min-h-[236px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px]">
             <Card className="overflow-hidden border-none relative">
-                <Badge className="absolute left-2 top-2 h-[22px] w-14" >
-                    <ArrowDown size={16}/>
+                <Badge className="absolute left-2 top-2 h-[22px] w-12 px-0 justify-center" >
+                    <ArrowDown size={12}/>
                     <span>     
                         10%
                     </span>
