@@ -6,7 +6,7 @@ export function Header() {
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
-            <div className="flex justify-between w-full max-w-[1080px] items-center px-4 py-3 mx-auto">
+            <div className="flex justify-between w-full max-w-screen-lg items-center px-5 py-3 mx-auto">
                 <h1 className='text-lg font-medium text-textColor-100 gap-2'>
                     Amazon
                     <span className='font-bold text-primary'>
@@ -15,7 +15,7 @@ export function Header() {
                     </span>
                 </h1>
 
-                <Button size="icon">
+                <Button size="icon" variant="secondary" className="text-primary">
                     <LogInIcon/>
                 </Button>
                 {/* 
