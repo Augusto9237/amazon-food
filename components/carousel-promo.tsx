@@ -35,8 +35,8 @@ export function CarouselPromo() {
           ))}
         </CarouselContent>
 
-        <CarouselPrevious className="max-lg:left-1" variant="ghost" />
-        <CarouselNext className="max-lg:right-1" variant="ghost" />
+        <CarouselPrevious className="left-1" variant="ghost" />
+        <CarouselNext className="right-1" variant="ghost" />
       </Carousel>
     </AspectRatio >
   )

@@ -1,6 +1,9 @@
 import { CarouselPromo } from "@/components/carousel-promo";
 import { CategoryItem } from "@/components/category-item";
 import { InputSearch } from "@/components/input-search";
+import { ProductItem } from "@/components/product-item";
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 
 export default function Home() {
@@ -16,8 +19,28 @@ export default function Home() {
         ))}
       </section>
 
-      <section className="w-full px-5">
+      <section className="w-full px-5 max-h-[138px] md:max-h-[388px]">
         <CarouselPromo />
+      </section>
+
+      <section className="w-full pl-5 space-y-4">
+        <div className='flex justify-between w-full items-center pr-5'>
+          <h1 className='text-textColor-100 font-semibold'>
+            Mais populares
+          </h1>
+
+          <Link href="/" className='text-primary hover:text-textColor-300 text-xs flex gap-1 items-center'>
+            <span>
+              Ver todos
+            </span>
+            <ChevronRight size={18} />
+          </Link>
+        </div>
+        <div className="flex w-full overflow-x-auto gap-4">
+          {Array.from({ length: 10 }).map((_, index) => (
+            <ProductItem key={index} />
+          ))}
+        </div>
       </section>
 
     </div>
