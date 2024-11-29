@@ -13,7 +13,7 @@ export default function Home() {
         <InputSearch />
       </section>
 
-      <section className="flex w-full overflow-x-auto pl-5 gap-3">
+      <section className="flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {Array.from({ length: 10 }).map((_, index) => (
           <CategoryItem key={index} />
         ))}
@@ -36,7 +36,7 @@ export default function Home() {
             <ChevronRight size={18} />
           </Link>
         </div>
-        <div className="flex w-full overflow-x-auto gap-4">
+        <div className="flex w-full overflow-x-auto gap-4 [&::-webkit-scrollbar]:hidden">
           {Array.from({ length: 10 }).map((_, index) => (
             <ProductItem key={index} />
           ))}
