@@ -8,7 +8,7 @@ import Link from "next/link";
 
 export default function Page() {
   return (
-    <div className="flex flex-col gap-5 w-full pt-20">
+    <div className="flex flex-col gap-5 w-full pt-20 h-screen">
       <section className="px-5">
         <InputSearch />
       </section>

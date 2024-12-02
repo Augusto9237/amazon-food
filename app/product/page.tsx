@@ -25,7 +25,7 @@ export default function ProductPage() {
 
 
     return (
-        <main className="relative">
+        <main className="relative min-h-screen pb-12">
             <div className="absolute top-5 left-5">
                 <ButtonBack />
             </div>

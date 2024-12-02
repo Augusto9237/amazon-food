@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import { Container } from "@/components/container";
 import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 
 
 const geistSans = localFont({
@@ -31,11 +32,11 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {}
         <Header />
         <Container>
           {children}
         </Container>
+        <Footer/>
       </body>
     </html>
   );
