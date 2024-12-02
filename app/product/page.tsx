@@ -26,17 +26,19 @@ export default function ProductPage() {
 
     return (
         <main className="relative">
-            <ButtonBack />
+            <div className="absolute top-5 left-5">
+                <ButtonBack />
+            </div>
             <img className="w-full h-full max-sm:min-h-[332px] max-sm:max-h-[332px] object-cover" src={product.image} alt={product.name} />
 
             <div className='flex flex-col flex-1 w-full p-5 gap-4'>
                 <div className="flex flex-col w-full">
                     <h2 className="text-xl text-primary font-semibold">{product.name}</h2>
-                    <span className="text-sm opacity-75">{product.subtitle}</span>
+                    <span className="text-sm">{product.subtitle}</span>
                 </div>
 
                 <div>
-                    <span className="text-textColor-100 font-semibold">
+                    <span className="text-secondary-foreground font-semibold">
                         Sobre
                     </span>
                     <p className="text-justify text-sm">
@@ -48,7 +50,7 @@ export default function ProductPage() {
 
                 <div className="flex flex-col flex-1 justify-end gap-4">
                     <div className="flex w-full justify-between items-center ">
-                        <span className="text-sm">
+                        <span className="text-sm text-secondary-foreground">
                             {/* Disponiveis: {productDetails.stock} */} Disponíveis: 5
                         </span>
                         {
@@ -65,7 +67,7 @@ export default function ProductPage() {
 
                             // ) :
                             //     (
-                            <h1 className="text-textColor-100 text-xl font-semibold">
+                            <h1 className="text-secondary-foreground text-xl font-semibold">
                                 {formaterCurrency(Number(product.price))}
                             </h1>
                             // )

@@ -15,7 +15,7 @@ export function Ingredients({ingredients}: IngredientsProps) {
         <Accordion type="single" collapsible>
             <AccordionItem value="item-1">
                 <AccordionTrigger>
-                    <span className="text-base font-semibold decoration-transparent">
+                    <span className="text-base text-secondary-foreground font-semibold decoration-transparent">
                         Ingredientes
                     </span>
                 </AccordionTrigger>

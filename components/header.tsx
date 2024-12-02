@@ -1,47 +1,81 @@
 "use client"
-import { LogInIcon, LogOutIcon } from "lucide-react";
-import { Button } from "./ui/button";
 import { Card } from "./ui/card";
 import { usePathname } from 'next/navigation'
+
+import {
+    Sheet,
+    SheetContent,
+    SheetFooter,
+    SheetHeader,
+    SheetTitle,
+    SheetTrigger,
+} from "@/components/ui/sheet"
+import { Button } from "./ui/button";
+import { CircleDollarSign, Heart, LogInIcon, MenuIcon, ScrollText } from "lucide-react";
+import { Separator } from "./ui/separator";
+import Link from "next/link";
+
 
 export function Header() {
     const path = usePathname()
 
-    if (path !== '/') return null
+    if (path === '/product') return null;
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
             <div className="flex justify-between w-full max-w-screen-lg items-center px-5 py-3 mx-auto">
-                <h1 className='text-lg font-medium text-textColor-100 gap-2'>
+                <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
                     Amazon
                     <span className='font-bold text-primary'>
                         Food
-                        {/* {data?.user?.name} */}
                     </span>
                 </h1>
 
-                <Button size="icon" variant="secondary" className="text-primary">
-                    <LogInIcon />
-                </Button>
-                {/* 
-            {status === 'unauthenticated' && (
-                <Link href="/login">
-                    <Button size="icon" variant="secondary" className="text-primary">
-                        <RiLoginBoxFill size={18} />
-                    </Button>
-                </Link>
-            )}
+                <Sheet>
+                    <SheetTrigger asChild>
+                        <Button size="icon" variant="secondary">
+                            <MenuIcon />
+                        </Button>
+                    </SheetTrigger>
+                    <SheetContent className="overflow-hidden pb-5">
+                        <SheetHeader className="justify-start text-start">
+                            <SheetTitle className="text-secondary-foreground">Menu</SheetTitle>
+                        </SheetHeader>
 
-            {status === 'authenticated' && (
-                <Link href={`/${table}/orders`} className='relative bg-background w-10 h-10 rounded-xl flex justify-center items-center text-primary'>
-                    {orders.length > 0 && (
-                        <div className="absolute -top-1 -right-1 bg-red-500 text-sm text-textColor-50 h-4 w-4 rounded-full flex items-center justify-center">
-                            {orders.length}
+                        <div className="items-center flex justify-between mb-5">
+                            <span>
+                                Olá! faça o login.
+                            </span>
+
+                            <Button size="icon">
+                                <LogInIcon />
+                            </Button>
                         </div>
-                    )}
-                    <RiFileList3Line size={18} />
-                </Link>
-            )} */}
+
+                        <Separator />
+
+                        <div className="my-5 space-y-5 ">
+                            <Link href="/" className="flex gap-2 items-center">
+                                <ScrollText />
+                                Meus Pedidos
+                            </Link>
+
+                            <Link href="/" className="flex gap-2 items-center">
+                                <Heart />
+                                Pratos favoritos
+                            </Link>
+                        </div>
+
+                        <Separator />
+
+                        <SheetFooter className="flex mt-5">
+                            <Button className="w-full">
+                                <CircleDollarSign />
+                                Pedir a conta
+                            </Button>
+                        </SheetFooter>
+                    </SheetContent>
+                </Sheet>
             </div>
         </Card>
     )

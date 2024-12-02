@@ -6,7 +6,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
 
-export default function Home() {
+export default function Page() {
   return (
     <div className="flex flex-col gap-5 w-full pt-20">
       <section className="px-5">
@@ -25,7 +25,7 @@ export default function Home() {
 
       <section className="w-full pl-5 space-y-4">
         <div className='flex justify-between w-full items-center pr-5'>
-          <h1 className='text-textColor-100 font-semibold'>
+          <h1 className='text-secondary-foreground font-semibold'>
             Mais populares
           </h1>
 

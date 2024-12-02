@@ -8,7 +8,7 @@ import { ArrowDown } from "lucide-react";
 export function ProductItem() {
 
     return (
-        <Link href={`/product`} className="h-full min-h-[236px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px]">
+        <Link href={`/product`} className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
             <Card className="overflow-hidden border-none relative">
                 <Badge className="absolute left-2 top-2 h-[22px] w-12 px-0 justify-center" >
                     <ArrowDown size={12}/>
@@ -20,7 +20,7 @@ export function ProductItem() {
             </Card>
 
             <div className="flex flex-col flex-1 p-2 w-full justify-between">
-                <p className="text-ellipsis whitespace-nowrap  overflow-hidden">
+                <p className="text-ellipsis whitespace-nowrap  overflow-hidden text-secondary-foreground">
                     {/* {product.name} */}
                     Pastel de queijo mussarela
                 </p>
@@ -38,7 +38,7 @@ export function ProductItem() {
 
                         ) :
                             ( */}
-                                <span className="text-[18px] font-semibold">
+                                <span className="text-[18px] font-semibold text-secondary-foreground">
                                     {/* {formatReal(Number(product.price))} */}
                                     R$ 5,00
                                 </span>
