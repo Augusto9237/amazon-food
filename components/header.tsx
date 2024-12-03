@@ -21,7 +21,7 @@ import { Button } from "./ui/button";
 import { CircleDollarSign, Heart, LogInIcon, MenuIcon, ScrollText } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { SetStateAction, useEffect, useState } from "react";
 
 import { firebaseConfig } from "@/lib/firebase/config";
 import { useRouter } from "next/navigation";
@@ -51,7 +51,7 @@ function useUserSession(initialUser: HeaderProps['initialUser']) {
     }, []);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged((authUser: any) => {
+        const unsubscribe = onAuthStateChanged((authUser: SetStateAction<User | null>) => {
             setUser(authUser)
         })
 
@@ -60,7 +60,7 @@ function useUserSession(initialUser: HeaderProps['initialUser']) {
     }, []);
 
     useEffect(() => {
-        onAuthStateChanged((authUser: any) => {
+        onAuthStateChanged((authUser: { email: string | null | undefined; }) => {
             if (user === undefined) return
 
             // refresh when user changed to ease testing
@@ -99,6 +99,7 @@ export function Header({ initialUser }: HeaderProps) {
                     <span className='font-bold text-primary'>
                         Food
                     </span>
+                    {user?.displayName}
                 </h1>
 
                 <Sheet>
