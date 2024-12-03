@@ -13,7 +13,6 @@ import {
 
 import {
     signInWithGoogle,
-    signOut,
     onAuthStateChanged
 } from "@/lib/firebase/auth";
 
