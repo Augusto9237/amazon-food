@@ -1,5 +1,3 @@
-import { AspectRatio } from "./ui/aspect-ratio";
-
 export function BannerItem() {
     return (
 
