@@ -76,7 +76,7 @@ export function CheckoutCart() {
                     <span>{formaterCurrency(Number(100))}</span>
                 </div>
 
-                <div className="flex w-full justify-between text-textColor-100 mt-2 text-lg font-semibold">
+                <div className="flex w-full justify-between text-secondary-foreground mt-2 text-lg font-semibold">
                     <span>Total</span>
                     <span>{formaterCurrency(Number(100 + 10))}</span>
                 </div>

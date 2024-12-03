@@ -5,7 +5,6 @@ import {
     AccordionItem,
     AccordionTrigger,
 } from "@/components/ui/accordion"
-import { ButtonBack } from "@/components/button-back";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
@@ -15,7 +14,6 @@ export default function Page() {
     return (
         <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden justify-center pt-20 pb-12 px-5">
             <div className='flex gap-5 max-sm:gap-3 items-center'>
-                <ButtonBack />
                 <h1 className='font-semibold text-lg md:text-xl text-secondary-foreground'>Meus Pedidos</h1>
             </div>
 

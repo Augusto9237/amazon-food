@@ -32,14 +32,14 @@ export function CartItem() {
                     alt={product.name} />
             </Link>
             <div className="flex flex-col flex-1 ml-3 items-start justify-between">
-                <strong className="">
+                <span className="text-secondary-foreground">
                     {product.name}
-                </strong>
+                </span>
                 <span className="text-sm">
                     {product.subtitle}
                 </span>
-                <div className="flex w-full justify-between items-center mt-2">
-                    <h1 className="font-semibold text-textColor-100">
+                <div className="flex w-full justify-between items-center mt-3">
+                    <h1 className="font-semibold text-secondary-foreground">
                         {formaterCurrency(Number(product.price))}
                     </h1>
                     <div className="flex justify-between gap-4">
@@ -52,7 +52,7 @@ export function CartItem() {
                         <span className="text-textColor-50">{5}</span>
                         <Button
                             // onClick={() => handleAddToCart(product)}
-                            className="w-7 h-7 "
+                            className="w-7 h-7"
                         >
                             <ChevronRightIcon size={16}/>
                         </Button>
