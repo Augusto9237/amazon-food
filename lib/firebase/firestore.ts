@@ -8,6 +8,7 @@ import {
     onSnapshot,
     doc,
     getDoc,
+    Firestore,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/clientApp";
@@ -37,7 +38,7 @@ export async function getCategories(db = firedb, filters = {}) {
     });
 }
 
-export async function getProducts(db = firedb, filters = {}) {
+export async function getProducts(db : Firestore, filters = {}) {
     let q = query(collection(db, "products"));
 
     q = applyQueryFilters(q, filters);
@@ -52,7 +53,7 @@ export async function getProducts(db = firedb, filters = {}) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function getRestaurantsSnapshot(cb: any, filters = {}) {
+export function getProductsSnapshot(cb: any, filters = {}) {
     if (typeof cb !== "function") {
         console.log("Error: The callback parameter is not a function");
         return;
@@ -61,20 +62,19 @@ export function getRestaurantsSnapshot(cb: any, filters = {}) {
     let q = query(collection(firedb, "products"));
     q = applyQueryFilters(q, filters);
 
-    const unsubscribe = onSnapshot(q, querySnapshot => {
+    const products = onSnapshot(q, querySnapshot => {
         const results = querySnapshot.docs.map(doc => {
             return {
                 id: doc.id,
                 ...doc.data(),
                 // Only plain objects can be passed to Client Components from Server Components
-                timestamp: doc.data().timestamp.toDate(),
             };
         });
 
         cb(results);
     });
 
-    return unsubscribe;
+    return products;
 }
 
 export async function getProductById(db = firedb, productId:string) {

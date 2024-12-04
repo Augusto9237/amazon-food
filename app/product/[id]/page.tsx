@@ -32,8 +32,7 @@ export default async function Page({
 
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
-    console.log(product)
-
+   
     return (
         <main className="relative min-h-screen pb-12">
             <div className="absolute top-[4.5rem] left-4">
