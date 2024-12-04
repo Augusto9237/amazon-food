@@ -1,5 +1,6 @@
 
 import { ButtonBack } from "@/components/button-back";
+import { Ingredients } from "@/components/ingredients";
 import { Button } from "@/components/ui/button";
 import { getProductById } from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
@@ -31,13 +32,14 @@ export default async function Page({
 
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
+    console.log(product)
 
     return (
         <main className="relative min-h-screen pb-12">
-            <div className="absolute top-5 left-5">
+            <div className="absolute top-[4.5rem] left-4">
                 <ButtonBack />
             </div>
-            <img className="w-full h-full max-sm:min-h-[332px] max-sm:max-h-[332px] object-cover" src={product?.image} alt={product?.name} />
+            <img className="w-full h-full max-sm:min-h-[362px] max-sm:max-h-[362px] object-cover" src={product?.image} alt={product?.name} />
 
             <div className='flex flex-col flex-1 w-full p-5 gap-4'>
                 <div className="flex flex-col w-full">
@@ -54,7 +56,7 @@ export default async function Page({
                     </p>
                 </div>
 
-                {/* <Ingredients ingredients={product.ingredients} /> */}
+                <Ingredients ingredients={product?.ingredients} />
 
                 <div className="flex flex-col flex-1 justify-end gap-4">
                     <div className="flex w-full justify-between items-center ">
