@@ -1,12 +1,17 @@
+import { DocumentData } from "firebase/firestore";
 import Link from "next/link";
 
-export function CategoryItem() {
+interface CategoryItemProps{
+    category: DocumentData
+}
+
+export function CategoryItem({category}:CategoryItemProps) {
     return (
         <Link href="/category" className="flex flex-col gap-1 items-center justify-center">
             <div className="w-16 h-16 bg-background rounded-full shadow-lg shadow-background-100 flex justify-center items-center p-1.5 overflow-hidden">
-                <img className="w-full h-auto" src={"https://www.fornodeminas.com.br/wp-content/uploads/2021/07/Coxinha-35g-Frango-975x1080.png"} alt="Entradas" />
+                <img className="w-full h-auto" src={category.image} alt={category.name} />
             </div>
-            <span className="text-secondary-foreground font-semibold text-sm">Entradas</span>
+            <span className="text-secondary-foreground font-semibold text-sm">{category.name}</span>
         </Link>
     )
 }

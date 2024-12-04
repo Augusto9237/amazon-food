@@ -5,7 +5,6 @@ import { usePathname } from 'next/navigation'
 import {
     Sheet,
     SheetContent,
-    SheetFooter,
     SheetHeader,
     SheetTitle,
     SheetTrigger,
@@ -13,11 +12,12 @@ import {
 
 import {
     signInWithGoogle,
+    signOut,
     onAuthStateChanged
 } from "@/lib/firebase/auth";
 
 import { Button } from "./ui/button";
-import { CircleDollarSign, Heart, LogInIcon, MenuIcon, ScrollText } from "lucide-react";
+import { CircleDollarSign, Heart, LogInIcon, LogOutIcon, MenuIcon, ScrollText } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
 import { SetStateAction, useEffect, useState } from "react";
@@ -25,6 +25,8 @@ import { SetStateAction, useEffect, useState } from "react";
 import { firebaseConfig } from "@/lib/firebase/config";
 import { useRouter } from "next/navigation";
 import { User } from "firebase/auth";
+import { Avatar } from "@radix-ui/react-avatar";
+import { AvatarFallback, AvatarImage } from "./ui/avatar";
 
 interface HeaderProps {
     initialUser: User | null
@@ -40,7 +42,6 @@ function useUserSession(initialUser: HeaderProps['initialUser']) {
     useEffect(() => {
         if ("serviceWorker" in navigator) {
             const serializedFirebaseConfig = encodeURIComponent(JSON.stringify(firebaseConfig));
-            console.log(serializedFirebaseConfig)
             const serviceWorkerUrl = `/auth-service-worker.js?firebaseConfig=${serializedFirebaseConfig}`
 
             navigator.serviceWorker
@@ -80,16 +81,6 @@ export function Header({ initialUser }: HeaderProps) {
 
     if (path === '/product') return null;
 
-    // const handleSignOut = event => {
-    //     event.preventDefault();
-    //     signOut();
-    // };
-
-    // const handleSignIn = event => {
-    //     event.preventDefault();
-    //     signInWithGoogle();
-    // };
-
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
             <div className="flex justify-between w-full max-w-screen-lg items-center px-5 py-3 mx-auto">
@@ -98,7 +89,6 @@ export function Header({ initialUser }: HeaderProps) {
                     <span className='font-bold text-primary'>
                         Food
                     </span>
-                    {user?.displayName}
                 </h1>
 
                 <Sheet>
@@ -107,25 +97,44 @@ export function Header({ initialUser }: HeaderProps) {
                             <MenuIcon />
                         </Button>
                     </SheetTrigger>
-                    <SheetContent className="overflow-hidden pb-5">
+                    <SheetContent className="overflow-hidden pb-5 h-full max-h-screen">
                         <SheetHeader className="justify-start text-start">
                             <SheetTitle className="text-secondary-foreground">Menu</SheetTitle>
                         </SheetHeader>
 
-                        <div className="items-center flex justify-between mb-5">
-                            <span>
-                                Olá! faça o login.
-                            </span>
+                        {user && (
+                            <div className="items-center flex gap-3 my-5">
+                                <Avatar>
+                                    <AvatarFallback>
+                                        {user.displayName?.toUpperCase()}
+                                    </AvatarFallback>
 
-                            <Button size="icon" onClick={signInWithGoogle}>
-                                <LogInIcon />
-                            </Button>
-                        </div>
+                                    {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12" src={user.photoURL!} />}
+                                </Avatar>
+
+                                <span className="font-semibold text-secondary-foreground">
+                                    {user.displayName}
+                                    <p className="text-sm font-normal text-foreground">{user.email}</p>
+                                </span>
+                            </div>
+                        )}
+
+                        {!user && (
+                            <div className="items-center flex justify-between my-5">
+                                <span>
+                                    Olá! faça o login.
+                                </span>
+
+                                <Button size="icon" onClick={signInWithGoogle}>
+                                    <LogInIcon />
+                                </Button>
+                            </div>
+                        )}
 
                         <Separator />
 
-                        <div className="my-5 space-y-5 ">
-                            <Link href="/" className="flex gap-2 items-center">
+                        <div className="my-5 space-y-5 text-secondary-foreground">
+                            <Link href="/orders" className="flex gap-2 items-center">
                                 <ScrollText />
                                 Meus Pedidos
                             </Link>
@@ -138,12 +147,14 @@ export function Header({ initialUser }: HeaderProps) {
 
                         <Separator />
 
-                        <SheetFooter className="flex mt-5">
-                            <Button className="w-full">
-                                <CircleDollarSign />
-                                Pedir a conta
-                            </Button>
-                        </SheetFooter>
+                        <Button className="w-full mt-5">
+                            <CircleDollarSign />
+                            Pedir a Conta
+                        </Button>
+                        <Button variant="secondary" className="absolute left-5 bottom-5 right-5" onClick={signOut}>
+                            <LogOutIcon />
+                            Sair
+                        </Button>
                     </SheetContent>
                 </Sheet>
             </div>
