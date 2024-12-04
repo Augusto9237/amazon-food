@@ -79,7 +79,7 @@ export function Header({ initialUser }: HeaderProps) {
     const user = useUserSession(initialUser);
     const path = usePathname()
 
-    if (path === '/product') return null;
+    if (path === '/product/**') return null;
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>

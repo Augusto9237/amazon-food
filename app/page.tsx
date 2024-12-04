@@ -2,7 +2,7 @@ import { CarouselPromo } from "@/components/carousel-promo";
 import { CategoryItem } from "@/components/category-item";
 import { InputSearch } from "@/components/input-search";
 import { ProductItem } from "@/components/product-item";
-import { getCategories } from "@/lib/firebase/firestore";
+import { getCategories, getProducts } from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { getFirestore } from "firebase/firestore";
 import { ChevronRight } from "lucide-react";
@@ -12,6 +12,7 @@ import Link from "next/link";
 export default async function Page() {
   const { firebaseServerApp } = await getAuthenticatedAppForUser();
   const categories = await getCategories(getFirestore(firebaseServerApp));
+  const products = await getProducts(getFirestore(firebaseServerApp));
 
   return (
     <div className="flex flex-col gap-5 w-full pt-20 h-screen">
@@ -43,8 +44,8 @@ export default async function Page() {
           </Link>
         </div>
         <div className="flex w-full overflow-x-auto gap-4 [&::-webkit-scrollbar]:hidden">
-          {Array.from({ length: 10 }).map((_, index) => (
-            <ProductItem key={index} />
+          {products.map((product) => (
+            <ProductItem key={product.id} product={product} />
           ))}
         </div>
       </section>
