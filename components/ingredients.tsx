@@ -7,12 +7,30 @@ import {
 } from "@/components/ui/accordion"
 import { Button } from "./ui/button"
 import { Trash2 } from "lucide-react"
+import { useState } from "react"
+import clsx from "clsx"
 
 interface IngredientsProps {
     ingredients: string[]
 }
 
+interface ExcludedIngredientsProps {
+    values: { index: number, name: string }
+}
+
 export function Ingredients({ ingredients }: IngredientsProps) {
+    if (!ingredients) return null
+    const [excludedIngredients, setExcludedIngredients] = useState<ExcludedIngredientsProps['values'][]>([])
+
+    function handleExcludeIngredient(values: { index: number, name: string }) {
+        const isNameExists = excludedIngredients.some(ingredient => ingredient.name === values.name);
+
+        if (!isNameExists) {
+            setExcludedIngredients([...excludedIngredients, values]);
+        } else {
+            setExcludedIngredients(excludedIngredients.filter(ingredient => ingredient.name !== values.name));
+        }
+    }
 
     return (
         <Accordion type="single" collapsible>
@@ -23,12 +41,12 @@ export function Ingredients({ ingredients }: IngredientsProps) {
                     </span>
                 </AccordionTrigger>
                 <AccordionContent>
-                    {ingredients.map((ingredient, index) => (
-                        <div key={index} className="text-sm text-justify flex justify-between py-2 items-center">
+                    {ingredients.map((ingredient, i) => (
+                        <div key={i} className={clsx("text-sm text-justify flex justify-between py-2 items-center px-1", excludedIngredients.filter(item => item.index === i).length > 0 && "line-through font-semibold text-foreground bg-secondary")}>
                             {ingredient}
 
                             <Button
-                                // onClick={() => deleteCartItemById(cartItems, product.id)}
+                                onClick={() => handleExcludeIngredient({ index: i, name: ingredient })}
                                 className=" h-7 w-7"
                                 variant="outline"
                             >

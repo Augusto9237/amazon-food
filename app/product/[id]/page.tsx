@@ -12,24 +12,6 @@ export default async function Page({
 }: {
     params: Promise<{ id: string }>
 }) {
-    // const product = {
-    //     name: "Pastel de Queijo Cremoso",
-    //     subtitle: "Porção com 4 unidades - 200g",
-    //     description: "O Pastel de Queijo Cremoso é uma iguaria irresistível, ideal para quem busca sabor e crocância em cada mordida. A massa leve e dourada envolve um recheio generoso de queijos selecionados, derretendo suavemente na boca e proporcionando uma experiência única. Perfeito como entrada ou lanche, acompanhado de um molho caseiro especial, que traz um toque de sabor ainda mais sofisticado.",
-    //     ingredients: [
-    //         "Massa folhada crocante",
-    //         "Queijo muçarela",
-    //         "Queijo parmesão",
-    //         "Creme de leite fresco",
-    //         "Sal e pimenta-do-reino a gosto",
-    //         "Ervas finas (orégano e manjericão)",
-    //         "Óleo para fritar",
-    //         "Molho de tomate caseiro"
-    //     ],
-    //     image: "https://www.sabornamesa.com.br/media/k2/items/cache/990810f9242641a8e264ce996a78ed28_XL.jpg",
-    //     price: 14.90
-    // };
-
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
    
