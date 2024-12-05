@@ -24,7 +24,7 @@ function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, nam
     return q;
 }
 
-export async function getCategories(db = firedb, filters = {}) {
+export async function getCategories(db : Firestore, filters = {}) {
     let q = query(collection(db, "categories"));
 
     q = applyQueryFilters(q, filters);
