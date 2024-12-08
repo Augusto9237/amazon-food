@@ -103,12 +103,12 @@ export function Header({ initialUser }: HeaderProps) {
                                         {user.displayName?.toUpperCase()}
                                     </AvatarFallback>
 
-                                    {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12" src={user.photoURL!} />}
+                                    {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={user.photoURL!} />}
                                 </Avatar>
                                 
                                 <span className="font-semibold text-secondary-foreground">
                                     {user.displayName}
-                                    <p className="text-sm font-normal text-foreground">{user.email}</p>
+                                    <p className="text-sm max-sm:text-xs font-normal text-foreground">{user.email}</p>
                                 </span>
                             </div>
                         )}
