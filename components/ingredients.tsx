@@ -7,20 +7,24 @@ import {
 } from "@/components/ui/accordion"
 import { Button } from "./ui/button"
 import { Trash2 } from "lucide-react"
-import { useState } from "react"
 import clsx from "clsx"
 
 interface IngredientsProps {
-    ingredients: string[]
+    ingredients: string[];
+    excludedIngredients: {
+        index: number;
+        name: string;
+    }[];
+    setExcludedIngredients: React.Dispatch<React.SetStateAction<{
+        index: number;
+        name: string;
+    }[]>>
 }
 
-interface ExcludedIngredientsProps {
-    values: { index: number, name: string }
-}
 
-export function Ingredients({ ingredients }: IngredientsProps) {
-    if (!ingredients) return null
-    const [excludedIngredients, setExcludedIngredients] = useState<ExcludedIngredientsProps['values'][]>([])
+
+export function Ingredients({ ingredients, excludedIngredients, setExcludedIngredients }: IngredientsProps) {
+    
 
     function handleExcludeIngredient(values: { index: number, name: string }) {
         const isNameExists = excludedIngredients.some(ingredient => ingredient.name === values.name);

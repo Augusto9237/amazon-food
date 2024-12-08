@@ -1,0 +1,83 @@
+'use client'
+import React, { useContext, useState } from 'react'
+import { Button } from './ui/button'
+import { ProductType } from '@/providers/provider-customer';
+import { ContextCostumer } from '@/providers/context-customers';
+import { formaterCurrency } from '@/utils/formater-currency';
+import { Ingredients } from './ingredients';
+import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
+
+interface ProductProps {
+    product: {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        [x: string]: any;
+    } | undefined
+}
+interface ExcludedIngredientsProps {
+    values: { index: number, name: string }
+}
+
+
+export function ButtonAddcart({ product }: ProductProps) {
+    const { handleAddToCart } = useContext(ContextCostumer);
+    const [excludedIngredients, setExcludedIngredients] = useState<ExcludedIngredientsProps['values'][]>([]);
+    const [quantity, setQuantity] = useState(1);
+
+    async function addToCart() {
+        const convertedProduct: ProductType = {
+            id: product?.id,
+            name: product?.name,
+            subtitle: product?.subtitle,
+            price: product?.price,
+            image: product?.image,
+            excludedIngredients: excludedIngredients.map((item) => item.name)
+        };
+        handleAddToCart(convertedProduct, quantity);
+    }
+    return (
+        <>
+            <Ingredients ingredients={product?.ingredients} excludedIngredients={excludedIngredients} setExcludedIngredients={setExcludedIngredients} />
+            <div className="flex flex-col flex-1 justify-end gap-4">
+                <div className="flex w-full justify-between items-center ">
+                    <div className="flex justify-between gap-4">
+                        <Button
+                            onClick={() => setQuantity((prev) => (prev > 1 ? prev - 1 : prev))}
+                            className="bg-primary/30 w-7 h-7"
+                        >
+                            <ChevronLeftIcon size={16} />
+                        </Button>
+                        <span className="text-textColor-50">{quantity}</span>
+                        <Button
+                            onClick={() => setQuantity((prev) => (prev + 1))}
+                            className="w-7 h-7"
+                        >
+                            <ChevronRightIcon size={16} />
+                        </Button>
+                    </div>
+                    {
+                        // promotion.promoPrice > 0 ? (
+                        //     <div className="flex flex-col items-end">
+                        //         <span className="text-textColor-100/70 line-through">
+                        //             {formatReal(Number(productDetails.price))}
+                        //         </span>
+                        //         <h1 className="text-primary text-xl font-semibold flex items-center gap-2">
+                        //             <RiPriceTag3Fill />
+                        //             {formatReal(Number(promotion.promoPrice))}
+                        //         </h1>
+                        //     </div>
+
+                        // ) :
+                        //     (
+                        <h1 className="text-secondary-foreground text-xl font-semibold">
+                            {formaterCurrency(Number(product?.price))}
+                        </h1>
+                        // )
+                    }
+                </div>
+                <Button onClick={addToCart}>
+                    Adicionar ao Carrinho
+                </Button>
+            </div>
+        </>
+    )
+}

@@ -1,7 +1,5 @@
 "use client"
 import { Card } from "./ui/card";
-import { usePathname } from 'next/navigation'
-
 import {
     Sheet,
     SheetContent,
@@ -9,7 +7,6 @@ import {
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
-
 import {
     signInWithGoogle,
     signOut,
@@ -77,7 +74,6 @@ function useUserSession(initialUser: HeaderProps['initialUser']) {
 
 export function Header({ initialUser }: HeaderProps) {
     const user = useUserSession(initialUser);
-    const path = usePathname()
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
@@ -109,7 +105,7 @@ export function Header({ initialUser }: HeaderProps) {
 
                                     {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12" src={user.photoURL!} />}
                                 </Avatar>
-
+                                
                                 <span className="font-semibold text-secondary-foreground">
                                     {user.displayName}
                                     <p className="text-sm font-normal text-foreground">{user.email}</p>

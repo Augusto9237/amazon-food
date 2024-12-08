@@ -5,6 +5,7 @@ import { Container } from "@/components/container";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { ProviderCostumer } from "@/providers/provider-customer";
 
 export const dynamic = "force-dynamic";
 
@@ -37,11 +38,13 @@ export default async function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Header initialUser={currentUser}/>
-        <Container>
-          {children}
-        </Container>
-        <Footer/>
+        <ProviderCostumer>
+          <Header initialUser={currentUser} />
+          <Container>
+            {children}
+          </Container>
+          <Footer />
+        </ProviderCostumer>
       </body>
     </html>
   );

@@ -1,21 +1,23 @@
-
+'use client'
+import { useContext } from "react";
 import { Button } from "./ui/button";
 import { formaterCurrency } from "@/utils/formater-currency";
+import { ContextCostumer } from "@/providers/context-customers";
 
 export function CheckoutCart() {
-    // const { cartItems, setCartItems, products, table } = useContext(GlobalContextCostumers);
+    const { cartItems} = useContext(ContextCostumer);
     // const { data, status } = useSession()
-    // const total = cartItems.reduce((acc, cartItem) => {
-    //     return acc + cartItem.quantity * Number(cartItem.product.price);
-    // }, 0);
+    const total = cartItems.reduce((acc, cartItem) => {
+        return acc + cartItem.quantity * Number(cartItem.product.price);
+    }, 0);
 
     // const router = useRouter()
 
-    // function calculatePercentage(number: number, percentage: number): number {
-    //     return (percentage / 100) * number;
-    // }
-    // const percentage = 10;
-    // const rate = calculatePercentage(total, percentage);
+    function calculatePercentage(number: number, percentage: number): number {
+        return (percentage / 100) * number;
+    }
+    const percentage = 10;
+    const rate = calculatePercentage(total, percentage);
 
     // const addOrderHandle = useAddDoc()
     // const updateProductHandler = useUpdateDoc();
@@ -69,16 +71,16 @@ export function CheckoutCart() {
             <div className="bg-background flex flex-col flex-1 p-4 pt-3 rounded-xl border border-inherit">
                 <div className="flex w-full justify-between text-sm text-textColor-50 border-b border-inherit py-2">
                     <span>Subtotal</span>
-                    <span>{formaterCurrency(Number(100))}</span>
+                    <span>{formaterCurrency(Number(total))}</span>
                 </div>
                 <div className="flex w-full justify-between text-sm text-textColor-50 border-b border-inherit py-2">
                     <span>Taxa de serviços</span>
-                    <span>{formaterCurrency(Number(100))}</span>
+                    <span>{formaterCurrency(Number(rate))}</span>
                 </div>
 
                 <div className="flex w-full justify-between text-secondary-foreground mt-2 text-lg font-semibold">
                     <span>Total</span>
-                    <span>{formaterCurrency(Number(100 + 10))}</span>
+                    <span>{formaterCurrency(Number(total + rate))}</span>
                 </div>
 
             </div>
