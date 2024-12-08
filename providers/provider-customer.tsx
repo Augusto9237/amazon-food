@@ -2,6 +2,8 @@
 "use client";
 import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
+import { useToast } from "@/hooks/use-toast";
+
 
 export interface ProductType {
     id: string;
@@ -25,6 +27,7 @@ interface GlobalsProps {
 export const ProviderCostumer = ({ children }: GlobalsProps) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
+    const { toast } = useToast()
     // const { data } = useSession()
     // const { documents: orders, isLoading: loadingOrders, messagesStatus: status } = useGetDocsByEmail(data?.user?.email! as string);
     // // const params = useParams();
@@ -90,6 +93,11 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
                 };
                 const newCartItems = [...prevState, newItem];
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
+                toast({
+                    title: "Produto adicionado ao carrinho",
+                    description: `O produto ${product.name} foi adicionado com sucesso`,
+                    variant: "success",
+                })
                 return newCartItems;
             }
 
@@ -123,6 +131,11 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             if (item.quantity === 1) {
                 newCartItems.splice(itemIndex, 1);
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
+                toast({
+                    title: "Produto excluído do carrinho",
+                    description: `O produto ${product.name} foi excluído com sucesso`,
+                    variant: 'destructive',
+                })
                 return newCartItems;
             }
 
@@ -140,12 +153,22 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             setCartItems((_prevState) => {
                 const deleteItem = array.filter(item => item.product.id !== productId);
                 localStorage.setItem('cartItems', JSON.stringify(deleteItem));
+                toast({
+                    title: "Produto excluído do carrinho",
+                    description: `O produto ${array.filter(item => item.product.id === productId)[0].product.name} foi excluído com sucesso`,
+                    variant: "default",
+                })
+
                 return deleteItem
             })
-            // toast.error("Produto excluído do carrinho");
+
         } catch (error) {
             console.log(error)
-            // toast.error("Erro! tente novamente", { theme: 'colored' });
+            toast({
+                title: "Erro ao excluir produto do carrinho",
+                description: "Ocorreu um erro ao excluir o produto do carrinho",
+                variant: 'destructive',
+            })
         }
 
     }

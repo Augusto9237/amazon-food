@@ -6,6 +6,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { ProviderCostumer } from "@/providers/provider-customer";
+import { Toaster } from "@/components/ui/toaster";
 
 export const dynamic = "force-dynamic";
 
@@ -44,6 +45,7 @@ export default async function RootLayout({
             {children}
           </Container>
           <Footer />
+          <Toaster />
         </ProviderCostumer>
       </body>
     </html>
