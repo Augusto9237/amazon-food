@@ -34,7 +34,7 @@ export default async function Page({
                     </p>
                 </div>
 
-                <ButtonAddcart product={product} />
+                <ButtonAddcart product={product} idProduct={(await params).id}/>
 
             </div>
         </main>

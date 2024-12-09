@@ -89,15 +89,17 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             if (itemIndex < 0) {
                 const newItem = {
                     quantity: quantity,
-                    product,
+                    product:{
+                        id: product.id,
+                        name: product.name,
+                        subtitle: product.subtitle,
+                        price: product.price,
+                        image: product.image,
+                        excludedIngredients: product.excludedIngredients
+                    }
                 };
                 const newCartItems = [...prevState, newItem];
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-                toast({
-                    title: "Produto adicionado ao carrinho",
-                    description: `O produto ${product.name} foi adicionado com sucesso`,
-                    variant: "success",
-                })
                 return newCartItems;
             }
 
@@ -131,11 +133,6 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             if (item.quantity === 1) {
                 newCartItems.splice(itemIndex, 1);
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-                toast({
-                    title: "Produto excluído do carrinho",
-                    description: `O produto ${product.name} foi excluído com sucesso`,
-                    variant: 'destructive',
-                })
                 return newCartItems;
             }
 
@@ -149,27 +146,11 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
     }
 
     async function deleteCartItemById(array: CartItem[], productId: string) {
-        try {
-            setCartItems((_prevState) => {
-                const deleteItem = array.filter(item => item.product.id !== productId);
-                localStorage.setItem('cartItems', JSON.stringify(deleteItem));
-                toast({
-                    title: "Produto excluído do carrinho",
-                    description: `O produto ${array.filter(item => item.product.id === productId)[0].product.name} foi excluído com sucesso`,
-                    variant: "default",
-                })
-
-                return deleteItem
-            })
-
-        } catch (error) {
-            console.log(error)
-            toast({
-                title: "Erro ao excluir produto do carrinho",
-                description: "Ocorreu um erro ao excluir o produto do carrinho",
-                variant: 'destructive',
-            })
-        }
+        setCartItems((_prevState) => {
+            const deleteItem = array.filter(item => item.product.id !== productId);
+            localStorage.setItem('cartItems', JSON.stringify(deleteItem));
+            return deleteItem
+        })
 
     }
 

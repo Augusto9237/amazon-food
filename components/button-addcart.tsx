@@ -6,33 +6,52 @@ import { ContextCostumer } from '@/providers/context-customers';
 import { formaterCurrency } from '@/utils/formater-currency';
 import { Ingredients } from './ingredients';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 interface ProductProps {
     product: {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         [x: string]: any;
     } | undefined
+    idProduct: string
 }
 interface ExcludedIngredientsProps {
     values: { index: number, name: string }
 }
 
 
-export function ButtonAddcart({ product }: ProductProps) {
+export function ButtonAddcart({ product, idProduct }: ProductProps) {
     const { handleAddToCart } = useContext(ContextCostumer);
     const [excludedIngredients, setExcludedIngredients] = useState<ExcludedIngredientsProps['values'][]>([]);
     const [quantity, setQuantity] = useState(1);
+    const { toast } = useToast()
 
     async function addToCart() {
         const convertedProduct: ProductType = {
-            id: product?.id,
+            id: idProduct,
             name: product?.name,
             subtitle: product?.subtitle,
             price: product?.price,
             image: product?.image,
             excludedIngredients: excludedIngredients.map((item) => item.name)
         };
-        handleAddToCart(convertedProduct, quantity);
+
+        console.log(convertedProduct)
+        try {
+            handleAddToCart(convertedProduct, quantity);
+            toast({
+                title: "Produto adicionado ao carrinho",
+                description: `O produto ${product?.name} foi adicionado com sucesso`,
+                variant: "success",
+            })
+        } catch (error) {
+            console.log(error)
+            toast({
+                title: "Erro ao adicionar produto ao carrinho",
+                description: "Ocorreu um erro ao adicionar o produto ao carrinho",
+                variant: 'destructive',
+            })
+        }
     }
     return (
         <>

@@ -1,4 +1,3 @@
-'use client'
 import {
     Accordion,
     AccordionContent,
@@ -8,9 +7,12 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { getOrders } from "@/lib/firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 
-export default function Page() {
+export default async function Page() {
+    const order = await getOrders("augusto.souza8330@gmail.com");
+    console.log(order)  
     return (
         <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden justify-center pt-20 pb-12 px-5">
             <div className='flex gap-5 max-sm:gap-3 items-center'>

@@ -3,21 +3,58 @@ import { useContext } from "react";
 import { Button } from "./ui/button";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { ContextCostumer } from "@/providers/context-customers";
+import { createOrder } from "@/lib/firebase/firestore";
+import { toast } from "@/hooks/use-toast";
+import { useUser } from "@/hooks/use-User";
+import { DocumentData } from "firebase/firestore";
 
 export function CheckoutCart() {
-    const { cartItems} = useContext(ContextCostumer);
-    // const { data, status } = useSession()
+    const { cartItems, setCartItems } = useContext(ContextCostumer);
+    const session = useUser()
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
     }, 0);
-
-    // const router = useRouter()
 
     function calculatePercentage(number: number, percentage: number): number {
         return (percentage / 100) * number;
     }
     const percentage = 10;
     const rate = calculatePercentage(total, percentage);
+
+    async function handleOrderSubmit() {
+        if (!cartItems) return null;
+        if (session === null) return null
+
+        try {
+            const data: DocumentData = {
+                customerName: session?.displayName,
+                customerEmail: session?.email,
+                table: 'teste',
+                tableId: 'teste',
+                items: cartItems,
+                rate: rate,
+                total: total
+            }
+
+            const order = await createOrder(data)
+            toast({
+                title: 'Pedido enviado com sucesso',
+                description: `Pedido Nº ${order.numberOrder} enviado com sucesso`,
+                variant: 'success'
+            })
+            setCartItems([])
+            localStorage.removeItem('cartItem');
+            return order
+        } catch (error) {
+            console.log(error)
+            toast({
+                title: 'Erro ao enviar pedido',
+                description: 'Ocorreu um erro ao enviar o pedido, tente novamente mais tarde',
+                variant: 'destructive'
+            })            
+        }
+     
+    }
 
     // const addOrderHandle = useAddDoc()
     // const updateProductHandler = useUpdateDoc();
@@ -85,7 +122,7 @@ export function CheckoutCart() {
 
             </div>
             <Button
-                // onClick={() => handleOrderSubmit()}
+                onClick={() => handleOrderSubmit()}
                 // disabled={cartItems.length > 0 ? false : true}
                 // variant={cartItems.length > 0 ? "default" : "secondary"}
                 className="my-4"

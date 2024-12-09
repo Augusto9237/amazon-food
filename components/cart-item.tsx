@@ -6,9 +6,51 @@ import { Button } from './ui/button';
 import { ChevronLeftIcon, ChevronRightIcon, Trash2 } from 'lucide-react';
 import { CartItem as CartItemProps } from '@/providers/provider-customer';
 import { ContextCostumer } from '@/providers/context-customers';
+import { useToast } from "@/hooks/use-toast";
 
 export function CartItem({ product, quantity }: CartItemProps) {
     const { handleAddToCart, handleDecrementCartItem, deleteCartItemById, cartItems } = useContext(ContextCostumer);
+    const { toast } = useToast();
+
+    async function handleDeleteCartItem() {
+        try {
+            deleteCartItemById(cartItems, product.id)
+            toast({
+                title: "Produto excluído do carrinho",
+                description: `O produto ${product.name} foi excluído com sucesso`,
+                variant: "default",
+            })
+
+        } catch (error) {
+            console.log(error)
+            toast({
+                title: "Erro ao excluir produto do carrinho",
+                description: "Ocorreu um erro ao excluir o produto do carrinho",
+                variant: 'destructive',
+            })
+
+        }
+    }
+
+    async function decrementToCartItem() {
+        try {
+            handleDecrementCartItem(product)
+            if (quantity === 1) {
+                toast({
+                    title: "Produto excluído do carrinho",
+                    description: `O produto ${product.name} foi excluído com sucesso`,
+                    variant: "default",
+                })
+            }
+        } catch (error) {
+            console.log(error)
+            toast({
+                title: "Erro ao excluir produto do carrinho",
+                description: "Ocorreu um erro ao excluir o produto do carrinho",
+                variant: 'destructive',
+            })
+        }
+    }
 
     return (
         <div className="relative w-full min-w-[157px] h-full bg-background max-h-[78px] min-h-[78px] flex  items-center">
@@ -31,7 +73,7 @@ export function CartItem({ product, quantity }: CartItemProps) {
                     </h1>
                     <div className="flex justify-between gap-4">
                         <Button
-                            onClick={() => handleDecrementCartItem(product)} 
+                            onClick={() => decrementToCartItem()}
                             className="bg-primary/30 w-7 h-7"
                         >
                             <ChevronLeftIcon size={16} />
@@ -45,7 +87,7 @@ export function CartItem({ product, quantity }: CartItemProps) {
                         </Button>
                     </div>
                     <Button
-                        onClick={() => deleteCartItemById(cartItems, product.id)}
+                        onClick={() => handleDeleteCartItem()}
                         className="absolute top-0.5 right-0 h-7 w-7"
                         variant="outline"
                     >
