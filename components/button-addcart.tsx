@@ -35,8 +35,7 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
             image: product?.image,
             excludedIngredients: excludedIngredients.map((item) => item.name)
         };
-
-        console.log(convertedProduct)
+        
         try {
             handleAddToCart(convertedProduct, quantity);
             toast({

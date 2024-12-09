@@ -136,15 +136,13 @@ export async function createOrder(order: DocumentData) {
     
 }
 
-export async function getOrders(filters = {}) {
-    const db = firedb;
+export async function getOrders(db: Firestore, filters = {}) {
     let q = query(collection(db, "orders"));
 
     q = applyQueryFilters(q, filters);
     const results = await getDocs(q);
     return results.docs.map(doc => {
         return {
-            id: doc.id,
             ...doc.data(),
             // Only plain objects can be passed to Client Components from Server Components
         };

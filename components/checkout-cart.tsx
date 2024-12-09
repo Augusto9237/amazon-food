@@ -23,12 +23,12 @@ export function CheckoutCart() {
 
     async function handleOrderSubmit() {
         if (!cartItems) return null;
-        if (session === null) return null
+        // if (session === null) return null
 
         try {
             const data: DocumentData = {
-                customerName: session?.displayName,
-                customerEmail: session?.email,
+                customerName: "test",
+                customerEmail: "email.test@gmail.com",
                 table: 'teste',
                 tableId: 'teste',
                 items: cartItems,
@@ -45,6 +45,7 @@ export function CheckoutCart() {
             setCartItems([])
             localStorage.removeItem('cartItem');
             return order
+            
         } catch (error) {
             console.log(error)
             toast({
