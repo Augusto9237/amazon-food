@@ -14,7 +14,7 @@ import {
 } from "@/lib/firebase/auth";
 
 import { Button } from "./ui/button";
-import { CircleDollarSign, Heart, LogInIcon, LogOutIcon, MenuIcon, ScrollText } from "lucide-react";
+import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
 import { SetStateAction, useEffect, useState } from "react";
@@ -24,6 +24,7 @@ import { useRouter } from "next/navigation";
 import { User } from "firebase/auth";
 import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
+import { ActiveLink } from "./active-links";
 
 interface HeaderProps {
     initialUser: User | null
@@ -78,12 +79,14 @@ export function Header({ initialUser }: HeaderProps) {
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
             <div className="flex justify-between w-full max-w-screen-lg items-center px-5 py-3 mx-auto">
-                <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
-                    Amazon
-                    <span className='font-bold text-primary'>
-                        Food
-                    </span>
-                </h1>
+                <Link href="/">
+                    <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
+                        Amazon
+                        <span className='font-bold text-primary'>
+                            Food
+                        </span>
+                    </h1>
+                </Link>
 
                 <Sheet>
                     <SheetTrigger asChild>
@@ -105,7 +108,7 @@ export function Header({ initialUser }: HeaderProps) {
 
                                     {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={user.photoURL!} />}
                                 </Avatar>
-                                
+
                                 <span className="font-semibold text-secondary-foreground">
                                     {user.displayName}
                                     <p className="text-sm max-sm:text-xs font-normal text-foreground">{user.email}</p>
@@ -128,6 +131,11 @@ export function Header({ initialUser }: HeaderProps) {
                         <Separator />
 
                         <div className="my-5 space-y-5 text-secondary-foreground">
+                            <Link href="/" className="flex gap-2 items-center">
+                                <House />
+                                Ínicio
+                            </Link>
+
                             <Link href="/orders" className="flex gap-2 items-center">
                                 <ScrollText />
                                 Meus Pedidos

@@ -1,8 +1,11 @@
 import { ButtonAddcart } from "@/components/button-addcart";
 import { ButtonBack } from "@/components/button-back";
-import { getProductById } from "@/lib/firebase/firestore";
+import { ProductItem } from "@/components/product-item";
+import { getProductById, getProducts } from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { getFirestore } from "firebase/firestore";
+import { ChevronRight } from "lucide-react";
+import Link from "next/link";
 
 export default async function Page({
     params,
@@ -11,13 +14,14 @@ export default async function Page({
 }) {
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
+    const products = await getProducts(getFirestore(firebaseServerApp), { category: product?.category });
 
     return (
-        <main className="relative min-h-screen pb-12">
+        <main className="relative min-h-screen">
             <div className="absolute top-[4.5rem] left-4">
                 <ButtonBack />
             </div>
-            <img className="w-full h-full max-sm:min-h-[362px] max-sm:max-h-[362px] object-cover" src={product?.image} alt={product?.name} />
+            <img className="w-full h-full max-sm:min-h-[362px] max-sm:max-h-[362px] max-lg:max-h-[562px] max object-cover" src={product?.image} alt={product?.name} />
 
             <div className='flex flex-col flex-1 h-full w-full p-5 gap-4'>
                 <div className="flex flex-col w-full">
@@ -34,8 +38,27 @@ export default async function Page({
                     </p>
                 </div>
 
-                <ButtonAddcart product={product} idProduct={(await params).id}/>
+                <ButtonAddcart product={product} idProduct={(await params).id} />
 
+                <section className="w-full space-y-4 my-5">
+                    <div className='flex justify-between w-full items-center pr-5'>
+                        <h1 className='text-secondary-foreground font-semibold'>
+                            Produtos relacionados
+                        </h1>
+
+                        <Link href="/" className='text-primary hover:text-textColor-300 text-xs flex gap-1 items-center'>
+                            <span>
+                                Ver todos
+                            </span>
+                            <ChevronRight size={18} />
+                        </Link>
+                    </div>
+                    <div className="flex w-full overflow-x-auto gap-4 [&::-webkit-scrollbar]:hidden">
+                        {products.map((product) => (
+                            <ProductItem key={product.id} product={product} />
+                        ))}
+                    </div>
+                </section>
             </div>
         </main>
     )

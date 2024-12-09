@@ -18,7 +18,7 @@ export default async function Page() {
     const orders = await getOrders(getFirestore(firebaseServerApp), { email: 'augusto.souza8330@gmail.com' });
 
     return (
-        <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden justify-center pt-20 pb-12 px-5">
+        <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden pt-20 pb-12 px-5">
             <div className='flex gap-5 max-sm:gap-3 items-center'>
                 <h1 className='font-semibold text-lg md:text-xl text-secondary-foreground'>Meus Pedidos</h1>
             </div>
@@ -42,8 +42,8 @@ export default async function Page() {
                                     </span>
                                 </AccordionTrigger>
                                 <AccordionContent>
-                                    {order.items.map((item: DocumentData) => (
-                                        <div key={item.id} className="flex gap-2 items-center w-full">
+                                    {order.items.map((item: DocumentData, index: Key) => (
+                                        <div key={index} className="flex gap-2 items-center w-full">
                                             <span className="bg-foreground text-background rounded-full text-center text-xs  px-2 py-1">
                                                 {item.quantity}
                                             </span>

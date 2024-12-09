@@ -20,14 +20,20 @@ export default async function Page() {
         <InputSearch />
       </section>
 
-      <section className="flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
+      <section className="md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
           <CategoryItem key={category.id} category={category} />
         ))}
       </section>
 
-      <section className="w-full px-5 max-h-[138px] md:max-h-[388px]">
+      <section className="w-full px-5 h-full max-md:max-h-[148px] max-lg:max-h-[309px]  overflow-hidden py-1 items-center">
         <CarouselPromo />
+      </section>
+
+      <section className="max-md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
+        {categories.map((category) => (
+          <CategoryItem key={category.id} category={category} />
+        ))}
       </section>
 
       <section className="w-full pl-5 space-y-4">
