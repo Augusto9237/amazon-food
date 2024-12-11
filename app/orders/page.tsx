@@ -18,14 +18,14 @@ export default async function Page() {
     const orders = await getOrders(getFirestore(firebaseServerApp), { email: 'augusto.souza8330@gmail.com' });
 
     return (
-        <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden pt-20 pb-12 px-5">
+        <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden pt-20 pb-24 px-5">
             <div className='flex gap-5 max-sm:gap-3 items-center'>
                 <h1 className='font-semibold text-lg md:text-xl text-secondary-foreground'>Meus Pedidos</h1>
             </div>
 
             <div className="flex flex-col gap-4">
-                {orders.map((order) => (
-                    <Card key={order.id} className="p-5 ">
+                {orders.map((order, i) => (
+                    <Card key={i} className="p-5 ">
                         <Badge variant="sent">
                             {order.status}
                         </Badge>

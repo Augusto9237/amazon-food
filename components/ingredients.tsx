@@ -37,7 +37,7 @@ export function Ingredients({ ingredients, excludedIngredients, setExcludedIngre
     }
 
     return (
-        <Accordion type="single" collapsible>
+        <Accordion type="single" collapsible className="lg:overflow-y-auto">
             <AccordionItem value="item-1">
                 <AccordionTrigger>
                     <span className="text-base text-secondary-foreground font-semibold decoration-transparent">

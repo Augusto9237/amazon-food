@@ -7,9 +7,15 @@ import { ContextCostumer } from "@/providers/context-customers";
 import { formaterCurrency } from "@/utils/formater-currency";
 import Link from "next/link";
 import { ShoppingCart } from "lucide-react";
+import { usePathname } from "next/navigation";
 
 export function CartFoorter() {
     const { cartItems } = useContext(ContextCostumer);
+    const path = usePathname()
+
+    if (path === '/cart') {
+        return null
+    } 
 
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
@@ -23,7 +29,7 @@ export function CartFoorter() {
 
     return (
         <Card className={clsx('max-md:hidden overflow-hidden fixed bottom-0 left-0 right-0 rounded-none items-center', cartItems.length > 0 ? 'h-[74px] px-4 py-3' : 'h-[0px]')}>
-            <div className="flex justify-between w-full items-center">
+            <div className="flex justify-between w-full  max-w-[1184px] items-center mx-auto lg:px-5">
                 <div>
                     <p className="text-foreground">Total</p>
                     <div className="flex gap-1 items-center">

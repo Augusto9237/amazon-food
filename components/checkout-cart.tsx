@@ -23,12 +23,12 @@ export function CheckoutCart() {
 
     async function handleOrderSubmit() {
         if (!cartItems) return null;
-        // if (session === null) return null
+        if (session === null) return null
 
         try {
             const data: DocumentData = {
-                customerName: "test",
-                customerEmail: "email.test@gmail.com",
+                customerName: session?.displayName,
+                customerEmail: session?.email,
                 table: 'teste',
                 tableId: 'teste',
                 items: cartItems,

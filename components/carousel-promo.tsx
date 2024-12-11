@@ -17,7 +17,7 @@ export function CarouselPromo() {
   return (
     <AspectRatio ratio={16 / 9}>
       <Carousel
-        className="w-full"
+        className="w-full h-auto"
         opts={{
           loop: true
         }}
@@ -27,17 +27,18 @@ export function CarouselPromo() {
           }),
         ]}
       >
-        <CarouselContent >
+        <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
             <CarouselItem key={index} >
+
               <BannerItem />
+
             </CarouselItem>
           ))}
         </CarouselContent>
 
         <CarouselPrevious className="left-1" variant="ghost" />
         <CarouselNext className="right-1" variant="ghost" />
-      </Carousel>
-    </AspectRatio >
+      </Carousel> </AspectRatio>
   )
 }

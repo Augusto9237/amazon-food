@@ -144,7 +144,6 @@ export async function getOrders(db: Firestore, filters = {}) {
     return results.docs.map(doc => {
         return {
             ...doc.data(),
-            // Only plain objects can be passed to Client Components from Server Components
         };
     });
 }

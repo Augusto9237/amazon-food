@@ -14,7 +14,7 @@ import {
 } from "@/lib/firebase/auth";
 
 import { Button } from "./ui/button";
-import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText } from "lucide-react";
+import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText, User2 } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
 import { SetStateAction, useEffect, useState } from "react";
@@ -24,7 +24,6 @@ import { useRouter } from "next/navigation";
 import { User } from "firebase/auth";
 import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
-import { ActiveLink } from "./active-links";
 
 interface HeaderProps {
     initialUser: User | null
@@ -78,7 +77,7 @@ export function Header({ initialUser }: HeaderProps) {
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
-            <div className="flex justify-between w-full max-w-screen-lg items-center px-5 py-3 mx-auto">
+            <div className="flex justify-between w-full  max-w-[1184px] items-center px-5 py-3 mx-auto">
                 <Link href="/">
                     <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
                         Amazon
@@ -103,7 +102,7 @@ export function Header({ initialUser }: HeaderProps) {
                             <div className="items-center flex gap-3 my-5">
                                 <Avatar>
                                     <AvatarFallback>
-                                        {user.displayName?.toUpperCase()}
+                                        <User2 size={48}/>
                                     </AvatarFallback>
 
                                     {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={user.photoURL!} />}
