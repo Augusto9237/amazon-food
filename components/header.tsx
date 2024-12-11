@@ -17,13 +17,15 @@ import { Button } from "./ui/button";
 import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText, User2 } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
-import { SetStateAction, useEffect, useState } from "react";
+import { SetStateAction, useContext, useEffect, useState } from "react";
 
 import { firebaseConfig } from "@/lib/firebase/config";
 import { useRouter } from "next/navigation";
 import { User } from "firebase/auth";
 import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
+import { ContextCostumer } from "@/providers/context-customers";
+import { toast } from "@/hooks/use-toast";
 
 interface HeaderProps {
     initialUser: User | null
@@ -73,7 +75,18 @@ function useUserSession(initialUser: HeaderProps['initialUser']) {
 
 
 export function Header({ initialUser }: HeaderProps) {
+    const { toastNotifications } = useContext(ContextCostumer);
     const user = useUserSession(initialUser);
+
+    useEffect(() => {
+        if (toastNotifications.title !== '') {
+            toast({
+                title: toastNotifications.title,
+                description: toastNotifications.description,
+                variant: toastNotifications.variant,
+            })
+        }
+    },[toastNotifications])
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
@@ -102,7 +115,7 @@ export function Header({ initialUser }: HeaderProps) {
                             <div className="items-center flex gap-3 my-5">
                                 <Avatar>
                                     <AvatarFallback>
-                                        <User2 size={48}/>
+                                        <User2 size={48} />
                                     </AvatarFallback>
 
                                     {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={user.photoURL!} />}

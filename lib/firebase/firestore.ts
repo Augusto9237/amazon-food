@@ -133,7 +133,7 @@ export async function createOrder(order: DocumentData) {
         numberOrder: newOrderId, // Return the sequential ID
     }
 
-    
+
 }
 
 export async function getOrders(db: Firestore, filters = {}) {
@@ -147,5 +147,42 @@ export async function getOrders(db: Firestore, filters = {}) {
         };
     });
 }
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getOrdersSnapshot(cb: any, filters = {}) {
+    if (typeof cb !== "function") {
+        console.log("Error: The callback parameter is not a function");
+        return;
+    }
+
+    let q = query(collection(firedb, "orders"));
+    q = applyQueryFilters(q, filters);
+
+    const orders = onSnapshot(q, querySnapshot => {
+        const results = querySnapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data(),
+        }));
+
+        // Detect changes (added, modified, removed)
+        const changes = querySnapshot.docChanges().map(change => {
+            if (change.type === "modified") {
+                return {
+                    type: change.type,
+                    doc: {
+                        id: change.doc.id,
+                        ...change.doc.data(),
+                    }
+                };
+            } else return null;
+        });
+
+        // Pass both the results and changes to the callback
+        cb({ results, changes });
+    });
+
+    return orders;
+}
+
 
 export { firedb };

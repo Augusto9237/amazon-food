@@ -1,6 +1,6 @@
 'use client';
 import { Dispatch, SetStateAction, createContext } from "react";
-import { CartItem, ProductType } from "./provider-customer";
+import { CartItem, ProductType, ToastNotificationsProps } from "./provider-customer";
 
 export interface ContextCustomerProps {
     // categories: DocumentData[];
@@ -13,6 +13,8 @@ export interface ContextCustomerProps {
     handleDecrementCartItem(product: ProductType): void;
     deleteCartItemById(array: CartItem[], productId: string): Promise<void>;
     isLoadingCart: boolean;
+    toastNotifications: ToastNotificationsProps;
+    setToastNotifications: Dispatch<SetStateAction<ToastNotificationsProps>>
     // loadingOrders: boolean;
     // status: DocumentData;
     // filterPromo(id: string): { promoPrice: number; };

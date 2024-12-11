@@ -15,7 +15,7 @@ export function CartFoorter() {
 
     if (path === '/cart') {
         return null
-    } 
+    }
 
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
@@ -28,7 +28,7 @@ export function CartFoorter() {
     const rate = calculatePercentage(total, percentage);
 
     return (
-        <Card className={clsx('max-md:hidden overflow-hidden fixed bottom-0 left-0 right-0 rounded-none items-center', cartItems.length > 0 ? 'h-[74px] px-4 py-3' : 'h-[0px]')}>
+        <Card className={clsx('max-md:hidden overflow-hidden fixed bottom-0 left-0 right-0 rounded-none items-center transition-transform duration-75', cartItems.length > 0 ? 'h-[74px] px-4 py-3' : 'h-[0px]')}>
             <div className="flex justify-between w-full  max-w-[1184px] items-center mx-auto lg:px-5">
                 <div>
                     <p className="text-foreground">Total</p>

@@ -17,9 +17,9 @@ const badgeVariants = cva(
         outline: "text-foreground",
         sent:
           "border-transparent bg-yellow-500 text-primary-foreground shadow hover:bg-primary/80",
-        finished:
-          "border-transparent bg-sky-500 text-primary-foreground shadow hover:bg-primary/80",
         success:
+          "border-transparent bg-sky-500 text-primary-foreground shadow hover:bg-primary/80",
+        finished:
           "border-transparent bg-emerald-500 text-primary-foreground shadow hover:bg-primary/80",
       },
     },

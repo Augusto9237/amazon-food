@@ -2,8 +2,8 @@
 "use client";
 import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
-import { useToast } from "@/hooks/use-toast";
-
+import { getOrdersSnapshot } from "@/lib/firebase/firestore";
+import { DocumentData } from "firebase/firestore";
 
 export interface ProductType {
     id: string;
@@ -24,10 +24,16 @@ interface GlobalsProps {
     children: ReactNode;
 }
 
+export interface ToastNotificationsProps {
+    title: string;
+    description: string;
+    variant: "default" | "destructive" | "success" | "warning" | "info" | null | undefined
+}
+
 export const ProviderCostumer = ({ children }: GlobalsProps) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
-    const { toast } = useToast()
+    const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
     // const { data } = useSession()
     // const { documents: orders, isLoading: loadingOrders, messagesStatus: status } = useGetDocsByEmail(data?.user?.email! as string);
     // // const params = useParams();
@@ -38,6 +44,26 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
     //     setTable(tableId);
     //     localStorage.setItem('tabId', tableId)
     // }, [])
+
+    useEffect(() => {
+        const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+            if (data.changes[0]?.type === "modified") {
+                console.log("data", data.changes)
+                setToastNotifications({
+                    title: `Pedido Nº ${data.changes[0].doc.numberOrder} teve seu status alterado`,
+                    description: `O pedido está ${data.changes[0].doc.status}`,
+                    variant: 'default'
+                })
+            }
+        }, { email: 'augusto.souza8330@gmail.com' });
+
+        return () => {
+            if (unsubscribe) {
+                unsubscribe();
+
+            }
+        };
+    }, []);
 
 
     useEffect(() => {
@@ -89,7 +115,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             if (itemIndex < 0) {
                 const newItem = {
                     quantity: quantity,
-                    product:{
+                    product: {
                         id: product.id,
                         name: product.name,
                         subtitle: product.subtitle,
@@ -176,6 +202,8 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             handleDecrementCartItem,
             deleteCartItemById,
             isLoadingCart,
+            toastNotifications,
+            setToastNotifications,
             // loadingOrders,
             // status,
             // // filterPromo,
