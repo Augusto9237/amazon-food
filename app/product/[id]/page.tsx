@@ -21,7 +21,7 @@ export default async function Page({
             <div className="absolute top-[4.5rem] lg:top-24 left-4">
                 <ButtonBack />
             </div>
-            <div className="lg:flex lg: pt-20">
+            <div className="lg:flex lg:pt-20">
                 <img className="w-full h-full max-sm:min-h-[362px] max-sm:max-h-[362px] md:max-h-[500px] lg:rounded-lg  max object-cover" src={product?.image} alt={product?.name} />
 
                 <div className='flex flex-col h-full w-full lg:max-h-[507px] p-5 gap-4 overflow-y-hidden'>
