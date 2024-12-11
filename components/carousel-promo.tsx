@@ -11,34 +11,33 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { BannerItem } from "./banner-item"
-import { AspectRatio } from "./ui/aspect-ratio"
 
 export function CarouselPromo() {
   return (
-    <AspectRatio ratio={16 / 9}>
-      <Carousel
-        className="w-full h-auto"
-        opts={{
-          loop: true
-        }}
-        plugins={[
-          Autoplay({
-            delay: 4000,
-          }),
-        ]}
-      >
-        <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} >
+    <Carousel
+      className="w-full"
+      opts={{
+        loop: true
+      }}
+      plugins={[
+        Autoplay({
+          delay: 4000,
+        }),
+      ]}
+    >
+      <CarouselContent>
+        {Array.from({ length: 5 }).map((_, index) => (
+          <CarouselItem key={index} >
 
-              <BannerItem />
+            <BannerItem />
 
-            </CarouselItem>
-          ))}
-        </CarouselContent>
+          </CarouselItem>
+        ))}
+      </CarouselContent>
 
-        <CarouselPrevious className="left-1" variant="ghost" />
-        <CarouselNext className="right-1" variant="ghost" />
-      </Carousel> </AspectRatio>
+      <CarouselPrevious className="left-1" variant="ghost" />
+      <CarouselNext className="right-1" variant="ghost" />
+    </Carousel>
+
   )
 }

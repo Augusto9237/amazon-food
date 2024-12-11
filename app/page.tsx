@@ -15,7 +15,7 @@ export default async function Page() {
   const products = await getProducts(getFirestore(firebaseServerApp));
 
   return (
-    <div className="flex flex-col gap-5 w-full pt-20 h-full">
+    <div className="space-y-5 w-full pt-20 h-full">
       <section className="px-5">
         <InputSearch />
       </section>
@@ -26,9 +26,10 @@ export default async function Page() {
         ))}
       </section>
 
-      <section className="w-full px-5 h-full max-md:max-h-[148px] max-lg:max-h-[309px] lg:max-h-[450px]  overflow-hidden items-center">
+      <section className="flex flex-1 h-fit px-5">
         <CarouselPromo />
       </section>
+
 
       <section className="max-md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
