@@ -18,13 +18,13 @@ export default async function Page({
 
     return (
         <main className="relative min-h-screen h-full pb-8">
-            <div className="absolute top-[4.5rem] lg:top-24 left-4">
+            <div className="absolute top-[4.5rem] lg:top-24 left-4 lg:left-8">
                 <ButtonBack />
             </div>
-            <div className="lg:flex lg:pt-20">
+            <div className="lg:flex lg:pt-20 lg:px-5 lg:gap-5">
                 <img className="w-full h-full max-sm:min-h-[362px] max-sm:max-h-[362px] md:max-h-[500px] lg:rounded-lg  max object-cover" src={product?.image} alt={product?.name} />
 
-                <div className='flex flex-col h-full w-full lg:max-h-[507px] p-5 gap-4 overflow-y-hidden'>
+                <div className='flex flex-col h-full w-full lg:max-h-[507px] p-5 lg:px-0 gap-4 overflow-y-hidden'>
                     <div className="flex flex-col w-full">
                         <h2 className="text-xl text-primary font-semibold">{product?.name}</h2>
                         <span className="text-sm">{product?.subtitle}</span>
@@ -62,7 +62,7 @@ export default async function Page({
                     </section>
                 </div>
             </div>
-            <section className="w-full space-y-4 my-5 max-md:hidden">
+            <section className="w-full space-y-4 my-5 px-5 max-md:hidden">
                 <div className='flex justify-between w-full items-center pr-5'>
                     <h1 className='text-secondary-foreground font-semibold'>
                         Produtos relacionados
