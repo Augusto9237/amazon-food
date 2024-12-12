@@ -35,13 +35,13 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
             image: product?.image,
             excludedIngredients: excludedIngredients.map((item) => item.name)
         };
-        
+
         try {
             handleAddToCart(convertedProduct, quantity);
             toast({
                 title: "Produto adicionado ao carrinho",
                 description: `O produto ${product?.name} foi adicionado com sucesso`,
-                variant: "success",
+                variant: "finished",
             })
         } catch (error) {
             console.log(error)
@@ -52,6 +52,14 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
             })
         }
     }
+
+    function applyDiscount(price: number, discountPercentage: number): number {
+        const discountAmount = (price * discountPercentage) / 100;
+        const finalPrice = price - discountAmount;
+        return finalPrice;
+    }
+
+
     return (
         <>
             <Ingredients ingredients={product?.ingredients} excludedIngredients={excludedIngredients} setExcludedIngredients={setExcludedIngredients} />
@@ -73,23 +81,23 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
                         </Button>
                     </div>
                     {
-                        // promotion.promoPrice > 0 ? (
-                        //     <div className="flex flex-col items-end">
-                        //         <span className="text-textColor-100/70 line-through">
-                        //             {formatReal(Number(productDetails.price))}
-                        //         </span>
-                        //         <h1 className="text-primary text-xl font-semibold flex items-center gap-2">
-                        //             <RiPriceTag3Fill />
-                        //             {formatReal(Number(promotion.promoPrice))}
-                        //         </h1>
-                        //     </div>
+                        product?.discountPercentage > 0 ? (
+                            <div className="flex flex-col items-end">
+                                <span className="text-sm line-through">
+                                    {formaterCurrency(Number(product?.price))}
+                                </span>
+                                <h1 className="text-primary text-xl font-semibold flex items-center gap-2">
+    
+                                    {formaterCurrency(applyDiscount(Number(product?.price), product?.discountPercentage))}
+                                </h1>
+                            </div>
 
-                        // ) :
-                        //     (
+                        ) :
+                            (
                         <h1 className="text-secondary-foreground text-xl font-semibold">
                             {formaterCurrency(Number(product?.price))}
                         </h1>
-                        // )
+                        )
                     }
                 </div>
                 <Button onClick={addToCart}>
