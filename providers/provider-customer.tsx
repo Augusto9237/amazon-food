@@ -27,7 +27,7 @@ interface GlobalsProps {
 export interface ToastNotificationsProps {
     title: string;
     description: string;
-    variant: "default" | "destructive" | "success" | "warning" | "info" | null | undefined
+    variant: "default" | "destructive" | "sent" | "success" | "finished" | null | undefined
 }
 
 export const ProviderCostumer = ({ children }: GlobalsProps) => {
@@ -42,7 +42,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
                 setToastNotifications({
                     title: `Pedido Nº ${data.changes[0].doc.numberOrder} teve seu status alterado`,
                     description: `O pedido está ${data.changes[0].doc.status === 'onHold' && 'Em espera' || data.changes[0].doc.status === 'inPreparation' && 'Em preparação' || data.changes[0].doc.status === 'ready' && 'Pronto' || data.changes[0].doc.status === 'paid' && 'Pago' || data.changes[0].doc.status === 'finished' && 'Finalizado'}`,
-                    variant: `${data.changes[0].doc.status === 'onHold' && "info" || data.changes[0].doc.status === 'inPreparation' && "warning"|| data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'default' || 'default'}`
+                    variant: `${data.changes[0].doc.status === 'onHold' && "default" || data.changes[0].doc.status === 'inPreparation' && "sent"|| data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'finished' || 'default'}`
                 })
             }
         }, { email: 'augusto.souza8330@gmail.com' });
