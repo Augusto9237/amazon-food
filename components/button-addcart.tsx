@@ -65,7 +65,7 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
             <Ingredients ingredients={product?.ingredients} excludedIngredients={excludedIngredients} setExcludedIngredients={setExcludedIngredients} />
             <div className="flex flex-col flex-1 justify-end gap-4">
                 <div className="flex w-full justify-between items-center ">
-                    <div className="flex justify-between gap-4">
+                    <div className="flex justify-between gap-4 items-center">
                         <Button
                             onClick={() => setQuantity((prev) => (prev > 1 ? prev - 1 : prev))}
                             className="bg-primary/30 w-7 h-7"
