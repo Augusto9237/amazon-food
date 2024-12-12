@@ -32,12 +32,9 @@ interface HeaderProps {
 }
 
 function useUserSession(initialUser: HeaderProps['initialUser']) {
-    // The initialUser comes from the server via a server component
     const [user, setUser] = useState(initialUser);
     const router = useRouter();
 
-    // Register the service worker that sends auth state back to server
-    // The service worker is built with npm run build-service-worker
     useEffect(() => {
         if ("serviceWorker" in navigator) {
             const serializedFirebaseConfig = encodeURIComponent(JSON.stringify(firebaseConfig));
