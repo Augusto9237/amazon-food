@@ -34,25 +34,15 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
-    // const { data } = useSession()
-    // const { documents: orders, isLoading: loadingOrders, messagesStatus: status } = useGetDocsByEmail(data?.user?.email! as string);
-    // // const params = useParams();
-    // const tableId = params.table as string;
-    // const [table, setTable] = useState('')
-
-    // useEffect(() => {
-    //     setTable(tableId);
-    //     localStorage.setItem('tabId', tableId)
-    // }, [])
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
             if (data.changes[0]?.type === "modified") {
-                console.log("data", data.changes)
+
                 setToastNotifications({
                     title: `Pedido Nº ${data.changes[0].doc.numberOrder} teve seu status alterado`,
-                    description: `O pedido está ${data.changes[0].doc.status}`,
-                    variant: 'default'
+                    description: `O pedido está ${data.changes[0].doc.status === 'onHold' && 'Em espera' || data.changes[0].doc.status === 'inPreparation' && 'Em preparação' || data.changes[0].doc.status === 'ready' && 'Pronto' || data.changes[0].doc.status === 'paid' && 'Pago' || data.changes[0].doc.status === 'finished' && 'Finalizado'}`,
+                    variant: `${data.changes[0].doc.status === 'onHold' && "info" || data.changes[0].doc.status === 'inPreparation' && "warning"|| data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'default' || 'default'}`
                 })
             }
         }, { email: 'augusto.souza8330@gmail.com' });

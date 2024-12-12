@@ -16,11 +16,11 @@ const badgeVariants = cva(
           "border-transparent bg-destructive text-destructive-foreground shadow hover:bg-destructive/80",
         outline: "text-foreground",
         sent:
-          "border-transparent bg-yellow-500 text-primary-foreground shadow hover:bg-primary/80",
+          "border-transparent bg-yellow-500 text-primary-foreground shadow hover:bg-yellow-600/80",
         success:
-          "border-transparent bg-sky-500 text-primary-foreground shadow hover:bg-primary/80",
+          "border-transparent bg-sky-500 text-primary-foreground shadow hover:bg-sky-600/80",
         finished:
-          "border-transparent bg-emerald-500 text-primary-foreground shadow hover:bg-primary/80",
+          "border-transparent bg-emerald-500 text-primary-foreground shadow hover:bg-emerald-600/80",
       },
     },
     defaultVariants: {

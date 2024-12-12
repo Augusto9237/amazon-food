@@ -9,10 +9,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
-import { ContextCostumer } from "@/providers/context-customers";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { DocumentData } from "firebase/firestore";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface OrderListProps {
     initialOrders: DocumentData[]
@@ -29,7 +28,6 @@ export function OrderList({ initialOrders }: OrderListProps) {
         return () => {
             if (unsubscribe) {
                 unsubscribe();
-
             }
         };
     }, []);

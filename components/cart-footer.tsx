@@ -13,7 +13,7 @@ export function CartFoorter() {
     const { cartItems } = useContext(ContextCostumer);
     const path = usePathname()
 
-    if (path === '/cart') {
+    if (path === '/cart' || path === '/orders') {
         return null
     }
 
