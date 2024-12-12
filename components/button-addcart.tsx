@@ -7,6 +7,7 @@ import { formaterCurrency } from '@/utils/formater-currency';
 import { Ingredients } from './ingredients';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { applyDiscount } from '@/utils/apply-discount';
 
 interface ProductProps {
     product: {
@@ -53,13 +54,6 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
         }
     }
 
-    function applyDiscount(price: number, discountPercentage: number): number {
-        const discountAmount = (price * discountPercentage) / 100;
-        const finalPrice = price - discountAmount;
-        return finalPrice;
-    }
-
-
     return (
         <>
             <Ingredients ingredients={product?.ingredients} excludedIngredients={excludedIngredients} setExcludedIngredients={setExcludedIngredients} />
@@ -87,7 +81,6 @@ export function ButtonAddcart({ product, idProduct }: ProductProps) {
                                     {formaterCurrency(Number(product?.price))}
                                 </span>
                                 <h1 className="text-primary text-xl font-semibold flex items-center gap-2">
-    
                                     {formaterCurrency(applyDiscount(Number(product?.price), product?.discountPercentage))}
                                 </h1>
                             </div>
