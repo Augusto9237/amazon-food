@@ -33,17 +33,18 @@ export function CheckoutCart() {
                 tableId: 'teste',
                 items: cartItems,
                 rate: rate,
-                total: total
+                total: total,
+                status: 'onHold'
             }
 
             const order = await createOrder(data)
             toast({
                 title: 'Pedido enviado com sucesso',
                 description: `Pedido Nº ${order.numberOrder} enviado com sucesso`,
-                variant: 'success'
+                variant: "finished"
             })
             setCartItems([])
-            localStorage.removeItem('cartItem');
+            localStorage.removeItem('cartItems');
             return order
             
         } catch (error) {

@@ -15,7 +15,7 @@ import {
 
 import { db as firedb } from "../firebase/clientApp";
 
-function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, name, email }: { category?: string, name?: string, email?: string }) {
+function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, name, email, productId }: { category?: string, name?: string, email?: string, productId?: string }) {
     if (category) {
         q = query(q, where("category", "==", category));
     }
@@ -24,6 +24,9 @@ function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, nam
     }
     if (email) {
         q = query(q, where("customerEmail", "==", email));
+    }
+    if (productId) {
+        q = query(q, where("productId", "==", productId));
     }
     return q;
 }
@@ -89,7 +92,7 @@ export async function getProductById(db = firedb, productId: string) {
     const docRef = doc(db, "products", productId);
     const docSnap = await getDoc(docRef);
     return {
-        ...docSnap.data()
+        ...docSnap.data(),
     };
 }
 
@@ -124,7 +127,7 @@ export async function createOrder(order: DocumentData) {
         rate: order.rate,
         subtotal: order.total,
         total: order.rate + order.total,
-        status: 'todo',
+        status: "onHold",
         createdAt: new Date().toISOString(),
     });
 
@@ -132,8 +135,6 @@ export async function createOrder(order: DocumentData) {
         ...data,
         numberOrder: newOrderId, // Return the sequential ID
     }
-
-
 }
 
 export async function getOrders(db: Firestore, filters = {}) {
@@ -184,5 +185,80 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
     return orders;
 }
 
+export async function getFavorites(db: Firestore, filters = {}) {
+    let q = query(collection(db, "favorites"));
+
+    q = applyQueryFilters(q, filters);
+    const results = await getDocs(q);
+    const favoritesWithProducts = await Promise.all(
+        results.docs.map(async (docSnapshot) => {
+            const favoriteData = docSnapshot.data();
+            const productId = favoriteData.productId;
+
+            // Busca o produto relacionado usando o productId
+            const productRef = doc(db, "products", productId);
+            const productSnapshot = await getDoc(productRef);
+
+            // Retorna os dados do favorito juntamente com os dados do produto
+            return {
+                id: docSnapshot.id,
+                ...favoriteData,
+                product: productSnapshot.exists() ? productSnapshot.data() : null,
+            };
+        })
+    );
+
+    return favoritesWithProducts;
+}
+
+export async function createFavorites({ productId, customerEmail }: { productId: string, customerEmail: string }) {
+    const db = firedb;
+
+    const favorites = await addDoc(collection(db, "favorites"), {
+        productId: productId,
+        customerEmail: customerEmail,
+        createdAt: new Date().toISOString(),
+    });
+
+    return {
+        ...favorites,
+        id: productId,
+    }
+}
+
+export async function getFavoriteById(productId: string) {
+    const db = firedb;
+
+    // Verifica se o productId foi fornecido
+    if (!productId) {
+        console.log("Error: Invalid ID received: ", productId);
+        return null;
+    }
+
+    try {
+        // Cria a consulta para buscar o documento com o campo productId igual ao fornecido
+        const q = query(
+            collection(db, 'favorites'),
+            where('productId', '==', productId)
+        );
+
+        // Executa a consulta
+        const querySnapshot = await getDocs(q);
+
+        // Verifica se o documento foi encontrado
+        if (querySnapshot.empty) {
+            console.log("Nenhum documento encontrado com productId:", productId);
+            return null;
+        }
+
+        // Retorna o primeiro documento que corresponder à consulta
+        const favoriteDoc = querySnapshot.docs[0];
+        return { id: favoriteDoc.id, productId: favoriteDoc.data().productId };
+
+    } catch (error) {
+        console.error("Erro ao buscar o documento por productId:", error);
+        return null;
+    }
+}
 
 export { firedb };

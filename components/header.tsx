@@ -150,9 +150,9 @@ export function Header({ initialUser }: HeaderProps) {
                                 Meus Pedidos
                             </Link>
 
-                            <Link href="/" className="flex gap-2 items-center">
+                            <Link href="/favorites" className="flex gap-2 items-center">
                                 <Heart />
-                                Pratos favoritos
+                                Pratos Favoritos
                             </Link>
                         </div>
 
