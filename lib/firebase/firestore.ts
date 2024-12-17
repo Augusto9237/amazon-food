@@ -11,6 +11,7 @@ import {
     Firestore,
     addDoc,
     runTransaction,
+    deleteDoc,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/clientApp";
@@ -188,6 +189,7 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
 export async function getFavorites(db: Firestore, filters = {}) {
     let q = query(collection(db, "favorites"));
 
+
     q = applyQueryFilters(q, filters);
     const results = await getDocs(q);
     const favoritesWithProducts = await Promise.all(
@@ -195,11 +197,9 @@ export async function getFavorites(db: Firestore, filters = {}) {
             const favoriteData = docSnapshot.data();
             const productId = favoriteData.productId;
 
-            // Busca o produto relacionado usando o productId
             const productRef = doc(db, "products", productId);
             const productSnapshot = await getDoc(productRef);
 
-            // Retorna os dados do favorito juntamente com os dados do produto
             return {
                 id: docSnapshot.id,
                 ...favoriteData,
@@ -221,25 +221,30 @@ export async function createFavorites({ productId, customerEmail }: { productId:
     });
 
     return {
-        ...favorites,
-        id: productId,
+        id: favorites.id,
+        productId: productId,
+        customerEmail: customerEmail,
     }
 }
 
-export async function getFavoriteById(productId: string) {
+export async function getFavoriteById(productId: string, customerEmail: string | null | undefined) {
     const db = firedb;
 
-    // Verifica se o productId foi fornecido
+    if (!customerEmail) {
+        console.log("Error: Invalid ID received: ", productId);
+        return null;
+    }
+
     if (!productId) {
         console.log("Error: Invalid ID received: ", productId);
         return null;
     }
 
     try {
-        // Cria a consulta para buscar o documento com o campo productId igual ao fornecido
         const q = query(
             collection(db, 'favorites'),
-            where('productId', '==', productId)
+            where('productId', '==', productId),
+            where('customerEmail', '==', customerEmail)
         );
 
         // Executa a consulta
@@ -260,5 +265,11 @@ export async function getFavoriteById(productId: string) {
         return null;
     }
 }
+
+export function deleteFavorites(favoriteId: string){
+    const db = firedb;
+    const docRef = doc(db, "favorites", favoriteId);
+    return deleteDoc(docRef);
+} 
 
 export { firedb };

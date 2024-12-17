@@ -36,7 +36,7 @@ export default async function Page() {
           <CategoryItem key={category.id} category={category} />
         ))}
       </section>
-
+      
       <section className="w-full pl-5 space-y-4">
         <div className='flex justify-between w-full items-center pr-5'>
           <h1 className='text-secondary-foreground font-semibold'>

@@ -5,7 +5,7 @@ import { DocumentData, getFirestore } from "firebase/firestore";
 
 export default async function Page() {
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
-    const favorites: DocumentData[] = await getFavorites(getFirestore(firebaseServerApp), { email: 'augusto.souza8330@gmail.com' });
+    const favorites: DocumentData[] = await getFavorites(getFirestore(firebaseServerApp), { email: "none" });
 
     return (
         <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden pt-20 pb-24 px-5">
