@@ -33,6 +33,7 @@ export default async function RootLayout({
 }>) {
 
   const { currentUser } = await getAuthenticatedAppForUser();
+  console.log(currentUser)
 
   return (
     <html lang="pt-br">

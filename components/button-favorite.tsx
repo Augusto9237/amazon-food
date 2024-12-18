@@ -5,6 +5,7 @@ import { Heart } from 'lucide-react'
 import { createFavorites, deleteFavorites, getFavoriteById } from '@/lib/firebase/firestore'
 import { DocumentData } from 'firebase/firestore'
 import { useUser } from '@/hooks/use-User'
+import { toast } from '@/hooks/use-toast'
 
 interface ButtonFavoriteProps {
     productId: string
@@ -20,7 +21,7 @@ export default function ButtonFavorite({ productId }: ButtonFavoriteProps) {
         const fetchFavorite = async () => {
             if (productId) {
                 try {
-                    const data = await getFavoriteById(productId, 'augusto.souza8330@gmail.com');
+                    const data = await getFavoriteById(productId, session?.email);
                     if (data) {
                         setIsFavoriteId(data.id)
                         setIsProductFavoriteId(data.productId);
@@ -37,25 +38,36 @@ export default function ButtonFavorite({ productId }: ButtonFavoriteProps) {
             setIsFavoriteId(null);
         };
 
-    }, [productId]);
+    }, [productId, session?.email]);
 
 
 
     async function handleAddFavorite() {
-        // if (session) {
-            const data: DocumentData = await createFavorites({ productId: productId, customerEmail: 'augusto.souza8330@gmail.com' })
+        if (session) {
+            const data: DocumentData = await createFavorites({ productId: productId, customerEmail: session.email! })
 
             if (data) {
                 setIsFavoriteId(data.id)
                 setIsProductFavoriteId(data.productId)
+                toast({
+                    title: 'Adicionado aos favoritos',
+                    description: 'Produto adicionado aos favoritos',
+                    variant: 'default'
+                })
             }
-        // }
+        }
     }
 
     async function handleDeleteFavorite() {
         if (isFavoriteId) {
             await deleteFavorites(isFavoriteId)
             setIsProductFavoriteId(null)
+            setIsFavoriteId(null);
+            toast({
+                title: 'Removido dos favoritos',
+                description: 'Produto removido dos favoritos',
+                variant: 'destructive'
+            })
         }
     }
 

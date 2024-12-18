@@ -4,7 +4,7 @@ import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { DocumentData, getFirestore } from "firebase/firestore";
 
 export default async function Page() {
-    const { firebaseServerApp } = await getAuthenticatedAppForUser();
+    const { firebaseServerApp} = await getAuthenticatedAppForUser();
     const favorites: DocumentData[] = await getFavorites(getFirestore(firebaseServerApp), { email: "none" });
 
     return (
