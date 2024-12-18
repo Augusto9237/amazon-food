@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
-import "./globals.css";
+import "../globals.css";
 import { Container } from "@/components/container";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -9,17 +8,6 @@ import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
 
 export const dynamic = "force-dynamic";
-
-const geistSans = localFont({
-  src: "./fonts/GeistVF.woff",
-  variable: "--font-geist-sans",
-  weight: "100 900",
-});
-const geistMono = localFont({
-  src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
-  weight: "100 900",
-});
 
 export const metadata: Metadata = {
   title: "Amazon Food",
@@ -33,12 +21,11 @@ export default async function RootLayout({
 }>) {
 
   const { currentUser } = await getAuthenticatedAppForUser();
-  console.log(currentUser)
 
   return (
     <html lang="pt-br">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={` antialiased`}
       >
         <ProviderCostumer>
           <Header initialUser={currentUser} />
