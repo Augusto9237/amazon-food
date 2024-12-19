@@ -1,5 +1,7 @@
+import { ChartSales } from "@/components/chart-sales";
 import { RecentSales } from "@/components/recent-sales";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { DollarSign, ScrollText, TrendingUp, Users } from "lucide-react";
 
 export default async function Page() {
@@ -59,10 +61,22 @@ export default async function Page() {
             </section>
 
             <section className="flex max-lg:flex-col gap-4">
-                <Card className="w-full p-5">
-                    chart
-                </Card>
-                <Card className="p-5 w-full max-w-screen-md">
+                <ChartSales />
+
+                <Card className="p-5 w-full lg:max-w-screen-md">
+                    <div className="flex w-full justify-between items-center">
+                        <h2 className="font-semibold text-secondary-foreground">Ultimos pedidos</h2>
+                        <Select>
+                            <SelectTrigger className="w-[120px]">
+                                <SelectValue placeholder="Filtrar por" />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="light">Cliente</SelectItem>
+                                <SelectItem value="dark">Mesa</SelectItem>
+                            </SelectContent>
+                        </Select>
+
+                    </div>
                     <RecentSales />
                 </Card>
 
