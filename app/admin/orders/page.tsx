@@ -1,15 +1,22 @@
 import { OrdersAllList } from "@/components/orders-all-list";
+import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Select } from "@radix-ui/react-select";
+import { Search } from "lucide-react";
 
 export default function Page() {
     return (
         <main className="p-5 space-y-4">
             <Card className="p-5">
-                <CardHeader className="flex flex-row items-center justify-between p-0">
-                    <Input placeholder="Pesquisar pedidos" className="max-w-screen-md" />
+                <div className="flex flex-row items-center justify-between p-0">
+                    <div className="flex w-full lg:max-w-screen-md relative">
+                        <Input placeholder="Pesquisar pedido" />
+                        <Button size="icon" className="absolute right-0">
+                            <Search size={18} />
+                        </Button>
+                    </div>
                     <Select>
                         <SelectTrigger className="w-[120px]">
                             <SelectValue placeholder="Filtrar por" />
@@ -19,7 +26,7 @@ export default function Page() {
                             <SelectItem value="dark">Mesa</SelectItem>
                         </SelectContent>
                     </Select>
-                </CardHeader>
+                </div>
 
                 <OrdersAllList />
             </Card>

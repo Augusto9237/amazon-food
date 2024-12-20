@@ -5,6 +5,8 @@ import { Input } from "./ui/input";
 import { Search } from "lucide-react";
 import { useState } from "react";
 
+
+
 export function InputSearch() {
     const [searchString, setSearchString] = useState('')
     const { replace } = useRouter()
@@ -19,7 +21,7 @@ export function InputSearch() {
 
     return (
         <div className="flex w-full relative">
-            <Input placeholder="Buscar produtos" className="bg-secondary" onChange={(e) => setSearchString(e.target.value)} />
+            <Input placeholder="Pesquisar produtos" onChange={(e) => setSearchString(e.target.value)} />
             <Button size="icon" className="absolute right-0" onClick={handleChange}>
                 <Search size={18} />
             </Button>
