@@ -14,7 +14,6 @@ export default async function Page() {
                 <h1 className='font-semibold text-lg md:text-xl text-secondary-foreground'>Meus Pedidos</h1>
             </div>
             <OrderList initialOrders={orders} />
-           
         </main>
     )
 }

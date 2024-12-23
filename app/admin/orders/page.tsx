@@ -3,10 +3,16 @@ import { Button } from "@/components/ui/button";
 import { Card} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { getOrders } from "@/lib/firebase/firestore";
+import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { Select } from "@radix-ui/react-select";
+import { DocumentData, getFirestore } from "firebase/firestore";
 import { Search } from "lucide-react";
 
-export default function Page() {
+export default async function Page() {
+    const { firebaseServerApp } = await getAuthenticatedAppForUser();
+    const orders: DocumentData[] = await getOrders(getFirestore(firebaseServerApp));
+
     return (
         <main className="p-5 space-y-4">
             <Card className="p-5">
@@ -27,8 +33,7 @@ export default function Page() {
                         </SelectContent>
                     </Select>
                 </div>
-
-                <OrdersAllList />
+                <OrdersAllList initialOrders={orders}/>
             </Card>
         </main>
     )
