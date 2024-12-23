@@ -5,7 +5,7 @@ import GoogleProvider from "next-auth/providers/google"
 export default {
      providers: [
         GoogleProvider({
-            clientId: process.env.NEXT_PUBLIC_FIREBASE_CLIENT_ID,
+            clientId: process.env.NEXT_PUBLIC_FIREBASE_CLIENT_ID2,
             clientSecret: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
             authorization: {
                 params: {
