@@ -26,6 +26,7 @@ import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ContextCostumer } from "@/providers/context-customers";
 import { toast } from "@/hooks/use-toast";
+import { loginGoogle } from "@/actions/auth";
 
 interface HeaderProps {
     initialUser: User | null
@@ -83,7 +84,11 @@ export function Header({ initialUser }: HeaderProps) {
                 variant: toastNotifications.variant,
             })
         }
-    },[toastNotifications])
+    }, [toastNotifications])
+
+    async function handleSignOut() {
+        await loginGoogle()
+    }
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
@@ -131,7 +136,7 @@ export function Header({ initialUser }: HeaderProps) {
                                     Olá! faça o login.
                                 </span>
 
-                                <Button size="icon" onClick={signInWithGoogle}>
+                                <Button size="icon" onClick={handleSignOut}>
                                     <LogInIcon />
                                 </Button>
                             </div>
