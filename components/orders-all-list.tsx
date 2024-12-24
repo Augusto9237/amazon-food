@@ -10,7 +10,6 @@ import {
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -125,7 +124,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
               </div>
               <Separator />
               <div>
-                <DialogDescription className="text-xs">
+                <div className="text-xs">
                   <div className="flex justify-between border-b border-inherit py-2">
                     Subtotal: <span>{formaterCurrency(Number(order.subtotal))}</span>
                   </div>
@@ -135,7 +134,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   <div className="flex justify-between text-sm py-2">
                     Total: <span className="font-semibold">{formaterCurrency(Number(order.total))}</span>
                   </div>
-                </DialogDescription>
+                </div>
               </div>
             </DialogContent>
           </Dialog>
