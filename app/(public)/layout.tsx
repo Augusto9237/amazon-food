@@ -3,7 +3,6 @@ import "../globals.css";
 import { Container } from "@/components/container";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
 
@@ -20,7 +19,7 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  const { currentUser } = await getAuthenticatedAppForUser();
+  // const { currentUser } = await getAuthenticatedAppForUser();
 
   return (
     <html lang="pt-br">
@@ -28,7 +27,7 @@ export default async function RootLayout({
         className={` antialiased`}
       >
         <ProviderCostumer>
-          <Header initialUser={currentUser} />
+          <Header initialUser={null} />
           <Container>
             {children}
           </Container>

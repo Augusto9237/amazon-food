@@ -1,4 +1,9 @@
-const config = {
+import { getApp, getApps, initializeApp } from "firebase/app";
+import { getFirestore } from "@firebase/firestore";
+import { getStorage } from "firebase/storage";
+import { getAuth } from 'firebase/auth';
+
+const config: { [key: string]: string | undefined } = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
@@ -9,10 +14,18 @@ const config = {
 
 // When deployed, there are quotes that need to be stripped
 Object.keys(config).forEach((key) => {
-  const configValue = config[key] + "";
+  const configValue = (config[key] as string) + "";
   if (configValue.charAt(0) === '"') {
     config[key] = configValue.substring(1, configValue.length - 1);
   }
 });
 
 export const firebaseConfig = config;
+
+// Initialize Firebase
+export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+export const storage = getStorage(app);
+export const auth = getAuth();
+const db = getFirestore(app);
+
+export default db;

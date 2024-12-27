@@ -10,67 +10,24 @@ import {
 import {
     signInWithGoogle,
     signOut,
-    onAuthStateChanged
 } from "@/lib/firebase/auth";
 
 import { Button } from "./ui/button";
 import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText, User2 } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
-import { SetStateAction, useContext, useEffect, useState } from "react";
-
-import { firebaseConfig } from "@/lib/firebase/config";
-import { useRouter } from "next/navigation";
-import { User } from "firebase/auth";
+import {  useContext, useEffect, } from "react";
 import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ContextCostumer } from "@/providers/context-customers";
 import { toast } from "@/hooks/use-toast";
-import { loginGoogle } from "@/actions/auth";
+import { useUserSession } from "@/hooks/use-session";
+import { User } from "firebase/auth";
+
 
 interface HeaderProps {
     initialUser: User | null
 }
-
-function useUserSession(initialUser: HeaderProps['initialUser']) {
-    const [user, setUser] = useState(initialUser);
-    const router = useRouter();
-
-    useEffect(() => {
-        if ("serviceWorker" in navigator) {
-            const serializedFirebaseConfig = encodeURIComponent(JSON.stringify(firebaseConfig));
-            const serviceWorkerUrl = `/auth-service-worker.js?firebaseConfig=${serializedFirebaseConfig}`
-
-            navigator.serviceWorker
-                .register(serviceWorkerUrl)
-                .then((registration) => console.log("scope is: ", registration.scope));
-        }
-    }, []);
-
-    useEffect(() => {
-        const unsubscribe = onAuthStateChanged((authUser: SetStateAction<User | null>) => {
-            setUser(authUser)
-        })
-
-        return () => unsubscribe()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    useEffect(() => {
-        onAuthStateChanged((authUser: { email: string | null | undefined; }) => {
-            if (user === undefined) return
-
-            // refresh when user changed to ease testing
-            if (user?.email !== authUser?.email) {
-                router.refresh()
-            }
-        })
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [user])
-
-    return user;
-}
-
 
 export function Header({ initialUser }: HeaderProps) {
     const { toastNotifications } = useContext(ContextCostumer);
@@ -85,10 +42,6 @@ export function Header({ initialUser }: HeaderProps) {
             })
         }
     }, [toastNotifications])
-
-    async function handleSignOut() {
-        await loginGoogle()
-    }
 
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
@@ -136,7 +89,7 @@ export function Header({ initialUser }: HeaderProps) {
                                     Olá! faça o login.
                                 </span>
 
-                                <Button size="icon" onClick={handleSignOut}>
+                                <Button size="icon" onClick={signInWithGoogle}>
                                     <LogInIcon />
                                 </Button>
                             </div>
