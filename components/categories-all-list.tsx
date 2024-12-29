@@ -19,8 +19,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { DocumentData } from "firebase-admin/firestore"
 import { useEffect, useState } from "react"
 import { Button } from "./ui/button";
-import { SquareArrowOutUpRight } from "lucide-react"
-import { getCategoriesSnapshot } from "@/lib/firebase/firestore"
+import { SquareArrowOutUpRight, Trash2Icon } from "lucide-react"
+import { deleteCategory, getCategoriesSnapshot } from "@/lib/firebase/firestore"
+import toast from "react-hot-toast"
+import { ModalFormCategoryEdit } from "./modal-form-category-edit"
 
 
 interface OrdersAllListProps {
@@ -61,6 +63,14 @@ const ModaViewCategory = ({ category }: { category: DocumentData }) => {
   )
 }
 
+async function handleDeleteCategory(category: DocumentData) {
+  try {
+    await deleteCategory(category.id)
+    toast.error('Categoria deletada com sucesso!');
+  } catch (error) {
+    console.error(error)
+  }
+}
 
 export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
   const [categories, setCategories] = useState<DocumentData[]>(initialCategories)
@@ -69,7 +79,7 @@ export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
     const unsubscribe = getCategoriesSnapshot((data: DocumentData[]) => {
       setCategories(data)
     });
-    
+
 
     return () => {
       if (unsubscribe) {
@@ -85,22 +95,28 @@ export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
           <TableHead >Imagem</TableHead>
           <TableHead >Nome</TableHead>
           <TableHead>Uid</TableHead>
-          <TableHead className="text-center">•••</TableHead>
+          <TableHead className="text-right pr-[4.5rem]">•••</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {categories?.map((category) => (
           <TableRow key={category.id} className="hover:cursor-pointer">
             <TableCell className="flex items-center gap-2">
-              <Avatar className="h-8 w-8">
+              <Avatar>
                 <AvatarImage src={category.image} />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
             </TableCell>
             <TableCell>{category.name}</TableCell>
             <TableCell>{category.id} </TableCell>
-            <TableCell className="justify-center text-center">
-              <ModaViewCategory category={category} />
+            <TableCell>
+              <div className="flex justify-end w-full items-center gap-4">
+                <ModaViewCategory category={category} />
+                <ModalFormCategoryEdit category={category} />
+                <Button size='icon' variant="outline" onClick={() => handleDeleteCategory(category)}>
+                  <Trash2Icon />
+                </Button>
+              </div>
             </TableCell>
           </TableRow>
         ))}

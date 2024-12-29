@@ -26,6 +26,6 @@ export const firebaseConfig = config;
 export const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 export const storage = getStorage(app);
 export const auth = getAuth();
-const db = getFirestore(app);
+export const db = getFirestore(app);
 
 export default db;

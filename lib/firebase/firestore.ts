@@ -14,7 +14,7 @@ import {
     deleteDoc,
 } from "firebase/firestore";
 
-import { db as firedb } from "../firebase/clientApp";
+import { db as firedb } from "../firebase/config";
 
 function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, name, email, productId }: { category?: string, name?: string, email?: string, productId?: string }) {
     if (category) {
@@ -68,6 +68,25 @@ export function getCategoriesSnapshot(cb: any, filters = {}) {
     });
 
     return categories;
+}
+
+export async function createCategory(category: DocumentData) {
+    const db = firedb;
+
+    const data = await addDoc(collection(db, "categories"), {
+        name: category.name,
+        image: category.image,
+    });
+
+    return data;
+}
+
+export async function deleteCategory(categoryId: string) {
+    const db = firedb;
+
+    const data = await deleteDoc(doc(db, "categories", categoryId));
+
+    return data;
 }
 
 export async function getProducts(db: Firestore, filters = {}) {
