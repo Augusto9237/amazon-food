@@ -41,9 +41,33 @@ export async function getCategories(db: Firestore, filters = {}) {
         return {
             id: doc.id,
             ...doc.data(),
-            // Only plain objects can be passed to Client Components from Server Components
         };
     });
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getCategoriesSnapshot(cb: any, filters = {}) {
+    if (typeof cb !== "function") {
+        console.log("Error: The callback parameter is not a function");
+        return;
+    }
+
+    let q = query(collection(firedb, "categories"));
+    q = applyQueryFilters(q, filters);
+
+    const categories = onSnapshot(q, querySnapshot => {
+        const results = querySnapshot.docs.map(doc => {
+            return {
+                id: doc.id,
+                ...doc.data(),
+                // Only plain objects can be passed to Client Components from Server Components
+            };
+        });
+
+        cb(results);
+    });
+
+    return categories;
 }
 
 export async function getProducts(db: Firestore, filters = {}) {

@@ -17,9 +17,10 @@ import {
 
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { DocumentData } from "firebase-admin/firestore"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Button } from "./ui/button";
 import { SquareArrowOutUpRight } from "lucide-react"
+import { getCategoriesSnapshot } from "@/lib/firebase/firestore"
 
 
 interface OrdersAllListProps {
@@ -62,19 +63,20 @@ const ModaViewCategory = ({ category }: { category: DocumentData }) => {
 
 
 export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
-  const [categories, setOrders] = useState(initialCategories)
+  const [categories, setCategories] = useState<DocumentData[]>(initialCategories)
 
-  // useEffect(() => {
-  //   const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-  //     setOrders(data.results)
-  //   });
+  useEffect(() => {
+    const unsubscribe = getCategoriesSnapshot((data: DocumentData[]) => {
+      setCategories(data)
+    });
+    
 
-  //   return () => {
-  //     if (unsubscribe) {
-  //       unsubscribe();
-  //     }
-  //   };
-  // }, []);
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, []);
 
   return (
     <Table>
@@ -87,7 +89,7 @@ export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {categories.map((category) => (
+        {categories?.map((category) => (
           <TableRow key={category.id} className="hover:cursor-pointer">
             <TableCell className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
