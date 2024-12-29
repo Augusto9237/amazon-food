@@ -12,6 +12,7 @@ import {
     addDoc,
     runTransaction,
     deleteDoc,
+    updateDoc,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/config";
@@ -74,6 +75,17 @@ export async function createCategory(category: DocumentData) {
     const db = firedb;
 
     const data = await addDoc(collection(db, "categories"), {
+        name: category.name,
+        image: category.image,
+    });
+
+    return data;
+}
+
+export async function updateCategory(categoryId: string, category: DocumentData) {
+    const db = firedb;
+
+    const data = await updateDoc(doc(db, "categories", categoryId), {
         name: category.name,
         image: category.image,
     });

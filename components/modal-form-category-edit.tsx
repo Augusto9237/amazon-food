@@ -16,7 +16,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { useState } from "react";
-import { createCategory } from "@/lib/firebase/firestore";
+import { updateCategory } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 
@@ -34,20 +34,20 @@ export function ModalFormCategoryEdit({ category }: { category: DocumentData }) 
         resolver: zodResolver(formSchema),
         defaultValues: {
             name: category.name,
-            image: category.image0
+            image: category.image,
         },
     })
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            await createCategory(values);
+            await updateCategory(category.id, values);
             form.reset();
             setIsOpen(false)
 
-            toast.success('Categoria criada com sucesso!');
+            toast.success('Categoria editada com sucesso!');
         } catch (error) {
             console.error(error);
-            toast.error('Erro ao criar categoria, tenta novamente!');
+            toast.error('Erro ao editar categoria, tenta novamente!');
         }
 
     }
