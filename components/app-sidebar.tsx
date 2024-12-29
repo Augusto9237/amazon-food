@@ -81,7 +81,7 @@ const data = {
       items: [
         {
           title: "Categorias",
-          url: "#",
+          url: "/admin/categories",
         },
         {
           title: "Produtos",
@@ -93,29 +93,6 @@ const data = {
         },
       ],
     },
-    // {
-    //   title: "Documentation",
-    //   url: "#",
-    //   icon: BookOpen,
-    //   items: [
-    //     {
-    //       title: "Introduction",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Get Started",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Tutorials",
-    //       url: "#",
-    //     },
-    //     {
-    //       title: "Changelog",
-    //       url: "#",
-    //     },
-    //   ],
-    // },
     {
       title: "Usuários",
       url: "#",

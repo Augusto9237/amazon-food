@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
+import { useUserSession } from "@/hooks/use-session";
 
 export interface ProductType {
     id: string;
@@ -34,6 +35,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
+     const session = useUserSession(null);
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
@@ -194,6 +196,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             isLoadingCart,
             toastNotifications,
             setToastNotifications,
+            session,
             // loadingOrders,
             // status,
             // // filterPromo,

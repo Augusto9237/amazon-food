@@ -117,11 +117,11 @@ export async function createOrder(order: DocumentData) {
         return newOrderId;
     });
 
-    // Create a new order with the sequential ID
     const data = await addDoc(collection(db, "orders"), {
         numberOrder: newOrderId, // Sequential order ID
         customerName: order.customerName,
         customerEmail: order.customerEmail,
+        customerPhoto: order.customerPhoto,
         table: "5",
         tableId: "5123",
         items: order.items,
@@ -231,7 +231,7 @@ export async function getFavoriteById(productId: string, customerEmail: string |
     const db = firedb;
 
     if (!customerEmail) {
-        console.log("Error: Invalid ID received: ", productId);
+        console.log("Error: Invalid Email received: ", customerEmail);
         return null;
     }
 
@@ -266,10 +266,10 @@ export async function getFavoriteById(productId: string, customerEmail: string |
     }
 }
 
-export function deleteFavorites(favoriteId: string){
+export function deleteFavorites(favoriteId: string) {
     const db = firedb;
     const docRef = doc(db, "favorites", favoriteId);
     return deleteDoc(docRef);
-} 
+}
 
 export { firedb };

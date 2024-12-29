@@ -5,12 +5,10 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { ContextCostumer } from "@/providers/context-customers";
 import { createOrder } from "@/lib/firebase/firestore";
 import { toast } from "@/hooks/use-toast";
-import { useUser } from "@/hooks/use-User";
 import { DocumentData } from "firebase/firestore";
 
 export function CheckoutCart() {
-    const { cartItems, setCartItems } = useContext(ContextCostumer);
-    const session = useUser()
+    const { cartItems, setCartItems, session } = useContext(ContextCostumer);
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
     }, 0);
@@ -26,84 +24,43 @@ export function CheckoutCart() {
         if (session === null) return null
 
         try {
-            const data: DocumentData = {
-                customerName: session?.displayName,
-                customerEmail: session?.email,
-                table: 'teste',
-                tableId: 'teste',
-                items: cartItems,
-                rate: rate,
-                total: total,
-                status: 'onHold'
+            if (session.photoURL === undefined) {
+                return null
+            } else {
+                const data: DocumentData = {
+                    customerName: session.displayName,
+                    customerEmail: session.email,
+                    customerPhoto: session.photoURL,
+                    table: 'teste',
+                    tableId: 'teste',
+                    items: cartItems,
+                    rate: rate,
+                    total: total,
+                    status: 'onHold'
+                }
+
+
+                const order = await createOrder(data)
+                toast({
+                    title: 'Pedido enviado com sucesso',
+                    description: `Pedido Nº ${order.numberOrder} enviado com sucesso`,
+                    variant: "finished"
+                })
+                setCartItems([])
+                localStorage.removeItem('cartItems');
+                return order
             }
 
-            const order = await createOrder(data)
-            toast({
-                title: 'Pedido enviado com sucesso',
-                description: `Pedido Nº ${order.numberOrder} enviado com sucesso`,
-                variant: "finished"
-            })
-            setCartItems([])
-            localStorage.removeItem('cartItems');
-            return order
-            
         } catch (error) {
             console.log(error)
             toast({
                 title: 'Erro ao enviar pedido',
                 description: 'Ocorreu um erro ao enviar o pedido, tente novamente mais tarde',
                 variant: 'destructive'
-            })            
+            })
         }
-     
+
     }
-
-    // const addOrderHandle = useAddDoc()
-    // const updateProductHandler = useUpdateDoc();
-
-    // async function handleOrderSubmit() {
-    //     if (status === 'unauthenticated') {
-    //         toast.error('Faça o login para finalizar o pedido!', { theme: 'colored' });
-    //         router.push('/login')
-    //     }
-
-    //     if (status === 'authenticated') {
-    //         if (!cartItems) return null;
-
-    //         try {
-    //             const items = cartItems.map(item => ({ id: item.product.id, quantity: item.quantity, product: item.product.name, price: item.product.price, total: (Number(item.product.price) * item.quantity) }))
-    //             const date = new Date()
-    //             addOrderHandle('orders', {
-    //                 clientName: data?.user?.name ? data?.user?.name : '',
-    //                 clientEmail: data?.user?.email,
-    //                 table: `tables/${table}`,
-    //                 tableId: table,
-    //                 items: items,
-    //                 rate: rate,
-    //                 subtotal: total,
-    //                 total: rate + total,
-    //                 status: 'todo',
-    //                 date: String(date.toLocaleDateString()),
-    //                 dateTime: String(date.toLocaleTimeString())
-    //             })
-
-    //             items.map(item => {
-    //                 // eslint-disable-next-line react-hooks/rules-of-hooks
-    //                 const product = useFilterProduct(products, item.id)
-    //                 return (
-    //                     updateProductHandler('products', item.id, {
-    //                         stock: product.stock - item.quantity
-    //                     })
-    //                 )
-    //             })
-    //             localStorage.removeItem('cartItem');
-    //             setCartItems([])
-    //             toast.success('Pedido enviado com sucesso', { theme: 'colored', position: 'top-center' });
-    //         } catch (error) {
-    //             toast.error('Algo deu errado, tente novamente!', { theme: 'colored' })
-    //         }
-    //     }
-    // }
 
     return (
         <section className="flex flex-col w-full">

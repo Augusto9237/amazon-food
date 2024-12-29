@@ -60,8 +60,8 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
               <TableRow className="hover:cursor-pointer">
                 <TableCell className="flex items-center gap-2">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src="https://github.com/shadcn.png" />
-                    <AvatarFallback>CN</AvatarFallback>
+                    <AvatarImage src={order.customerPhoto} />
+                    <AvatarFallback>{order.customerName}</AvatarFallback>
                   </Avatar>
                   {order.customerName}
                 </TableCell>
@@ -78,19 +78,19 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
             <DialogContent>
               <DialogHeader>
                 <DialogTitle className="text-center">Pedido Nº {order.numberOrder}</DialogTitle>
-                <div className="font-semibold text-sm">
+                <div className="font-semibold text-sm text-secondary-foreground">
                   Cliente: <span className="font-normal">{order.customerName}</span>
                 </div>
-                <div className="font-semibold text-sm">
+                <div className="font-semibold text-sm text-secondary-foreground">
                   Mesa: <span className="font-normal">{order.customerName}</span>
                 </div>
-                <div className="font-semibold text-sm">
+                <div className="font-semibold text-sm text-secondary-foreground">
                   Atendente: <span className="font-normal">{order.customerName}</span>
                 </div>
                 <Separator />
               </DialogHeader>
 
-              <div className="text-sm">
+              <div className="text-sm text-secondary-foreground">
                 <div key={i} className="grid grid-cols-5 text-xs">
                   <span>
                     Qtd
@@ -101,14 +101,14 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   <span>
                     Valor
                   </span>
-                  <span>
+                  <span className="text-right">
                     Subtotal
                   </span>
                 </div>
                 {order.items.map((item: DocumentData, i: Key) => (
                   <div key={i} className="grid grid-cols-5">
                     <span>
-                      X{item.quantity}
+                      x{item.quantity}
                     </span>
                     <span className="col-span-2">
                       {item.product.name}
@@ -116,7 +116,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                     <span>
                       {formaterCurrency(Number(item.product.price))}
                     </span>
-                    <span>
+                    <span className="text-right">
                       {formaterCurrency(Number(item.quantity) * Number(item.product.price))}
                     </span>
                   </div>
@@ -131,7 +131,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   <div className="flex justify-between border-b border-inherit py-2">
                     Taxa de serviço: <span>{formaterCurrency(Number(order.rate))}</span>
                   </div>
-                  <div className="flex justify-between text-sm py-2">
+                  <div className="flex justify-between text-sm py-2 text-secondary-foreground">
                     Total: <span className="font-semibold">{formaterCurrency(Number(order.total))}</span>
                   </div>
                 </div>

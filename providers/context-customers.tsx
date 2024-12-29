@@ -1,12 +1,14 @@
 'use client';
 import { Dispatch, SetStateAction, createContext } from "react";
 import { CartItem, ProductType, ToastNotificationsProps } from "./provider-customer";
+import { User } from "firebase/auth";
 
 export interface ContextCustomerProps {
     // categories: DocumentData[];
     // products: DocumentData[];
     // promotions: DocumentData[];
     cartItems: CartItem[];
+    session: User | null;
     // orders: DocumentData[];
     setCartItems: Dispatch<SetStateAction<CartItem[]>>
     handleAddToCart(product: ProductType, quantity: number): Promise<void>;
