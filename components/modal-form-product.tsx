@@ -32,10 +32,10 @@ const formSchema = z.object({
     description: z.string().min(2, {
         message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
-    price: z.number().min(0, {
+    price: z.coerce.number().min(0, {
         message: "Por favor! Digite um valor.",
     }),
-    discount: z.number().min(0, {
+    discount: z.coerce.number().min(0, {
         message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
     ingredients: z.array(z.object({
@@ -76,18 +76,22 @@ export function ModalFormProduct() {
             discount: 0,
             ingredients: [],
             category: "",
+            image: ""
         },
     })
     const control = form.control;
     const { fields, append, remove } = useFieldArray({ control, name: 'ingredients' })
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
+        const ingredients: string[] = values.ingredients
+            ? values.ingredients.map(i => i.item?.toString()) : [];
+
         try {
-            await createProduct(values);
+            await createProduct({ ...values, ingredients: ingredients });
             form.reset();
             setIsOpen(false)
 
-            toast.success('Categoria criada com sucesso!');
+            toast.success('Produto adicionado com sucesso!');
         } catch (error) {
             console.error(error);
             toast.error('Erro ao criar categoria, tenta novamente!');
@@ -195,7 +199,7 @@ export function ModalFormProduct() {
                                     <FormItem>
                                         <FormLabel>Preço</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Digite o preço" {...field} />
+                                            <Input placeholder="Digite o preço" {...field} type="number" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>
@@ -208,7 +212,7 @@ export function ModalFormProduct() {
                                     <FormItem>
                                         <FormLabel>Desconto</FormLabel>
                                         <FormControl>
-                                            <Input placeholder="Digite o desconto" {...field} />
+                                            <Input placeholder="Digite o desconto" {...field} type="number" />
                                         </FormControl>
                                         <FormMessage />
                                     </FormItem>

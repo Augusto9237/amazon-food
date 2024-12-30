@@ -134,9 +134,9 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
               </Avatar>
             </TableCell>
             <TableCell>{product.name}</TableCell>
-            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">{product.subtitle}</TableCell>
-            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">{product.description}</TableCell>
-            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">{product.subtitle}</TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">{product.description}</TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">
               {product.ingredients.map((item: string, i: number) => (
                 <span key={i}>{item}{i < product.ingredients.length - 1 ? ', ' : ''}</span>
               ))}
