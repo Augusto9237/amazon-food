@@ -1,4 +1,4 @@
-import { ModalFormCategory } from "@/components/modal-form-category";
+import { ModalFormProduct } from "@/components/modal-form-product";
 import { ProductsAllList } from "@/components/products-all-list";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -23,7 +23,7 @@ export default async function page() {
                             <Search size={18} />
                         </Button>
                     </div>
-                    <ModalFormCategory />
+                    <ModalFormProduct/>
                 </div>
                 <ProductsAllList initialProducts={products} />
             </Card>
