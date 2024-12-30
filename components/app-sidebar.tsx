@@ -78,6 +78,7 @@ const data = {
       title: "Cardápio",
       url: "#",
       icon: Boxes,
+      isActive: true,
       items: [
         {
           title: "Categorias",
@@ -97,6 +98,7 @@ const data = {
       title: "Usuários",
       url: "#",
       icon: Users,
+      isActive: true,
       items: [
         {
           title: "General",
