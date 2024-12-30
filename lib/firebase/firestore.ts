@@ -33,6 +33,7 @@ function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, nam
     return q;
 }
 
+//Categories Collection
 export async function getCategories(db: Firestore, filters = {}) {
     let q = query(collection(db, "categories"));
 
@@ -61,7 +62,6 @@ export function getCategoriesSnapshot(cb: any, filters = {}) {
             return {
                 id: doc.id,
                 ...doc.data(),
-                // Only plain objects can be passed to Client Components from Server Components
             };
         });
 
@@ -101,6 +101,7 @@ export async function deleteCategory(categoryId: string) {
     return data;
 }
 
+//Products Collection
 export async function getProducts(db: Firestore, filters = {}) {
     let q = query(collection(db, "products"));
 
@@ -110,7 +111,6 @@ export async function getProducts(db: Firestore, filters = {}) {
         return {
             id: doc.id,
             ...doc.data(),
-            // Only plain objects can be passed to Client Components from Server Components
         };
     });
 }
@@ -130,7 +130,6 @@ export function getProductsSnapshot(cb: any, filters = {}) {
             return {
                 id: doc.id,
                 ...doc.data(),
-                // Only plain objects can be passed to Client Components from Server Components
             };
         });
 
@@ -167,6 +166,22 @@ export async function createProduct(product: DocumentData) {
     });
 
     return data;
+}
+
+export async function updateProduct(productId: string, product: DocumentData) {
+    const db = firedb;
+
+    const data = await updateDoc(doc(db, "products", productId), {
+        name: product.name,
+        subtitle: product.subtitle,
+        description: product.description,
+        ingredients: product.ingredients,
+        price: product.price,
+        discount: product.discount,
+        category: product.category,
+        image: product.image,
+    });
+
 }
 
 export async function deleteProduct(productId: string) {

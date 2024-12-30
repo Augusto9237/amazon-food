@@ -100,7 +100,7 @@ export function ModalFormCategoryEdit({ category }: { category: DocumentData }) 
                         />
                         <div className="flex justify-center items-center gap-4">
                             <Button type="submit">Salvar</Button>
-                            <Button type="button" variant='outline' onClick={handleCancel}>Cancelar</Button>
+                            <Button type="button" variant="secondary" onClick={handleCancel}>Cancelar</Button>
                         </div>
                     </form>
                 </Form>

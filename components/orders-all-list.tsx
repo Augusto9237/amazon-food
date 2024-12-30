@@ -48,6 +48,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
         <TableRow>
           <TableHead className="font-semibold">Cliente</TableHead>
           <TableHead className="font-semibold">Nº Pedido</TableHead>
+          <TableHead className="font-semibold">Nº Mesa</TableHead>
           <TableHead className="font-semibold">Itens</TableHead>
           <TableHead className="font-semibold">Status</TableHead>
           <TableHead className="text-right font-semibold">Total</TableHead>
@@ -66,6 +67,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   {order.customerName}
                 </TableCell>
                 <TableCell>{order.numberOrder}</TableCell>
+                <TableCell>{order.table}</TableCell>
                 <TableCell>{order.items.length} itens</TableCell>
                 <TableCell>
                   <Badge variant={order.status === 'onHold' && 'secondary' || order.status === 'inPreparation' && 'sent' || order.status === 'ready' && 'success' || order.status === 'paid' && 'finished' || 'default'}>
@@ -141,6 +143,5 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
         ))}
       </TableBody>
     </Table>
-
   )
 }

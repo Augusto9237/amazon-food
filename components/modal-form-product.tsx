@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Plus, PlusIcon } from "lucide-react";
+import { Plus, PlusIcon, Trash2 } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod"
 import { useFieldArray, useForm } from "react-hook-form"
 import { z } from "zod"
@@ -94,7 +94,7 @@ export function ModalFormProduct() {
             toast.success('Produto adicionado com sucesso!');
         } catch (error) {
             console.error(error);
-            toast.error('Erro ao criar categoria, tenta novamente!');
+            toast.error('Erro ao adicionar Produto, tenta novamente!');
         }
 
     }
@@ -224,13 +224,22 @@ export function ModalFormProduct() {
                             <FormLabel>Ingredientes</FormLabel>
                             <div className="space-y-2">
                                 {fields.map((field, index) => (
-                                    <Input
-                                        key={field.id}
-                                        {...form.register(`ingredients.${index}.item`)}
-                                        {...field}
-                                    />
+                                    <div key={field.id} className="relative">
+                                        <Input
+                                            {...form.register(`ingredients.${index}.item`)}
+                                            {...field}
+                                        />
+                                        <Button
+                                            onClick={() => remove(index)}
+                                            size="icon"
+                                            variant="ghost"
+                                            className="absolute top-0 right-0"
+                                        >
+                                            <Trash2 size={16} />
+                                        </Button>
+                                    </div>
                                 ))}
-                                <Button type="button" variant="secondary" onClick={() => append({ item: '' })}>
+                                <Button type="button" variant="outline" onClick={() => append({ item: '' })}>
                                     <PlusIcon />
                                     Adicionar Ingrediente
                                 </Button>

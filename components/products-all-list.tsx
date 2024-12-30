@@ -23,6 +23,7 @@ import { SquareArrowOutUpRight, Trash2Icon } from "lucide-react"
 import { deleteProduct, getProductsSnapshot } from "@/lib/firebase/firestore"
 import toast from "react-hot-toast"
 import { formaterCurrency } from "@/utils/formater-currency"
+import { ModalFormEditProduct } from "./modal-form-product-edit"
 
 interface OrdersAllListProps {
   initialProducts: DocumentData[]
@@ -147,8 +148,7 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
                 <ModalViewProduct product={product} />
-                {/* <ModalFormCategoryEdit category={category} /
-                <ModalFormCategoryEdit category={category} /> */}
+               <ModalFormEditProduct product={product}/>
                 <Button size='icon' variant="outline" onClick={() => handleDeleteProduct(product)}>
                   <Trash2Icon />
                 </Button>
