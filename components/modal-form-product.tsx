@@ -1,9 +1,10 @@
 'use client'
+import { useState, useEffect } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Plus } from "lucide-react";
+import { Plus, PlusIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod"
-import { useForm } from "react-hook-form"
+import { useFieldArray, useForm } from "react-hook-form"
 import { z } from "zod"
 
 import {
@@ -14,38 +15,56 @@ import {
     FormLabel,
     FormMessage,
 } from "@/components/ui/form"
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { Input } from "@/components/ui/input"
-import { useState } from "react";
-import { createCategory } from "@/lib/firebase/firestore";
+import { createProduct, getCategoriesSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
+import { DocumentData } from "firebase/firestore";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 const formSchema = z.object({
     name: z.string().min(2, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
     subtitle: z.string().min(2, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
     description: z.string().min(2, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
     price: z.number().min(0, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Digite um valor.",
     }),
     discount: z.number().min(0, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Digite pelo meno 2 caracteres.",
     }),
-    ingredients: z.array(z.string()).min(1, {
-        message: "Username must be at least 2 characters.",
-    }),
+    ingredients: z.array(z.object({
+        item: z.string().min(2, {
+            message: "Por favor! Digite pelo meno 2 caracteres.",
+        })
+    })).optional(),
     category: z.string().min(2, {
-        message: "Username must be at least 2 characters.",
+        message: "Por favor! Selecione uma Categoria",
     }),
     image: z.string().url().optional(),
 })
 
 export function ModalFormProduct() {
     const [isOpen, setIsOpen] = useState(false);
+    const [categories, setCategories] = useState<DocumentData[]>([]);
+
+    useEffect(() => {
+        const unsubscribe = getCategoriesSnapshot((data: DocumentData[]) => {
+            setCategories(data)
+        });
+
+
+        return () => {
+            if (unsubscribe) {
+                unsubscribe();
+            }
+        };
+    }, []);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -59,10 +78,12 @@ export function ModalFormProduct() {
             category: "",
         },
     })
+    const control = form.control;
+    const { fields, append, remove } = useFieldArray({ control, name: 'ingredients' })
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            await createCategory(values);
+            await createProduct(values);
             form.reset();
             setIsOpen(false)
 
@@ -80,6 +101,7 @@ export function ModalFormProduct() {
     }
 
     return (
+
         <Dialog open={isOpen} onOpenChange={() => setIsOpen(open => !open)}>
             <DialogTrigger asChild>
                 <Button>
@@ -95,6 +117,36 @@ export function ModalFormProduct() {
 
                 <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                        <FormField
+                            control={form.control}
+                            name="category"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Categoria</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder="Selecione uma categoria para o produto" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            {categories.map(category => (
+                                                <SelectItem key={category.id} value={category.id}>
+                                                    <div className="flex gap-2 items-center">
+                                                        <Avatar className="w-6 h-6">
+                                                            <AvatarImage src={category.image} />
+                                                            <AvatarFallback>CN</AvatarFallback>
+                                                        </Avatar>
+                                                        {category.name}
+                                                    </div>
+                                                </SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
                         <FormField
                             control={form.control}
                             name="name"
@@ -134,51 +186,59 @@ export function ModalFormProduct() {
                                 </FormItem>
                             )}
                         />
-                        <FormField
-                            control={form.control}
-                            name="price"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Preço</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="Digite o preço" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="discount"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Desconto</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="Digite o desconto" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="ingredients"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Ingredientes</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="Digite os ingredientes" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
+
+                        <div className="flex justify-between">
+                            <FormField
+                                control={form.control}
+                                name="price"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Preço</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="Digite o preço" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                            <FormField
+                                control={form.control}
+                                name="discount"
+                                render={({ field }) => (
+                                    <FormItem>
+                                        <FormLabel>Desconto</FormLabel>
+                                        <FormControl>
+                                            <Input placeholder="Digite o desconto" {...field} />
+                                        </FormControl>
+                                        <FormMessage />
+                                    </FormItem>
+                                )}
+                            />
+                        </div>
+
+                        <FormItem>
+                            <FormLabel>Ingredientes</FormLabel>
+                            <div className="space-y-2">
+                                {fields.map((field, index) => (
+                                    <Input
+                                        key={field.id}
+                                        {...form.register(`ingredients.${index}.item`)}
+                                        {...field}
+                                    />
+                                ))}
+                                <Button type="button" variant="secondary" onClick={() => append({ item: '' })}>
+                                    <PlusIcon />
+                                    Adicionar Ingrediente
+                                </Button>
+                            </div>
+                        </FormItem>
+
                         <FormField
                             control={form.control}
                             name="image"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Image</FormLabel>
+                                    <FormLabel>Imagem</FormLabel>
                                     <FormControl>
                                         <Input placeholder="Digite a URL da imagem" {...field} />
                                     </FormControl>
@@ -194,6 +254,7 @@ export function ModalFormProduct() {
                 </Form>
 
             </DialogContent>
-        </Dialog>
+        </Dialog >
+
     )
 }

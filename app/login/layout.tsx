@@ -2,7 +2,7 @@ import "../globals.css";
 
 export const metadata = {
   title: 'Amazon Food - Login',
-  description: 'Acesso resitro apenas para colaboradores',
+  description: 'Acesso restrito apenas para colaboradores',
 }
 
 export default function RootLayout({

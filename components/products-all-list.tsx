@@ -46,6 +46,10 @@ const ModalViewProduct = ({ product }: { product: DocumentData }) => {
 
         <div className="space-y-4 mt-4">
           <div className="flex flex-col">
+            <span className="text-sm text-secondary-foreground font-semibold">ID</span>
+            <span className="text-secondary-foreground">{product.id}</span>
+          </div>
+          <div className="flex flex-col">
             <span className="text-sm text-secondary-foreground font-semibold">Nome</span>
             <span className="text-secondary-foreground">{product.name}</span>
           </div>
@@ -130,10 +134,9 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
               </Avatar>
             </TableCell>
             <TableCell>{product.name}</TableCell>
-            <TableCell>{product.subtitle}</TableCell>
-
-            <TableCell>{product.description}</TableCell>
-            <TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">{product.subtitle}</TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">{product.description}</TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px]">
               {product.ingredients.map((item: string, i: number) => (
                 <span key={i}>{item}{i < product.ingredients.length - 1 ? ', ' : ''}</span>
               ))}
