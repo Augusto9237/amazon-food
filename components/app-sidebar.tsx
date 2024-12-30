@@ -85,7 +85,7 @@ const data = {
         },
         {
           title: "Produtos",
-          url: "#",
+          url: "/admin/products",
         },
         {
           title: "Promoções",

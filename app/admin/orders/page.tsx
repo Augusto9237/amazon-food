@@ -14,8 +14,8 @@ export default async function Page() {
     const orders: DocumentData[] = await getOrders(getFirestore(firebaseServerApp));
 
     return (
-        <main className="p-5 space-y-4">
-            <Card className="p-5">
+        <main className="p-5">
+            <Card className="p-5 space-y-4">
                 <div className="flex items-center justify-between p-0 gap-4">
                     <div className="flex w-full lg:max-w-screen-md relative">
                         <Input placeholder="Pesquisar pedido" />

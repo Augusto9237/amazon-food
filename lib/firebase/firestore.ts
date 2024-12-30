@@ -152,6 +152,31 @@ export async function getProductById(db = firedb, productId: string) {
     };
 }
 
+export async function createProduct(product: DocumentData) {
+    const db = firedb;
+
+    const data = await addDoc(collection(db, "products"), {
+        name: product.name,
+        subtitle: product.subtitle,
+        description: product.description,
+        ingredients: product.ingredients,
+        price: product.price,
+        discount: product.discount,
+        category: product.category,
+        image: product.image,
+    });
+
+    return data;
+}
+
+export async function deleteProduct(productId: string) {
+    const db = firedb;
+
+    const data = await deleteDoc(doc(db, "products", productId));
+
+    return data;
+}
+
 export async function createOrder(order: DocumentData) {
     const db = firedb;
 

@@ -92,10 +92,10 @@ export function CategoriesAllList({ initialCategories }: OrdersAllListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead >Imagem</TableHead>
-          <TableHead >Nome</TableHead>
-          <TableHead>Uid</TableHead>
-          <TableHead className="text-right pr-[4.5rem]">•••</TableHead>
+          <TableHead className="font-semibold">Imagem</TableHead>
+          <TableHead className="font-semibold">Nome</TableHead>
+          <TableHead className="font-semibold">Uid</TableHead>
+          <TableHead className="text-right pr-[4.5rem] font-semibold">•••</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>

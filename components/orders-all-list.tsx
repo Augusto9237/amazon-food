@@ -46,11 +46,11 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead >Cliente</TableHead>
-          <TableHead >Nº Pedido</TableHead>
-          <TableHead>Itens</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Total</TableHead>
+          <TableHead className="font-semibold">Cliente</TableHead>
+          <TableHead className="font-semibold">Nº Pedido</TableHead>
+          <TableHead className="font-semibold">Itens</TableHead>
+          <TableHead className="font-semibold">Status</TableHead>
+          <TableHead className="text-right font-semibold">Total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
