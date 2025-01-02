@@ -84,8 +84,6 @@ const ModalViewProduct = ({ product }: { product: DocumentData }) => {
   )
 }
 
-
-
 export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
   const [products, setProducts] = useState<DocumentData[]>(initialProducts)
 
