@@ -5,11 +5,13 @@ import {
   AudioWaveform,
   Boxes,
   Command,
+  CookingPot,
   DollarSign,
   Frame,
   GalleryVerticalEnd,
   Map,
   PieChart,
+  Settings,
   Users,
 } from "lucide-react"
 
@@ -19,6 +21,7 @@ import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
+  SidebarGroup,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
@@ -39,7 +42,7 @@ const data = {
   teams: [
     {
       name: "Acme Inc",
-      logo: GalleryVerticalEnd,
+      logo: Settings,
       plan: "Enterprise",
     },
     {
@@ -147,7 +150,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             <SidebarMenuButton size="lg" asChild>
               <Link href="/admin">
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  <GalleryVerticalEnd className="size-4" />
+                  <Settings className="size-4" />
                 </div>
                 <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
                   Amazon
