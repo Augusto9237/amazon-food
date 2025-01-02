@@ -1,15 +1,26 @@
+'use client'
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { getOrders } from "@/lib/firebase/firestore";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { Card, CardContent, CardFooter, CardHeader} from "@/components/ui/card";
+import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
-import { DocumentData } from "firebase-admin/firestore";
-import { getFirestore } from "firebase/firestore";
+import { DocumentData, getFirestore } from "firebase/firestore";
 import { CircleCheckBig, Clock2, CookingPot } from "lucide-react";
+import { useState, useEffect } from "react";
 
-export default async function page() {
-    const { firebaseServerApp } = await getAuthenticatedAppForUser();
-    const orders: DocumentData[] = await getOrders(getFirestore(firebaseServerApp));
+export default function page() {
+    const [orders, setOrders] = useState<DocumentData[]>([])
+
+    useEffect(() => {
+      const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+        setOrders(data.results)
+      });
+  
+      return () => {
+        if (unsubscribe) {
+          unsubscribe();
+        }
+      };
+    }, []);
 
     const onHoldFilter = orders.filter((order) => order.status === 'onHold');
     const inPreparationFilter = orders.filter((order) => order.status === 'inPreparation');
@@ -25,14 +36,14 @@ export default async function page() {
                             Em Espera
                         </h2>
 
-                        <Badge  className="rounded-full py-1 bg-white text-secondary-foreground">
+                        <Badge  className="rounded-full py-1 bg-white hover:bg-white/70 text-secondary-foreground">
                             {onHoldFilter.length}
                         </Badge>
                     </header>
 
                     <div>
                         {onHoldFilter.map((order) => (
-                            <Card key={order.id} className="px-4">
+                            <Card key={order.id} className="px-4  border-l-4 border-l-secondary">
                                 <CardHeader className="px-0 py-2 flex-row justify-between items-center border-b border-muted">
                                     <h2 className="mt-1 text-sm font-semibold text-secondary-foreground ">
                                         Pedido Nº {order.numberOrder}
@@ -79,7 +90,7 @@ export default async function page() {
 
                     <div>
                         {inPreparationFilter.map((order) => (
-                            <Card key={order.id} className="px-4">
+                            <Card key={order.id} className="px-4  border-l-4 border-l-yellow-500">
                                 <CardHeader className="px-0 py-2 flex-row justify-between items-center border-b border-muted">
                                     <h2 className="mt-1 text-sm font-semibold text-secondary-foreground ">
                                         Pedido Nº {order.numberOrder}
