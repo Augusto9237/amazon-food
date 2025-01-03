@@ -16,6 +16,7 @@ import { CircleCheckBig, Clock2, CookingPot } from "lucide-react";
 import { useState, useEffect, Key } from "react";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 
 
@@ -31,12 +32,12 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
     return (
         <Dialog>
             <DialogTrigger asChild>
-                <Card key={order.id} className="px-4  border-l-4 border-l-secondary">
+                <Card key={order.id} className={cn("px-4 border-l-4", order.status === "onHold" && "border-l-secondary", order.status === 'inPreparation' && "border-l-yellow-500", order.status === 'ready' && "border-l-sky-500")}>
                     <CardHeader className="px-0 py-2 flex-row justify-between items-center border-b border-muted">
                         <h2 className="mt-1 text-sm font-semibold text-secondary-foreground ">
                             Pedido Nº {order.numberOrder}
                         </h2>
-                        <Badge variant="secondary">
+                        <Badge variant={order.status === 'ready' && 'success' || order.status === 'inPreparation' && 'sent' || 'secondary'}>
                             11:00
                         </Badge>
                     </CardHeader>
@@ -124,10 +125,22 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
                     </div>
                 </div>
                 <DialogFooter className="flex sm:justify-center">
-                    <Button className="bg-yellow-500 hover:bg-yellow-600 border-0" onClick={() => handleUpdateStatusOrder(order, order.status === 'onHold' && 'inPreparation' || order.status === 'inPreparation' && 'ready' || 'onHold')}>
-                        <CookingPot size={14} />
-                        Iniciar Preparação
-                    </Button>
+                    {order.status !== 'ready' && (
+                        <Button className={cn('', order.status === 'onHold' && "bg-yellow-500 hover:bg-yellow-600 border-0", order.status === 'inPreparation' && 'bg-sky-500 hover:bg-sky-600')} onClick={() => handleUpdateStatusOrder(order, order.status === 'onHold' && 'inPreparation' || order.status === 'inPreparation' && 'ready' || 'onHold')}>
+                            {order.status === 'onHold' && (
+                                <>
+                                    <CookingPot size={14} />
+                                    Iniciar Preparação
+                                </>
+                            )}
+                            {order.status === 'inPreparation' && (
+                                <>
+                                    <CircleCheckBig size={14} />
+                                    Pedido Pronto
+                                </>
+                            )}
+                        </Button>
+                    )}
                 </DialogFooter>
             </DialogContent>
         </Dialog>
@@ -170,7 +183,7 @@ export default function page() {
 
                     <div>
                         {onHoldFilter.map((order) => (
-                            <ModalViewOrder order={order} />
+                            <ModalViewOrder key={order.id} order={order} />
                         ))}
                     </div>
                 </div>
@@ -189,35 +202,7 @@ export default function page() {
 
                     <div>
                         {inPreparationFilter.map((order) => (
-                            <Card key={order.id} className="px-4  border-l-4 border-l-yellow-500">
-                                <CardHeader className="px-0 py-2 flex-row justify-between items-center border-b border-muted">
-                                    <h2 className="mt-1 text-sm font-semibold text-secondary-foreground ">
-                                        Pedido Nº {order.numberOrder}
-                                    </h2>
-                                    <Badge variant="sent">
-                                        11:00
-                                    </Badge>
-                                </CardHeader>
-                                <CardContent className="px-0 py-2">
-                                    <div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Cliente: <span className="font-normal">{order.customerName}</span>
-                                        </div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Mesa: <span className="font-normal">{order.table}</span>
-                                        </div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Qtd Itens: <span className="font-normal">{order.items.length}</span>
-                                        </div>
-                                    </div>
-                                </CardContent>
-                                <CardFooter className="px-0 py-2 border-t border-muted">
-                                    <div className="flex justify-between items-center text-sm text-secondary-foreground w-full">
-                                        <span>Total:</span>
-                                        <span className="font-semibold">{formaterCurrency(order.total)}</span>
-                                    </div>
-                                </CardFooter>
-                            </Card>
+                            <ModalViewOrder key={order.id} order={order} />
                         ))}
                     </div>
                 </div>
@@ -236,35 +221,7 @@ export default function page() {
 
                     <div>
                         {readyFilter.map((order) => (
-                            <Card key={order.id} className="px-4  border-l-4 border-l-sky-500 ">
-                                <CardHeader className="px-0 py-2 flex-row justify-between items-center border-b border-muted">
-                                    <h2 className="mt-1 text-sm font-semibold text-secondary-foreground ">
-                                        Pedido Nº {order.numberOrder}
-                                    </h2>
-                                    <Badge variant="success">
-                                        11:00
-                                    </Badge>
-                                </CardHeader>
-                                <CardContent className="px-0 py-2">
-                                    <div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Cliente: <span className="font-normal">{order.customerName}</span>
-                                        </div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Mesa: <span className="font-normal">{order.table}</span>
-                                        </div>
-                                        <div className="font-semibold text-xs text-secondary-foreground">
-                                            Qtd Itens: <span className="font-normal">{order.items.length}</span>
-                                        </div>
-                                    </div>
-                                </CardContent>
-                                <CardFooter className="px-0 py-2 border-t border-muted">
-                                    <div className="flex justify-between items-center text-sm text-secondary-foreground w-full">
-                                        <span>Total:</span>
-                                        <span className="font-semibold">{formaterCurrency(order.total)}</span>
-                                    </div>
-                                </CardFooter>
-                            </Card>
+                            <ModalViewOrder key={order.id} order={order} />
                         ))}
                     </div>
                 </div>

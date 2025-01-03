@@ -1,6 +1,6 @@
 "use client"
 
-import { ChevronRight, CookingPot, type LucideIcon } from "lucide-react"
+import { ChartPie, ChevronRight, CookingPot, type LucideIcon } from "lucide-react"
 
 import {
   Collapsible,
@@ -34,6 +34,17 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
+      <SidebarMenu className="group/collapsible">
+        <SidebarMenuItem>
+          <Link href="/admin/">
+            <SidebarMenuButton tooltip="Dashboard">
+              <ChartPie />
+              <span className="font-semibold">Dashboard</span>
+            </SidebarMenuButton>
+          </Link>
+        </SidebarMenuItem>
+      </SidebarMenu>
+
       <SidebarMenu className="group/collapsible">
         <SidebarMenuItem>
           <Link href="/admin/kds">
