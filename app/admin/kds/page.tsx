@@ -3,21 +3,31 @@ import { Badge } from "@/components/ui/badge"
 import {
     Dialog,
     DialogContent,
+    DialogFooter,
     DialogHeader,
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { getOrdersSnapshot } from "@/lib/firebase/firestore";
+import { getOrdersSnapshot, updateStatusOrder } from "@/lib/firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { DocumentData, getFirestore } from "firebase/firestore";
 import { CircleCheckBig, Clock2, CookingPot } from "lucide-react";
 import { useState, useEffect, Key } from "react";
 import { Separator } from "@/components/ui/separator";
+import { Button } from "@/components/ui/button";
 
 
 
 const ModalViewOrder = ({ order }: { order: DocumentData }) => {
+
+    async function handleUpdateStatusOrder(order: DocumentData, status: string) {
+        try {
+            await updateStatusOrder(order.id, status);
+        } catch (error) {
+
+        }
+    }
     return (
         <Dialog>
             <DialogTrigger asChild>
@@ -64,10 +74,11 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
                     <div className="font-semibold text-sm text-secondary-foreground">
                         Atendente: <span className="font-normal">{order.customerName}</span>
                     </div>
+                    <Separator />
                 </DialogHeader>
 
                 <div className="text-sm text-secondary-foreground">
-                    <div  className="grid grid-cols-5 text-xs">
+                    <div className="grid grid-cols-5 text-xs">
                         <span>
                             Qtd
                         </span>
@@ -112,6 +123,12 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
                         </div>
                     </div>
                 </div>
+                <DialogFooter className="flex sm:justify-center">
+                    <Button className="bg-yellow-500 hover:bg-yellow-600 border-0" onClick={() => handleUpdateStatusOrder(order, order.status === 'onHold' && 'inPreparation' || order.status === 'inPreparation' && 'ready' || 'onHold')}>
+                        <CookingPot size={14} />
+                        Iniciar Preparação
+                    </Button>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     )
@@ -153,7 +170,7 @@ export default function page() {
 
                     <div>
                         {onHoldFilter.map((order) => (
-                            <ModalViewOrder order={order}/>
+                            <ModalViewOrder order={order} />
                         ))}
                     </div>
                 </div>

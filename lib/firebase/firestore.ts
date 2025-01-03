@@ -281,6 +281,17 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
     return orders;
 }
 
+export async function updateStatusOrder(orderId: string, status: string) {
+    const db = firedb;
+
+    const data = await updateDoc(doc(db, "orders", orderId), {
+        status: status,
+    });
+
+    return data;
+}
+
+
 export async function getFavorites(db: Firestore, filters = {}) {
     let q = query(collection(db, "favorites"));
 
