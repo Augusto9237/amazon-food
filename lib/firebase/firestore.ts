@@ -286,6 +286,7 @@ export async function updateStatusOrder(orderId: string, status: string) {
 
     const data = await updateDoc(doc(db, "orders", orderId), {
         status: status,
+        updatedAt: new Date().toISOString(),
     });
 
     return data;

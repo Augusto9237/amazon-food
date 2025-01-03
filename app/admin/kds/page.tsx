@@ -17,11 +17,11 @@ import { useState, useEffect, Key } from "react";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { formatTime } from "@/utils/formater-date";
 
 
 
 const ModalViewOrder = ({ order }: { order: DocumentData }) => {
-
     async function handleUpdateStatusOrder(order: DocumentData, status: string) {
         try {
             await updateStatusOrder(order.id, status);
@@ -38,7 +38,7 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
                             Pedido Nº {order.numberOrder}
                         </h2>
                         <Badge variant={order.status === 'ready' && 'success' || order.status === 'inPreparation' && 'sent' || 'secondary'}>
-                            11:00
+                            {formatTime(order.createdAt)}
                         </Badge>
                     </CardHeader>
                     <CardContent className="px-0 py-2">
