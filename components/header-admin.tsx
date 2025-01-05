@@ -15,16 +15,19 @@ export default function HeaderAdmin() {
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-            if (data.changes[0]?.type === "modified") {
-                data.changes[0].doc.status === 'onHold' && toast.custom(
+            if (data.changes[0]?.type === "added") {
+                toast.custom(
                     <Badge variant="finished" className="items-center gap-2 p-4">
-                        <BellRing size={16}/>
+                        <BellRing size={16} />
                         <span>
-                            Novo Pedido Recebido! Nº {data.changes[0].doc.numberOrder}
+                            Novo pedido recebido Nº {data.changes[0].doc.numberOrder}
                         </span>
                     </Badge>
-                ) ||
-                    data.changes[0].doc.status === 'inPreparation' &&
+                );
+            }
+
+            if (data.changes[0]?.type === "modified") {
+                if (data.changes[0].doc.status === 'inPreparation') {
                     toast.custom(
                         <Badge variant="sent" className="items-center gap-2 p-4">
                             <CookingPot size={16} />
@@ -32,8 +35,8 @@ export default function HeaderAdmin() {
                                 Pedido Nº {data.changes[0].doc.numberOrder} em Preparação
                             </span>
                         </Badge>
-                    ) ||
-                    data.changes[0].doc.status === 'ready' &&
+                    );
+                } else if (data.changes[0].doc.status === 'ready') {
                     toast.custom(
                         <Badge variant="success" className="items-center gap-2 p-4">
                             <CircleCheckBig size={16} />
@@ -41,7 +44,8 @@ export default function HeaderAdmin() {
                                 Pedido Nº {data.changes[0].doc.numberOrder} está Pronto
                             </span>
                         </Badge>
-                    )
+                    );
+                }
             }
         });
 

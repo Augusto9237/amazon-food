@@ -182,6 +182,7 @@ export async function updateProduct(productId: string, product: DocumentData) {
         image: product.image,
     });
 
+    return data;
 }
 
 export async function deleteProduct(productId: string) {
@@ -271,7 +272,17 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
                         ...change.doc.data(),
                     }
                 };
-            } else return null;
+            }
+            else if (change.type === "added") {
+                return {
+                    type: change.type,
+                    doc: {
+                        id: change.doc.id,
+                        ...change.doc.data(),
+                    }
+                };
+            }
+             else return null;
         });
 
         // Pass both the results and changes to the callback

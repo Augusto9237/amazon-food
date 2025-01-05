@@ -11,7 +11,7 @@ import {
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { getOrdersSnapshot, updateStatusOrder } from "@/lib/firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
-import { DocumentData, getFirestore } from "firebase/firestore";
+import { DocumentData } from "firebase/firestore";
 import { CircleCheckBig, Clock2, CookingPot } from "lucide-react";
 import { useState, useEffect, Key } from "react";
 import { Separator } from "@/components/ui/separator";
@@ -26,7 +26,7 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
         try {
             await updateStatusOrder(order.id, status);
         } catch (error) {
-
+            console.error("Erro ao atualizar o status do pedido:", error);
         }
     }
     return (
@@ -147,7 +147,7 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
     )
 }
 
-export default function page() {
+export default function Page() {
     const [orders, setOrders] = useState<DocumentData[]>([])
 
     useEffect(() => {
@@ -169,7 +169,7 @@ export default function page() {
     return (
         <main className="p-5 space-y-4 h-full flex-1">
             <div className="grid grid-cols-3 gap-5">
-                <div className="space-y-4">
+                <div className="space-y-5">
                     <header className="flex justify-between items-center border-b-2 border-secondary bg-secondary/75 p-4">
                         <h2 className="flex gap-2 items-center font-semibold">
                             <Clock2 size={16} />
@@ -181,14 +181,14 @@ export default function page() {
                         </Badge>
                     </header>
 
-                    <div>
+                    <div className="space-y-5">
                         {onHoldFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
                     </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-5">
                     <header className="flex justify-between items-center border-b-2 border-yellow-500 bg-yellow-100 p-4">
                         <h2 className="flex gap-2 items-center font-semibold text-yellow-500">
                             <CookingPot size={16} />
@@ -200,14 +200,14 @@ export default function page() {
                         </Badge>
                     </header>
 
-                    <div>
+                    <div className="space-y-5">
                         {inPreparationFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
                     </div>
                 </div>
 
-                <div className="space-y-4">
+                <div className="space-y-5">
                     <header className="flex justify-between items-center border-b-2 border-sky-600 bg-sky-100 p-4">
                         <h2 className="flex gap-2 items-center font-semibold text-sky-600">
                             <CircleCheckBig size={16} />
@@ -219,7 +219,7 @@ export default function page() {
                         </Badge>
                     </header>
 
-                    <div>
+                    <div className="space-y-5">
                         {readyFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
