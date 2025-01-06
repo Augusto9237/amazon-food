@@ -172,20 +172,6 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
 
     }
 
-    // function filterProductItems(id: string): Product {
-    //     const product = products.length > 0 ? products.filter((item) => item.id === id) : [];
-    //     return {
-    //         id: product[0]?.id,
-    //         category: product[0]?.category,
-    //         name: product[0]?.name,
-    //         subtitle: product[0]?.subtitle,
-    //         description: product[0]?.description,
-    //         image: product[0]?.image,
-    //         price: product[0]?.price,
-    //         stock: product[0]?.stock
-    //     }
-    // }
-
     return (
         <ContextCostumer.Provider value={{
             cartItems,

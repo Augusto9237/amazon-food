@@ -193,6 +193,19 @@ export async function deleteProduct(productId: string) {
     return data;
 }
 
+export async function getBanners(db: Firestore, filters = {}) {
+    let q = query(collection(db, "banners"));
+
+    q = applyQueryFilters(q, filters);
+    const results = await getDocs(q);
+    return results.docs.map(doc => {
+        return {
+            id: doc.id,
+            ...doc.data(),
+        };
+    });
+}
+
 export async function createOrder(order: DocumentData) {
     const db = firedb;
 
