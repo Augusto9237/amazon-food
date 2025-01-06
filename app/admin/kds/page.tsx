@@ -6,9 +6,6 @@ import { DocumentData } from "firebase/firestore";
 import { CircleCheckBig, Clock2, CookingPot } from "lucide-react";
 import { useState, useEffect} from "react";
 
-
-
-
 export default function Page() {
     const [orders, setOrders] = useState<DocumentData[]>([])
 

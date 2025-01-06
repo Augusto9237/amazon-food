@@ -206,6 +206,30 @@ export async function getBanners(db: Firestore, filters = {}) {
     });
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getBannersSnapshot(cb: any, filters = {}) {
+    if (typeof cb !== "function") {
+        console.log("Error: The callback parameter is not a function");
+        return;
+    }
+
+    let q = query(collection(firedb, "banners"));
+    q = applyQueryFilters(q, filters);
+
+    const banners = onSnapshot(q, querySnapshot => {
+        const results = querySnapshot.docs.map(doc => {
+            return {
+                id: doc.id,
+                ...doc.data(),
+            };
+        });
+
+        cb(results);
+    });
+
+    return banners;
+}
+
 export async function createOrder(order: DocumentData) {
     const db = firedb;
 
@@ -295,7 +319,7 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
                     }
                 };
             }
-             else return null;
+            else return null;
         });
 
         // Pass both the results and changes to the callback

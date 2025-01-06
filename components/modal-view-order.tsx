@@ -110,14 +110,16 @@ export function ModalViewOrder({ order }: ModalViewOrderProps) {
                                 </span>
                             </div>
                             <div>
-                                <div className="text-xs text-muted-foreground flex gap-2 items-center">
-                                    <span>Excluír:</span>
-                                    {item.product.excludedIngredients.map((ingredient: string, i: number) => (
-                                        <span key={i} className="text-muted-foreground line-through">
-                                            {ingredient}{i < item.product.excludedIngredients.length - 1 ? ', ' : ''}
-                                        </span>
-                                    ))}
-                                </div>
+                                {item.product.excludedIngredients.length > 0 && (
+                                    <div className="text-xs text-muted-foreground flex gap-2 items-center">
+                                        <span>Excluír:</span>
+                                        {item.product.excludedIngredients.map((ingredient: string, i: number) => (
+                                            <span key={i} className="text-muted-foreground line-through">
+                                                {ingredient}{i < item.product.excludedIngredients.length - 1 ? ', ' : ''}
+                                            </span>
+                                        ))}
+                                    </div>
+                                )}
                             </div>
                         </div>
                     ))}
