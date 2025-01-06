@@ -19,8 +19,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { DocumentData } from "firebase-admin/firestore"
 import { useEffect, useState } from "react"
 import { Button } from "./ui/button";
-import { SquareArrowOutUpRight} from "lucide-react"
-import { getBannersSnapshot } from "@/lib/firebase/firestore"
+import { SquareArrowOutUpRight, Trash2Icon } from "lucide-react"
+import { deleteBanner, getBannersSnapshot } from "@/lib/firebase/firestore"
+import { ModalFormBannerEdit } from "./modal-form-banner-edit"
+import toast from "react-hot-toast"
 
 interface ListAllPromotionsBannerProps {
   initialBanners: DocumentData[]
@@ -77,14 +79,14 @@ export function ListAllPromotionsBanner({ initialBanners }: ListAllPromotionsBan
     };
   }, []);
 
-  // async function handleDeleteProduct(product: DocumentData) {
-  //   try {
-  //     await deleteProduct(product.id)
-  //     toast.error('Produto deletado com sucesso!');
-  //   } catch (error) {
-  //     console.error(error)
-  //   }
-  // }
+  async function handleDeleteBanner(banner: DocumentData) {
+    try {
+      await deleteBanner(banner.id)
+      toast.error('Produto deletado com sucesso!');
+    } catch (error) {
+      console.error(error)
+    }
+  }
 
   return (
     <Table>
@@ -110,8 +112,14 @@ export function ListAllPromotionsBanner({ initialBanners }: ListAllPromotionsBan
 
               <TableCell>{banner.name}</TableCell>
               <TableCell>{banner.link}</TableCell>
-              <TableCell className="text-right pr-[4.5rem] font-semibold">
-                <ModalViewBanner banner={banner} />
+              <TableCell >
+                <div className="flex justify-end w-full items-center gap-4">
+                  <ModalViewBanner banner={banner} />
+                  <ModalFormBannerEdit banner={banner} />
+                  <Button size='icon' variant="outline" onClick={() => handleDeleteBanner(banner)}>
+                    <Trash2Icon />
+                  </Button>
+                </div>
               </TableCell>
             </TableRow>
           )

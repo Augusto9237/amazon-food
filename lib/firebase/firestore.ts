@@ -242,6 +242,26 @@ export async function createBanner(banner: DocumentData) {
     return data;
 }
 
+export async function updateBanner(bannerId: string, banner: DocumentData) {
+    const db = firedb;
+
+    const data = await updateDoc(doc(db, "banners", bannerId), {
+        name: banner.name,
+        link: banner.link,
+        image: banner.image,
+    });
+
+    return data;
+}
+
+export async function deleteBanner(bannerId: string) {
+    const db = firedb;
+
+    const data = await deleteDoc(doc(db, "banners", bannerId));
+
+    return data;
+}
+
 export async function createOrder(order: DocumentData) {
     const db = firedb;
 
