@@ -11,8 +11,13 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { BannerItem } from "./banner-item"
+import { DocumentData } from "firebase/firestore"
 
-export function CarouselPromo() {
+interface CarouselPromoProps {
+  banners: DocumentData[]
+}
+
+export function CarouselPromo({ banners }: CarouselPromoProps) {
   return (
     <Carousel
       className="w-full"
@@ -26,10 +31,10 @@ export function CarouselPromo() {
       ]}
     >
       <CarouselContent>
-        {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} >
+        {banners.map((banner) => (
+          <CarouselItem key={banner.id} >
 
-            <BannerItem />
+            <BannerItem banner={banner} />
 
           </CarouselItem>
         ))}

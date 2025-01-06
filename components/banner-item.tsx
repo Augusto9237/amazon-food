@@ -1,5 +1,13 @@
-export function BannerItem() {
+import { DocumentData } from "firebase-admin/firestore"
+import Link from "next/link"
+
+interface BannerItemProps {
+    banner: DocumentData
+}
+export function BannerItem({ banner }: BannerItemProps) {
     return (
-        <img src="https://www.padariareal.com.br/wp-content/uploads/2019/09/Slide.jpg" alt="Image" className="rounded-md w-full h-auto" />
+        <Link href={banner.link}>
+            <img src={banner.image} alt={banner.name} className="rounded-md w-full h-full max-sm:max-h-[150px]w max-lg:max-h-[300px] lg:max-h-[480px]" />
+        </Link>
     )
 }
