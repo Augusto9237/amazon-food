@@ -2,7 +2,7 @@ import { CarouselPromo } from "@/components/carousel-promo";
 import { CategoryItem } from "@/components/category-item";
 import { InputSearch } from "@/components/input-search";
 import { ProductItem } from "@/components/product-item";
-import { getCategories, getProducts } from "@/lib/firebase/firestore";
+import { getBanners, getCategories, getProducts } from "@/lib/firebase/firestore";
 import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { getFirestore } from "firebase/firestore";
 import { ChevronRight } from "lucide-react";
@@ -13,6 +13,7 @@ export default async function Page() {
   const { firebaseServerApp } = await getAuthenticatedAppForUser();
   const categories = await getCategories(getFirestore(firebaseServerApp));
   const products = await getProducts(getFirestore(firebaseServerApp));
+  const banners = await getBanners(getFirestore(firebaseServerApp));
 
   return (
     <div className="space-y-5 w-full pt-20 h-full">
@@ -26,8 +27,8 @@ export default async function Page() {
         ))}
       </section>
 
-      <section className="flex flex-1 h-fit px-5">
-        <CarouselPromo />
+      <section className="flex flex-1 h-fit px-5 overflow-y-hidden">
+        <CarouselPromo banners={banners} />
       </section>
 
 

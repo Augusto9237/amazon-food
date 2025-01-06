@@ -64,7 +64,8 @@ export default function HeaderAdmin() {
                 <Separator orientation="vertical" className="mr-2 h-4" />
                 <h1 className="text-lg font-semibold text-secondary-foreground">
                     {
-                        path === "/admin" && "Dashboard" || path === "/admin/orders" && "Pedidos" || path === "/admin/products" && "Produtos" || path === "/admin/customers" && "Clientes" || path === "/admin/categories" && "Categorias" || path === "/admin/kds" && "Painel KDS"
+                        path === "/admin" && "Dashboard" || path === "/admin/orders" && "Pedidos" || path === "/admin/products" && "Produtos" || path === "/admin/customers" && "Clientes" || path === "/admin/categories" && "Categorias" || path === "/admin/kds" && "Painel KDS" ||
+                        path === "/admin/promotions" && "Promoções"
                     }
                 </h1>
             </div>

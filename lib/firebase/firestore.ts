@@ -230,6 +230,18 @@ export function getBannersSnapshot(cb: any, filters = {}) {
     return banners;
 }
 
+export async function createBanner(banner: DocumentData) {
+    const db = firedb;
+
+    const data = await addDoc(collection(db, "banners"), {
+        name: banner.name,
+        link: banner.link,
+        image: banner.image,
+    });
+
+    return data;
+}
+
 export async function createOrder(order: DocumentData) {
     const db = firedb;
 
