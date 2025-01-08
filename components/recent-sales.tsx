@@ -30,8 +30,8 @@ export function RecentSales({ initialSales }: RecentSalesProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {sales.map((sale) => (
-          <TableRow key={sale.id}>
+        {sales.map((sale, i) => (
+          <TableRow key={i}>
             <TableCell className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={sale.customerPhoto} />
@@ -42,7 +42,7 @@ export function RecentSales({ initialSales }: RecentSalesProps) {
             <TableCell>{sale.numberOrder}</TableCell>
             <TableCell>{sale.items.length} itens</TableCell>
             <TableCell>{sale.status}</TableCell>
-            <TableCell className="text-right">{formaterCurrency(Number(sale.total))}</TableCell>
+            <TableCell className="text-right font-semibold">{formaterCurrency(Number(sale.total))}</TableCell>
           </TableRow>
         ))}
       </TableBody>
