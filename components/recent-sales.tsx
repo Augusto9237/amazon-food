@@ -1,3 +1,4 @@
+'use client'
 import {
   Table,
   TableBody,
@@ -7,8 +8,16 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
+import { DocumentData } from "firebase/firestore"
+import { useState } from "react"
+import { formaterCurrency } from "@/utils/formater-currency"
 
-export function RecentSales() {
+interface RecentSalesProps {
+  initialSales: DocumentData[]
+}
+
+export function RecentSales({ initialSales }: RecentSalesProps) {
+  const [sales, setSales] = useState<DocumentData[]>(initialSales)
   return (
     <Table>
       <TableHeader>
@@ -21,19 +30,21 @@ export function RecentSales() {
         </TableRow>
       </TableHeader>
       <TableBody>
-        <TableRow>
-          <TableCell className="flex items-center gap-2">
-            <Avatar className="h-8 w-8">
-              <AvatarImage src="https://github.com/shadcn.png" />
-              <AvatarFallback>CN</AvatarFallback>
-            </Avatar>
-            John Doe
-          </TableCell>
-          <TableCell>INV001</TableCell>
-          <TableCell>5 itens</TableCell>
-          <TableCell>Pronto</TableCell>
-          <TableCell className="text-right">R$ 250,00</TableCell>
-        </TableRow>
+        {sales.map((sale) => (
+          <TableRow key={sale.id}>
+            <TableCell className="flex items-center gap-2">
+              <Avatar className="h-8 w-8">
+                <AvatarImage src={sale.customerPhoto} />
+                <AvatarFallback>CN</AvatarFallback>
+              </Avatar>
+              {sale.customerName}
+            </TableCell>
+            <TableCell>{sale.numberOrder}</TableCell>
+            <TableCell>{sale.items.length} itens</TableCell>
+            <TableCell>{sale.status}</TableCell>
+            <TableCell className="text-right">{formaterCurrency(Number(sale.total))}</TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
 

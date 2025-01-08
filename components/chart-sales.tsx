@@ -1,6 +1,4 @@
 "use client"
-
-import { TrendingUp } from "lucide-react"
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis } from "recharts"
 
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -35,7 +33,7 @@ const chartConfig = {
 
 export function ChartSales() {
   return (
-    <Card className="w-full">
+    <Card className="w-full h-full">
       <CardHeader className="flex flex-row justify-between items-start p-5">
         <div>
           <CardTitle>Vendas Diárias</CardTitle>
@@ -52,7 +50,7 @@ export function ChartSales() {
         </Select>
       </CardHeader>
       <CardContent>
-        <ChartContainer config={chartConfig}>
+        <ChartContainer config={chartConfig} className="h-full flex-1">
           <BarChart
             accessibilityLayer
             data={chartData}

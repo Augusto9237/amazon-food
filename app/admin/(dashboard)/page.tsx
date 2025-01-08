@@ -44,7 +44,7 @@ export default async function Page() {
                 </Card>
             </section>
 
-            <section className="flex max-lg:flex-col gap-4">
+            <section className="flex max-lg:flex-col gap-4 h-full">
                 <ChartSales />
 
                 <Card className="p-5 w-full lg:max-w-screen-md">
@@ -61,7 +61,7 @@ export default async function Page() {
                         </Select>
 
                     </div>
-                    <RecentSales />
+                    <RecentSales initialSales={orders}/>
                 </Card>
 
             </section>
