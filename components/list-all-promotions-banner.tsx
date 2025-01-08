@@ -28,7 +28,6 @@ interface ListAllPromotionsBannerProps {
   initialBanners: DocumentData[]
 }
 
-
 const ModalViewBanner = ({ banner }: { banner: DocumentData }) => {
   return (
     <Dialog>

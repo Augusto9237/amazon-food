@@ -303,7 +303,8 @@ export async function createOrder(order: DocumentData) {
     }
 }
 
-export async function getOrders(db: Firestore, filters = {}) {
+export async function getOrders( filters = {}) {
+    const db = firedb;
     let q = query(collection(db, "orders"));
 
     q = applyQueryFilters(q, filters);
