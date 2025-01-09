@@ -1,4 +1,4 @@
-'use client'
+
 import {
   Table,
   TableBody,
@@ -9,15 +9,14 @@ import {
 } from "@/components/ui/table"
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { DocumentData } from "firebase/firestore"
-import { useState } from "react"
 import { formaterCurrency } from "@/utils/formater-currency"
+import { getOrders} from "@/lib/firebase/firestore"
+import { Badge } from "./ui/badge"
 
-interface RecentSalesProps {
-  initialSales: DocumentData[]
-}
 
-export function RecentSales({ initialSales }: RecentSalesProps) {
-  const [sales, setSales] = useState<DocumentData[]>(initialSales)
+export async function RecentSales() {
+  const orders: DocumentData[] = await getOrders({today: true});
+
   return (
     <Table>
       <TableHeader>
@@ -30,19 +29,23 @@ export function RecentSales({ initialSales }: RecentSalesProps) {
         </TableRow>
       </TableHeader>
       <TableBody>
-        {sales.map((sale, i) => (
+        {orders.map((order, i) => (
           <TableRow key={i}>
             <TableCell className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={sale.customerPhoto} />
+                <AvatarImage src={order.customerPhoto} />
                 <AvatarFallback>CN</AvatarFallback>
               </Avatar>
-              {sale.customerName}
+              {order.customerName}
             </TableCell>
-            <TableCell>{sale.numberOrder}</TableCell>
-            <TableCell>{sale.items.length} itens</TableCell>
-            <TableCell>{sale.status}</TableCell>
-            <TableCell className="text-right font-semibold">{formaterCurrency(Number(sale.total))}</TableCell>
+            <TableCell>{order.numberOrder}</TableCell>
+            <TableCell>{order.items.length} itens</TableCell>
+            <TableCell>
+              <Badge variant={order.status === 'onHold' && 'secondary' || order.status === 'inPreparation' && 'sent' || order.status === 'ready' && 'success' || order.status === 'paid' && 'finished' || 'default'}>
+                {order.status === 'onHold' && 'Em espera' || order.status === 'inPreparation' && 'Em preparação' || order.status === 'ready' && 'Pronto' || order.status === 'paid' && 'Pago' || order.status === 'finished' && 'Finalizado'}
+              </Badge>
+            </TableCell>
+            <TableCell className="text-right font-semibold">{formaterCurrency(Number(order.total))}</TableCell>
           </TableRow>
         ))}
       </TableBody>

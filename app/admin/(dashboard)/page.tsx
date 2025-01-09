@@ -3,10 +3,10 @@ import { OrderCountCard } from "@/components/orders-count-card";
 import { RecentSales } from "@/components/recent-sales";
 import { RecipeCard } from "@/components/recipe-card";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getOrders } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { TrendingUp, Users } from "lucide-react";
+import Link from "next/link";
 
 export default async function Page() {
     const orders: DocumentData[] = await getOrders();
@@ -28,7 +28,7 @@ export default async function Page() {
                     </CardFooter>
                 </Card>
 
-                <OrderCountCard  orders={orders}/>
+                <OrderCountCard orders={orders} />
 
                 <Card>
                     <CardHeader className="flex flex-row items-center justify-between max-h-[34px]">
@@ -49,19 +49,10 @@ export default async function Page() {
 
                 <Card className="p-5 w-full lg:max-w-screen-md">
                     <div className="flex w-full justify-between items-center">
-                        <h2 className="font-semibold text-secondary-foreground">Ultimos pedidos</h2>
-                        <Select>
-                            <SelectTrigger className="w-[120px]">
-                                <SelectValue placeholder="Filtrar por" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="light">Cliente</SelectItem>
-                                <SelectItem value="dark">Mesa</SelectItem>
-                            </SelectContent>
-                        </Select>
-
+                        <h2 className="font-semibold text-secondary-foreground">Pedidos do dia</h2>
+                        <Link href="/admin/orders" className="text-sm text-primary">Ver todos</Link>
                     </div>
-                    <RecentSales initialSales={orders}/>
+                    <RecentSales />
                 </Card>
 
             </section>

@@ -13,11 +13,12 @@ import {
     runTransaction,
     deleteDoc,
     updateDoc,
+    Timestamp,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/config";
 
-function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, name, email, productId }: { category?: string, name?: string, email?: string, productId?: string }) {
+function applyQueryFilters(q: Query<DocumentData>, { category, name, email, productId, today }: { category?: string, name?: string, email?: string, productId?: string, today?: boolean }) {
     if (category) {
         q = query(q, where("category", "==", category));
     }
@@ -30,9 +31,20 @@ function applyQueryFilters(q: Query<DocumentData, DocumentData>, { category, nam
     if (productId) {
         q = query(q, where("productId", "==", productId));
     }
+
+    if (today) {
+        const now = new Date();
+        const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+
+        // Converte Date para Timestamp do Firestore para melhor compatibilidade
+        const startOfDayTimestamp = Timestamp.fromDate(startOfDay);
+        const endOfDayTimestamp = Timestamp.fromDate(endOfDay);
+
+        q = query(q, where("createdAt", ">=", startOfDayTimestamp), where("createdAt", "<=", endOfDayTimestamp));
+    }
     return q;
 }
-
 //Categories Collection
 export async function getCategories(db: Firestore, filters = {}) {
     let q = query(collection(db, "categories"));
@@ -303,15 +315,21 @@ export async function createOrder(order: DocumentData) {
     }
 }
 
-export async function getOrders( filters = {}) {
+export async function getOrders(filters = {}) {
     const db = firedb;
     let q = query(collection(db, "orders"));
 
     q = applyQueryFilters(q, filters);
     const results = await getDocs(q);
     return results.docs.map(doc => {
+        const data = doc.data();
+        const createdAt = data.createdAt;
+        const formattedCreatedAt = createdAt instanceof Timestamp
+            ? createdAt.toDate().toISOString() : null;
+
         return {
-            ...doc.data(),
+            ...data,
+            createdAt: formattedCreatedAt,
         };
     });
 }
@@ -327,10 +345,18 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
     q = applyQueryFilters(q, filters);
 
     const orders = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => ({
-            id: doc.id,
-            ...doc.data(),
-        }));
+        const results = querySnapshot.docs.map(doc => {
+            const data = doc.data();
+            const createdAt = data.createdAt;
+            const formattedCreatedAt = createdAt instanceof Timestamp
+                ? createdAt.toDate().toISOString() : null;
+
+            return ({
+                id: doc.id,
+                createdAt: formattedCreatedAt,
+                ...doc.data(),
+            })
+        });
 
         // Detect changes (added, modified, removed)
         const changes = querySnapshot.docChanges().map(change => {
