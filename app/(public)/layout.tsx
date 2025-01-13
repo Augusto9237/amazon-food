@@ -19,7 +19,6 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  // const { currentUser } = await getAuthenticatedAppForUser();
 
   return (
     <html lang="pt-br">
