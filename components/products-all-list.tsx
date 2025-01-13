@@ -146,7 +146,7 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
                 <ModalViewProduct product={product} />
-               <ModalFormEditProduct product={product}/>
+                <ModalFormEditProduct product={product} />
                 <Button size='icon' variant="outline" onClick={() => handleDeleteProduct(product)}>
                   <Trash2Icon />
                 </Button>

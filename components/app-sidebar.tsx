@@ -70,7 +70,7 @@ const data = {
         },
         {
           title: "Mesas",
-          url: "/tables",
+          url: "/admin/tables",
         },
       ],
     },

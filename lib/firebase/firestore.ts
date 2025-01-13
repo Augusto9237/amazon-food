@@ -486,4 +486,58 @@ export function deleteFavorites(favoriteId: string) {
     return deleteDoc(docRef);
 }
 
+export function createTable(table: DocumentData) {
+    const db = firedb;
+    return addDoc(collection(db, "tables"), table);
+}
+
+export async function getTables(filters = {}) {
+    const db = firedb;
+    let q = query(collection(db, "tables"));
+    q = applyQueryFilters(q, filters);
+    const results = await getDocs(q);
+    return results.docs.map(doc => {
+        return {
+            id: doc.id,
+            ...doc.data(),
+        };
+    });
+}
+
+export async function updateTable(tableId: string, table: DocumentData) {
+    const db = firedb;
+
+    const data = await updateDoc(doc(db, "tables", tableId), {
+        number: table.number,
+        attendantId: table.attendantId,
+        status: table.status,
+    });
+
+    return data;
+}
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getTablesSnapshot(cb: any, filters = {}) {
+    if (typeof cb !== "function") {
+        console.log("Error: The callback parameter is not a function");
+        return;
+    }
+
+    let q = query(collection(firedb, "tables"));
+    q = applyQueryFilters(q, filters);
+
+    const categories = onSnapshot(q, querySnapshot => {
+        const results = querySnapshot.docs.map(doc => {
+            return {
+                id: doc.id,
+                ...doc.data(),
+            };
+        });
+
+        cb(results);
+    });
+
+    return categories;
+}
+
 export { firedb };

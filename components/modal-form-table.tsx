@@ -17,14 +17,16 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { useState } from "react";
-import { createCategory } from "@/lib/firebase/firestore";
+import { createTable } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 
 const formSchema = z.object({
-    attendantId: z.string().min(2, {
-        message: "Username must be at least 2 characters.",
+    attendantId: z.string().min(0, {
+        message: "Selecione um atendente.",
     }),
-    number: z.string().url().optional(),
+    number: z.string().min(0, {
+        message: "Digite o nº da mesa.",
+    }),
 })
 
 export function ModalFormTable() {
@@ -40,11 +42,11 @@ export function ModalFormTable() {
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            await createCategory(values);
+            await createTable({ attendantId: 'teste atendente', number: values.number });
             form.reset();
             setIsOpen(false)
 
-            toast.success('Categoria criada com sucesso!');
+            toast.success('Mesa criada com sucesso!');
         } catch (error) {
             console.error(error);
             toast.error('Erro ao criar categoria, tenta novamente!');
