@@ -65,7 +65,7 @@ export default function HeaderAdmin() {
                 <h1 className="text-lg font-semibold text-secondary-foreground">
                     {
                         path === "/admin" && "Dashboard" || path === "/admin/orders" && "Pedidos" || path === "/admin/products" && "Produtos" || path === "/admin/customers" && "Clientes" || path === "/admin/categories" && "Categorias" || path === "/admin/kds" && "Painel KDS" ||
-                        path === "/admin/promotions" && "Promoções"
+                        path === "/admin/promotions" && "Promoções" || path === "/admin/tables" && "Mesas"
                     }
                 </h1>
             </div>

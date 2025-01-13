@@ -8,7 +8,6 @@ import { useState, useEffect} from "react";
 
 export default function Page() {
     const [orders, setOrders] = useState<DocumentData[]>([])
-    console.log(orders)
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
