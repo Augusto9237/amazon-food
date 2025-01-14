@@ -18,7 +18,7 @@ import {
 
 import { db as firedb } from "../firebase/config";
 
-function applyQueryFilters(q: Query<DocumentData>, { category, name, email, productId, today }: { category?: string, name?: string, email?: string, productId?: string, today?: boolean }) {
+function applyQueryFilters(q: Query<DocumentData>, { category, name, email, productId, today, role }: { category?: string, name?: string, email?: string, productId?: string, today?: boolean, role?: string }) {
     if (category) {
         q = query(q, where("category", "==", category));
     }
@@ -43,6 +43,11 @@ function applyQueryFilters(q: Query<DocumentData>, { category, name, email, prod
 
         q = query(q, where("createdAt", ">=", startOfDayTimestamp), where("createdAt", "<=", endOfDayTimestamp));
     }
+    
+    if (role) {
+        q = query(q, where("role", "==", role));
+    }
+
     return q;
 }
 //Categories Collection
@@ -540,4 +545,60 @@ export function getTablesSnapshot(cb: any, filters = {}) {
     return categories;
 }
 
+export async function deleteTable(tableId: string) {
+    const db = firedb;
+
+    const data = await deleteDoc(doc(db, "tables", tableId));
+
+    return data;
+}
+
+export async function createUsers(user: DocumentData) {
+    const db = firedb;
+
+    const data = await addDoc(collection(db, "users"), {
+        name: user.name,
+        email: user.email,
+        password: user.password,
+        role: user.role,
+    });
+
+    return data;
+}
+
+export async function getUsers(filters = {}) {
+    const db = firedb;
+    let q = query(collection(db, "users"));
+    q = applyQueryFilters(q, filters);
+    const results = await getDocs(q);
+    return results.docs.map(doc => {
+        return {
+            id: doc.id,
+            ...doc.data(),
+        };
+    });
+}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function getUsersSnapshot(cb: any, filters = {}) {
+    if (typeof cb !== "function") {
+        console.log("Error: The callback parameter is not a function");
+        return;
+    }
+
+    let q = query(collection(firedb, "users"));
+    q = applyQueryFilters(q, filters);
+
+    const users = onSnapshot(q, querySnapshot => {
+        const results = querySnapshot.docs.map(doc => {
+            return {
+                id: doc.id,
+                ...doc.data(),
+            };
+        });
+
+        cb(results);
+    });
+
+    return users;
+}
 export { firedb };

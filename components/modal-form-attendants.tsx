@@ -11,13 +11,6 @@ import { Plus } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "./ui/select";
 
 import {
   Form,
@@ -29,7 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useState } from "react";
-import { createTable } from "@/lib/firebase/firestore";
+import { createUsers } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 
 const formSchema = z.object({
@@ -58,6 +51,12 @@ export function ModalFormAttendants() {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
+      await createUsers({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        role: "attendant",
+      })
       form.reset();
       setIsOpen(false);
 
@@ -110,7 +109,7 @@ export function ModalFormAttendants() {
                 <FormItem>
                   <FormLabel>E-mail</FormLabel>
                   <FormControl>
-                    <Input placeholder="Digite o e-mail" {...field} />
+                    <Input type="email" placeholder="Digite o e-mail" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -124,7 +123,7 @@ export function ModalFormAttendants() {
                 <FormItem>
                   <FormLabel>Senha</FormLabel>
                   <FormControl>
-                    <Input placeholder="Digite a senha" {...field} />
+                    <Input type="password" placeholder="Digite a senha" {...field} />
                   </FormControl>
                   <FormMessage />
                 </FormItem>

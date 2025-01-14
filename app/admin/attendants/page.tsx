@@ -1,11 +1,14 @@
+import { ListAllAttendants } from "@/components/list-all-attendants";
 import { ModalFormAttendants } from "@/components/modal-form-attendants";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { getUsers } from "@/lib/firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function Page(){
-    
+    const attendants = await getUsers({ role: "attendant" });
+
     return(
         <main className="p-5">
             <Card className="p-5 space-y-4">
@@ -18,7 +21,7 @@ export default async function Page(){
                     </div>
                     <ModalFormAttendants/>
                 </div>
-                {/* <TablesAllList initialTables={tables} /> */}
+                <ListAllAttendants initialAttendants={attendants}/>
             </Card>
     </main>
     )

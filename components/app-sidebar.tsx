@@ -6,9 +6,6 @@ import {
   Boxes,
   Command,
   DollarSign,
-  Frame,
-  Map,
-  PieChart,
   Settings,
   Users,
 } from "lucide-react"
@@ -101,39 +98,10 @@ const data = {
       isActive: true,
       items: [
         {
-          title: "General",
-          url: "#",
-        },
-        {
-          title: "Team",
-          url: "#",
-        },
-        {
-          title: "Billing",
-          url: "#",
-        },
-        {
-          title: "Limits",
-          url: "#",
+          title: "Atendentes",
+          url: "/admin/attendants",
         },
       ],
-    },
-  ],
-  projects: [
-    {
-      name: "Design Engineering",
-      url: "#",
-      icon: Frame,
-    },
-    {
-      name: "Sales & Marketing",
-      url: "#",
-      icon: PieChart,
-    },
-    {
-      name: "Travel",
-      url: "#",
-      icon: Map,
     },
   ],
 }

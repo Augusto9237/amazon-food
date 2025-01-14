@@ -16,9 +16,10 @@ import {
     FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { useState } from "react";
-import { createTable } from "@/lib/firebase/firestore";
+import { useEffect, useState } from "react";
+import { createTable, getUsersSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
+import { DocumentData } from "firebase-admin/firestore";
 
 const formSchema = z.object({
     attendantId: z.string().min(0, {
@@ -31,6 +32,19 @@ const formSchema = z.object({
 
 export function ModalFormTable() {
     const [isOpen, setIsOpen] = useState(false);
+    const [attendants, setAttendants] = useState<DocumentData[]>([]);
+
+    useEffect(() => {
+        const unsubscribe = getUsersSnapshot((data: DocumentData[]) => {
+            setAttendants(data);
+        }, { role: 'attendant' });
+
+        return () => {
+            if (unsubscribe) {
+                unsubscribe();
+            }
+        };
+    }, []);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
@@ -42,7 +56,7 @@ export function ModalFormTable() {
 
     async function onSubmit(values: z.infer<typeof formSchema>) {
         try {
-            await createTable({ attendantId: 'teste atendente', number: values.number });
+            await createTable(values);
             form.reset();
             setIsOpen(false)
 
@@ -88,10 +102,10 @@ export function ModalFormTable() {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {Array.from({ length: 10 }).map((_, i) => (
-                                                <SelectItem key={i} value={i.toString()}>
+                                            {attendants.map((attendant) => (
+                                                <SelectItem key={attendant.id} value={attendant.id}>
                                                     <div className="flex gap-2 items-center">
-                                                        test
+                                                        {attendant.name}
                                                     </div>
                                                 </SelectItem>
                                             ))}

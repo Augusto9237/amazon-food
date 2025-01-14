@@ -7,13 +7,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog"
 import { Switch } from "@/components/ui/switch"
 
 import { DocumentData } from "firebase-admin/firestore"
@@ -21,11 +14,12 @@ import { useEffect, useState } from "react"
 import { getTablesSnapshot, updateTable } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 
-interface OrdersAllListProps {
+interface TablesAllListProps {
   initialTables: DocumentData[]
+  attendants: DocumentData[]
 }
 
-export function TablesAllList({ initialTables }: OrdersAllListProps) {
+export function TablesAllList({ initialTables, attendants }: TablesAllListProps ) {
   const [tables, setTables] = useState(initialTables)
 
   useEffect(() => {
@@ -62,24 +56,20 @@ export function TablesAllList({ initialTables }: OrdersAllListProps) {
       </TableHeader>
       <TableBody>
         {tables?.map((table) => (
-          <Dialog key={table.id}>
-            <DialogTrigger asChild>
-              <TableRow>
-                <TableCell>
-                  {table.id}
-                </TableCell>
-                <TableCell>{table.number}</TableCell>
-                <TableCell>{table.attendantId}</TableCell>
-                <TableCell>
-                  <Switch
-                    defaultChecked={table.status}
-                    onCheckedChange={(checked) => handleUpdateTableStatus(table.id, table, checked)}
-                  />
-                </TableCell>
-                <TableCell>{table.attendantId}</TableCell>
-              </TableRow>
-            </DialogTrigger>
-          </Dialog>
+          <TableRow key={table.id}>
+            <TableCell className="w-48">
+              {table.id}
+            </TableCell>
+            <TableCell>{table.number}</TableCell>
+            <TableCell>{attendants.find((attendant) => attendant.id === table.attendantId)?.name}</TableCell>
+            <TableCell>
+              <Switch
+                defaultChecked={table.status}
+                onCheckedChange={(checked) => handleUpdateTableStatus(table.id, table, checked)}
+              />
+            </TableCell>
+            <TableCell>{table.attendantId}</TableCell>
+          </TableRow>
         ))}
       </TableBody>
     </Table>

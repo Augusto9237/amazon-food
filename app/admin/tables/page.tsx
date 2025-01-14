@@ -3,11 +3,12 @@ import { TablesAllList } from "@/components/tables-all-list";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getTables } from "@/lib/firebase/firestore";
+import { getTables, getUsers } from "@/lib/firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function page() {
 const tables = await getTables();
+const attendants = await getUsers({ role: "attendant" });
 
     return (
         <main className="p-5">
@@ -21,7 +22,7 @@ const tables = await getTables();
                     </div>
                     <ModalFormTable />
                 </div>
-                <TablesAllList initialTables={tables} />
+                <TablesAllList initialTables={tables} attendants={attendants} />
             </Card>
         </main>
     )
