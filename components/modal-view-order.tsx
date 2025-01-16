@@ -10,19 +10,19 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { updateStatusOrder } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { Badge } from "./ui/badge";
-import { formatTime } from "@/utils/formater-date";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { Separator } from "@/components/ui/separator";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CircleCheckBig, CookingPot } from "lucide-react";
+import { format } from "date-fns";
 
 interface ModalViewOrderProps {
     order: DocumentData;
 }
 
 export function ModalViewOrder({ order }: ModalViewOrderProps) {
-    console.log(order);
+    console.log(order)
     async function handleUpdateStatusOrder(order: DocumentData, status: string) {
         try {
             await updateStatusOrder(order.id, status);
@@ -39,7 +39,7 @@ export function ModalViewOrder({ order }: ModalViewOrderProps) {
                             Pedido Nº {order.numberOrder}
                         </h2>
                         <Badge variant={order.status === 'ready' && 'success' || order.status === 'inPreparation' && 'sent' || 'secondary'}>
-                            {formatTime(order.createdAt)}
+                            {format(order.createdAt, 'dd/MM/yyyy HH:mm')}
                         </Badge>
                     </CardHeader>
                     <CardContent className="px-0 py-2">

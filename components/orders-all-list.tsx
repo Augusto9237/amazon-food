@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import {
   Table,
   TableBody,
@@ -6,47 +6,49 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
+import { format } from "date-fns";
 
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { DocumentData } from "firebase-admin/firestore"
-import { Key, useEffect, useState } from "react"
-import { formaterCurrency } from "@/utils/formater-currency"
+import { DocumentData } from "firebase-admin/firestore";
+import { Key, useEffect, useState } from "react";
+import { formaterCurrency } from "@/utils/formater-currency";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Separator } from "./ui/separator";
 
 interface OrdersAllListProps {
-  initialOrders: DocumentData[]
+  initialOrders: DocumentData[];
 }
 
 export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
-  const [orders, setOrders] = useState(initialOrders)
+  const [orders, setOrders] = useState(initialOrders);
+  
+  // useEffect(() => {
+  //   const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+  //     setOrders(data.results);
+  //   });
 
-  useEffect(() => {
-    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-      setOrders(data.results)
-    });
-
-    return () => {
-      if (unsubscribe) {
-        unsubscribe();
-      }
-    };
-  }, []);
+  //   return () => {
+  //     if (unsubscribe) {
+  //       unsubscribe();
+  //     }
+  //   };
+  // }, []);
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
           <TableHead className="font-semibold">Cliente</TableHead>
+          <TableHead className="font-semibold">Data</TableHead>
           <TableHead className="font-semibold">Nº Pedido</TableHead>
           <TableHead className="font-semibold">Nº Mesa</TableHead>
           <TableHead className="font-semibold">Itens</TableHead>
@@ -66,60 +68,76 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   </Avatar>
                   {order.customerName}
                 </TableCell>
+                <TableCell>
+                  {format(
+                    new Date(
+                      order.createdAt.seconds * 1000 +
+                        order.createdAt.nanoseconds / 1000000
+                    ),
+                    "dd/MM/yyyy"
+                  )}
+                </TableCell>
                 <TableCell>{order.numberOrder}</TableCell>
                 <TableCell>{order.table}</TableCell>
                 <TableCell>{order.items.length} itens</TableCell>
                 <TableCell>
-                  <Badge variant={order.status === 'onHold' && 'secondary' || order.status === 'inPreparation' && 'sent' || order.status === 'ready' && 'success' || order.status === 'paid' && 'finished' || 'default'}>
-                    {order.status === 'onHold' && 'Em espera' || order.status === 'inPreparation' && 'Em preparação' || order.status === 'ready' && 'Pronto' || order.status === 'paid' && 'Pago' || order.status === 'finished' && 'Finalizado'}
+                  <Badge
+                    variant={
+                      (order.status === "onHold" && "secondary") ||
+                      (order.status === "inPreparation" && "sent") ||
+                      (order.status === "ready" && "success") ||
+                      (order.status === "paid" && "finished") ||
+                      "default"
+                    }
+                  >
+                    {(order.status === "onHold" && "Em espera") ||
+                      (order.status === "inPreparation" && "Em preparação") ||
+                      (order.status === "ready" && "Pronto") ||
+                      (order.status === "paid" && "Pago") ||
+                      (order.status === "finished" && "Finalizado")}
                   </Badge>
                 </TableCell>
-                <TableCell className="text-right">{formaterCurrency(Number(order.total))}</TableCell>
+                <TableCell className="text-right">
+                  {formaterCurrency(Number(order.total))}
+                </TableCell>
               </TableRow>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle className="text-center">Pedido Nº {order.numberOrder}</DialogTitle>
+                <DialogTitle className="text-center">
+                  Pedido Nº {order.numberOrder}
+                </DialogTitle>
                 <div className="font-semibold text-sm text-secondary-foreground">
-                  Cliente: <span className="font-normal">{order.customerName}</span>
+                  Cliente:{" "}
+                  <span className="font-normal">{order.customerName}</span>
                 </div>
                 <div className="font-semibold text-sm text-secondary-foreground">
-                  Mesa: <span className="font-normal">{order.customerName}</span>
+                  Mesa:{" "}
+                  <span className="font-normal">{order.customerName}</span>
                 </div>
                 <div className="font-semibold text-sm text-secondary-foreground">
-                  Atendente: <span className="font-normal">{order.customerName}</span>
+                  Atendente:{" "}
+                  <span className="font-normal">{order.customerName}</span>
                 </div>
                 <Separator />
               </DialogHeader>
 
               <div className="text-sm text-secondary-foreground">
                 <div key={i} className="grid grid-cols-5 text-xs">
-                  <span>
-                    Qtd
-                  </span>
-                  <span className="col-span-2">
-                    Produto
-                  </span>
-                  <span>
-                    Valor
-                  </span>
-                  <span className="text-right">
-                    Subtotal
-                  </span>
+                  <span>Qtd</span>
+                  <span className="col-span-2">Produto</span>
+                  <span>Valor</span>
+                  <span className="text-right">Subtotal</span>
                 </div>
                 {order.items.map((item: DocumentData, i: Key) => (
                   <div key={i} className="grid grid-cols-5">
-                    <span>
-                      x{item.quantity}
-                    </span>
-                    <span className="col-span-2">
-                      {item.product.name}
-                    </span>
-                    <span>
-                      {formaterCurrency(Number(item.product.price))}
-                    </span>
+                    <span>x{item.quantity}</span>
+                    <span className="col-span-2">{item.product.name}</span>
+                    <span>{formaterCurrency(Number(item.product.price))}</span>
                     <span className="text-right">
-                      {formaterCurrency(Number(item.quantity) * Number(item.product.price))}
+                      {formaterCurrency(
+                        Number(item.quantity) * Number(item.product.price)
+                      )}
                     </span>
                   </div>
                 ))}
@@ -128,13 +146,18 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
               <div>
                 <div className="text-xs">
                   <div className="flex justify-between border-b border-inherit py-2">
-                    Subtotal: <span>{formaterCurrency(Number(order.subtotal))}</span>
+                    Subtotal:{" "}
+                    <span>{formaterCurrency(Number(order.subtotal))}</span>
                   </div>
                   <div className="flex justify-between border-b border-inherit py-2">
-                    Taxa de serviço: <span>{formaterCurrency(Number(order.rate))}</span>
+                    Taxa de serviço:{" "}
+                    <span>{formaterCurrency(Number(order.rate))}</span>
                   </div>
                   <div className="flex justify-between text-sm py-2 text-secondary-foreground">
-                    Total: <span className="font-semibold">{formaterCurrency(Number(order.total))}</span>
+                    Total:{" "}
+                    <span className="font-semibold">
+                      {formaterCurrency(Number(order.total))}
+                    </span>
                   </div>
                 </div>
               </div>
@@ -143,5 +166,5 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
         ))}
       </TableBody>
     </Table>
-  )
+  );
 }

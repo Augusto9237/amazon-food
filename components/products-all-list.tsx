@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import {
   Table,
   TableBody,
@@ -6,34 +6,39 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from "@/components/ui/table";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
+import { Switch } from "@/components/ui/switch";
 
-import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
-import { DocumentData } from "firebase-admin/firestore"
-import { useEffect, useState } from "react"
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import { DocumentData } from "firebase-admin/firestore";
+import { useEffect, useState } from "react";
 import { Button } from "./ui/button";
-import { SquareArrowOutUpRight, Trash2Icon } from "lucide-react"
-import { deleteProduct, getProductsSnapshot } from "@/lib/firebase/firestore"
-import toast from "react-hot-toast"
-import { formaterCurrency } from "@/utils/formater-currency"
-import { ModalFormEditProduct } from "./modal-form-product-edit"
+import { SquareArrowOutUpRight, Trash2Icon } from "lucide-react";
+import {
+  deleteProduct,
+  getProductsSnapshot,
+  updateAvailableProduct,
+} from "@/lib/firebase/firestore";
+import toast from "react-hot-toast";
+import { formaterCurrency } from "@/utils/formater-currency";
+import { ModalFormEditProduct } from "./modal-form-product-edit";
 
 interface OrdersAllListProps {
-  initialProducts: DocumentData[]
+  initialProducts: DocumentData[];
 }
 
 const ModalViewProduct = ({ product }: { product: DocumentData }) => {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button size='icon' variant="outline">
+        <Button size="icon" variant="outline">
           <SquareArrowOutUpRight />
         </Button>
       </DialogTrigger>
@@ -43,55 +48,81 @@ const ModalViewProduct = ({ product }: { product: DocumentData }) => {
           <DialogTitle className="text-center">Produto</DialogTitle>
         </DialogHeader>
 
-        <img src={product.image} alt={product.name} className="rounded-lg h-[300px] w-full" />
+        <img
+          src={product.image}
+          alt={product.name}
+          className="rounded-lg h-[300px] w-full"
+        />
 
         <div className="space-y-4 mt-4">
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">ID</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              ID
+            </span>
             <span className="text-secondary-foreground">{product.id}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Nome</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Nome
+            </span>
             <span className="text-secondary-foreground">{product.name}</span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Subtitulo</span>
-            <span className="text-secondary-foreground">{product.subtitle}</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Subtitulo
+            </span>
+            <span className="text-secondary-foreground">
+              {product.subtitle}
+            </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Descrição</span>
-            <span className="text-secondary-foreground">{product.description}</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Descrição
+            </span>
+            <span className="text-secondary-foreground">
+              {product.description}
+            </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Ingredientes</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Ingredientes
+            </span>
             <span className="text-secondary-foreground">
               {product.ingredients.map((item: string, i: number) => (
-                <span key={i}>{item}{i < product.ingredients.length - 1 ? ', ' : ''}</span>
+                <span key={i}>
+                  {item}
+                  {i < product.ingredients.length - 1 ? ", " : ""}
+                </span>
               ))}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Preço</span>
-            <span className="text-secondary-foreground">{formaterCurrency(Number(product.price))}</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Preço
+            </span>
+            <span className="text-secondary-foreground">
+              {formaterCurrency(Number(product.price))}
+            </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-sm text-secondary-foreground font-semibold">Desconto</span>
+            <span className="text-sm text-secondary-foreground font-semibold">
+              Desconto
+            </span>
             <span className="text-secondary-foreground">{0}</span>
           </div>
         </div>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};
 
 export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
-  const [products, setProducts] = useState<DocumentData[]>(initialProducts)
+  const [products, setProducts] = useState<DocumentData[]>(initialProducts);
 
   useEffect(() => {
     const unsubscribe = getProductsSnapshot((data: DocumentData[]) => {
-      setProducts(data)
+      setProducts(data);
     });
-
 
     return () => {
       if (unsubscribe) {
@@ -102,10 +133,26 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
 
   async function handleDeleteProduct(product: DocumentData) {
     try {
-      await deleteProduct(product.id)
-      toast.error('Produto deletado com sucesso!');
+      await deleteProduct(product.id);
+      toast.error("Produto deletado com sucesso!");
     } catch (error) {
-      console.error(error)
+      console.error(error);
+    }
+  }
+
+  async function handleUpdateProductAvailable(
+    product: DocumentData,
+    checked: boolean
+  ) {
+    try {
+      await updateAvailableProduct(product.id, checked);
+      toast.success(
+        `O produto ${product.name} está ${
+          checked ? "disponivel" : "indisponivel"
+        }`
+      );
+    } catch (error) {
+      console.error("Erro ao atualizar o status da mesa:", error);
     }
   }
 
@@ -120,7 +167,10 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
           <TableHead className="font-semibold">Ingredientes</TableHead>
           <TableHead className="font-semibold">Preço</TableHead>
           <TableHead className="font-semibold">Desconto</TableHead>
-          <TableHead className="text-right pr-[4.5rem] font-semibold">•••</TableHead>
+          <TableHead className="font-semibold">Disponivel</TableHead>
+          <TableHead className="text-right pr-[4.5rem] font-semibold">
+            •••
+          </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -133,21 +183,40 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
               </Avatar>
             </TableCell>
             <TableCell>{product.name}</TableCell>
-            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">{product.subtitle}</TableCell>
-            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">{product.description}</TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">
+              {product.subtitle}
+            </TableCell>
+            <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">
+              {product.description}
+            </TableCell>
             <TableCell className="text-nowrap truncate max-lg:max-w-[120px] lg:max-w-[200px]">
               {product.ingredients.map((item: string, i: number) => (
-                <span key={i}>{item}{i < product.ingredients.length - 1 ? ', ' : ''}</span>
+                <span key={i}>
+                  {item}
+                  {i < product.ingredients.length - 1 ? ", " : ""}
+                </span>
               ))}
             </TableCell>
             <TableCell>{formaterCurrency(Number(product.price))}</TableCell>
-            <TableCell>{0}</TableCell>
+            <TableCell>{product.discount}%</TableCell>
+            <TableCell>
+              <Switch
+                defaultChecked={product.available}
+                onCheckedChange={(checked) =>
+                  handleUpdateProductAvailable(product, checked)
+                }
+              />
+            </TableCell>
 
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
                 <ModalViewProduct product={product} />
                 <ModalFormEditProduct product={product} />
-                <Button size='icon' variant="outline" onClick={() => handleDeleteProduct(product)}>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => handleDeleteProduct(product)}
+                >
                   <Trash2Icon />
                 </Button>
               </div>
@@ -156,6 +225,5 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
         ))}
       </TableBody>
     </Table>
-
-  )
+  );
 }

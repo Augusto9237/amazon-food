@@ -1,604 +1,645 @@
 import {
-    collection,
-    query,
-    getDocs,
-    where,
-    Query,
-    DocumentData,
-    onSnapshot,
-    doc,
-    getDoc,
-    Firestore,
-    addDoc,
-    runTransaction,
-    deleteDoc,
-    updateDoc,
-    Timestamp,
+  collection,
+  query,
+  getDocs,
+  where,
+  Query,
+  DocumentData,
+  onSnapshot,
+  doc,
+  getDoc,
+  Firestore,
+  addDoc,
+  runTransaction,
+  deleteDoc,
+  updateDoc,
+  Timestamp,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/config";
 
-function applyQueryFilters(q: Query<DocumentData>, { category, name, email, productId, today, role }: { category?: string, name?: string, email?: string, productId?: string, today?: boolean, role?: string }) {
-    if (category) {
-        q = query(q, where("category", "==", category));
-    }
-    if (name) {
-        q = query(q, where("name", "==", name));
-    }
-    if (email) {
-        q = query(q, where("customerEmail", "==", email));
-    }
-    if (productId) {
-        q = query(q, where("productId", "==", productId));
-    }
+function applyQueryFilters(
+  q: Query<DocumentData>,
+  {
+    category,
+    name,
+    email,
+    productId,
+    today,
+    role,
+  }: {
+    category?: string;
+    name?: string;
+    email?: string;
+    productId?: string;
+    today?: boolean;
+    role?: string;
+  }
+) {
+  if (category) {
+    q = query(q, where("category", "==", category));
+  }
+  if (name) {
+    q = query(q, where("name", "==", name));
+  }
+  if (email) {
+    q = query(q, where("customerEmail", "==", email));
+  }
+  if (productId) {
+    q = query(q, where("productId", "==", productId));
+  }
 
-    if (today) {
-        const now = new Date();
-        const startOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const endOfDay = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 59, 59, 999);
+  if (today) {
+    const now = new Date();
+    const startOfDay = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate()
+    );
+    const endOfDay = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      23,
+      59,
+      59,
+      999
+    );
 
-        // Converte Date para Timestamp do Firestore para melhor compatibilidade
-        const startOfDayTimestamp = Timestamp.fromDate(startOfDay);
-        const endOfDayTimestamp = Timestamp.fromDate(endOfDay);
+    // Converte Date para Timestamp do Firestore para melhor compatibilidade
+    const startOfDayTimestamp = Timestamp.fromDate(startOfDay);
+    const endOfDayTimestamp = Timestamp.fromDate(endOfDay);
 
-        q = query(q, where("createdAt", ">=", startOfDayTimestamp), where("createdAt", "<=", endOfDayTimestamp));
-    }
-    
-    if (role) {
-        q = query(q, where("role", "==", role));
-    }
+    q = query(
+      q,
+      where("createdAt", ">=", startOfDayTimestamp),
+      where("createdAt", "<=", endOfDayTimestamp)
+    );
+  }
 
-    return q;
+  if (role) {
+    q = query(q, where("role", "==", role));
+  }
+
+  return q;
 }
 //Categories Collection
 export async function getCategories(db: Firestore, filters = {}) {
-    let q = query(collection(db, "categories"));
+  let q = query(collection(db, "categories"));
 
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        return {
-            id: doc.id,
-            ...doc.data(),
-        };
-    });
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  return results.docs.map((doc) => {
+    return {
+      id: doc.id,
+      ...doc.data(),
+    };
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getCategoriesSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "categories"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "categories"));
+  q = applyQueryFilters(q, filters);
 
-    const categories = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            return {
-                id: doc.id,
-                ...doc.data(),
-            };
-        });
-
-        cb(results);
+  const categories = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return categories;
+    cb(results);
+  });
+
+  return categories;
 }
 
 export async function createCategory(category: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await addDoc(collection(db, "categories"), {
-        name: category.name,
-        image: category.image,
-    });
+  const data = await addDoc(collection(db, "categories"), {
+    name: category.name,
+    image: category.image,
+  });
 
-    return data;
+  return data;
 }
 
-export async function updateCategory(categoryId: string, category: DocumentData) {
-    const db = firedb;
+export async function updateCategory(
+  categoryId: string,
+  category: DocumentData
+) {
+  const db = firedb;
 
-    const data = await updateDoc(doc(db, "categories", categoryId), {
-        name: category.name,
-        image: category.image,
-    });
+  const data = await updateDoc(doc(db, "categories", categoryId), {
+    name: category.name,
+    image: category.image,
+  });
 
-    return data;
+  return data;
 }
 
 export async function deleteCategory(categoryId: string) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await deleteDoc(doc(db, "categories", categoryId));
+  const data = await deleteDoc(doc(db, "categories", categoryId));
 
-    return data;
+  return data;
 }
 
 //Products Collection
 export async function getProducts(db: Firestore, filters = {}) {
-    let q = query(collection(db, "products"));
+  let q = query(collection(db, "products"));
 
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        return {
-            id: doc.id,
-            ...doc.data(),
-        };
-    });
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  return results.docs.map((doc) => {
+    return {
+      id: doc.id,
+      ...doc.data(),
+    };
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getProductsSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "products"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "products"));
+  q = applyQueryFilters(q, filters);
 
-    const products = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            return {
-                id: doc.id,
-                ...doc.data(),
-            };
-        });
-
-        cb(results);
+  const products = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return products;
+    cb(results);
+  });
+
+  return products;
 }
 
 export async function getProductById(db = firedb, productId: string) {
-    if (!productId) {
-        console.log("Error: Invalid ID received: ", productId);
-        return;
-    }
-    const docRef = doc(db, "products", productId);
-    const docSnap = await getDoc(docRef);
-    return {
-        ...docSnap.data(),
-    };
+  if (!productId) {
+    console.log("Error: Invalid ID received: ", productId);
+    return;
+  }
+  const docRef = doc(db, "products", productId);
+  const docSnap = await getDoc(docRef);
+  return {
+    ...docSnap.data(),
+  };
 }
 
 export async function createProduct(product: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await addDoc(collection(db, "products"), {
-        name: product.name,
-        subtitle: product.subtitle,
-        description: product.description,
-        ingredients: product.ingredients,
-        price: product.price,
-        discount: product.discount,
-        category: product.category,
-        image: product.image,
-    });
+  const data = await addDoc(collection(db, "products"), {
+    name: product.name,
+    subtitle: product.subtitle,
+    description: product.description,
+    ingredients: product.ingredients,
+    price: product.price,
+    discount: product.discount,
+    category: product.category,
+    image: product.image,
+  });
 
-    return data;
+  return data;
 }
 
 export async function updateProduct(productId: string, product: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await updateDoc(doc(db, "products", productId), {
-        name: product.name,
-        subtitle: product.subtitle,
-        description: product.description,
-        ingredients: product.ingredients,
-        price: product.price,
-        discount: product.discount,
-        category: product.category,
-        image: product.image,
-    });
+  const data = await updateDoc(doc(db, "products", productId), {
+    name: product.name,
+    subtitle: product.subtitle,
+    description: product.description,
+    ingredients: product.ingredients,
+    price: product.price,
+    discount: product.discount,
+    category: product.category,
+    image: product.image,
+  });
 
-    return data;
+  return data;
+}
+
+export async function updateAvailableProduct(productId: string, available: boolean) {
+  const db = firedb;
+  const data = await updateDoc(doc(db, "products", productId), {
+    available: available
+  });
+
+  return data;
 }
 
 export async function deleteProduct(productId: string) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await deleteDoc(doc(db, "products", productId));
+  const data = await deleteDoc(doc(db, "products", productId));
 
-    return data;
+  return data;
 }
 
 export async function getBanners(db: Firestore, filters = {}) {
-    let q = query(collection(db, "banners"));
+  let q = query(collection(db, "banners"));
 
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        return {
-            id: doc.id,
-            ...doc.data(),
-        };
-    });
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  return results.docs.map((doc) => {
+    return {
+      id: doc.id,
+      ...doc.data(),
+    };
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getBannersSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "banners"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "banners"));
+  q = applyQueryFilters(q, filters);
 
-    const banners = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            return {
-                id: doc.id,
-                ...doc.data(),
-            };
-        });
-
-        cb(results);
+  const banners = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return banners;
+    cb(results);
+  });
+
+  return banners;
 }
 
 export async function createBanner(banner: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await addDoc(collection(db, "banners"), {
-        name: banner.name,
-        link: banner.link,
-        image: banner.image,
-    });
+  const data = await addDoc(collection(db, "banners"), {
+    name: banner.name,
+    link: banner.link,
+    image: banner.image,
+  });
 
-    return data;
+  return data;
 }
 
 export async function updateBanner(bannerId: string, banner: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await updateDoc(doc(db, "banners", bannerId), {
-        name: banner.name,
-        link: banner.link,
-        image: banner.image,
-    });
+  const data = await updateDoc(doc(db, "banners", bannerId), {
+    name: banner.name,
+    link: banner.link,
+    image: banner.image,
+  });
 
-    return data;
+  return data;
 }
 
 export async function deleteBanner(bannerId: string) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await deleteDoc(doc(db, "banners", bannerId));
+  const data = await deleteDoc(doc(db, "banners", bannerId));
 
-    return data;
+  return data;
 }
 
 export async function createOrder(order: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    // Start a transaction to get and increment the orderCounter
-    const orderCounterRef = doc(db, "counters", "orderCounter");
+  // Start a transaction to get and increment the orderCounter
+  const orderCounterRef = doc(db, "counters", "orderCounter");
 
-    const newOrderId = await runTransaction(db, async (transaction) => {
-        const orderCounterDoc = await transaction.get(orderCounterRef);
+  const newOrderId = await runTransaction(db, async (transaction) => {
+    const orderCounterDoc = await transaction.get(orderCounterRef);
 
-        if (!orderCounterDoc.exists()) {
-            throw "Counter document does not exist!";
-        }
-
-        // Increment the counter
-        const newOrderId = orderCounterDoc.data().orderCounter + 1;
-        transaction.update(orderCounterRef, { orderCounter: newOrderId });
-
-        return newOrderId;
-    });
-
-    const data = await addDoc(collection(db, "orders"), {
-        numberOrder: newOrderId, // Sequential order ID
-        customerName: order.customerName,
-        customerEmail: order.customerEmail,
-        customerPhoto: order.customerPhoto,
-        table: "5",
-        tableId: "5123",
-        items: order.items,
-        rate: order.rate,
-        subtotal: order.total,
-        total: order.rate + order.total,
-        status: "onHold",
-        createdAt: new Date().toISOString(),
-    });
-
-    return {
-        ...data,
-        numberOrder: newOrderId, // Return the sequential ID
+    if (!orderCounterDoc.exists()) {
+      throw "Counter document does not exist!";
     }
+
+    // Increment the counter
+    const newOrderId = orderCounterDoc.data().orderCounter + 1;
+    transaction.update(orderCounterRef, { orderCounter: newOrderId });
+
+    return newOrderId;
+  });
+
+  const data = await addDoc(collection(db, "orders"), {
+    numberOrder: newOrderId, // Sequential order ID
+    customerName: order.customerName,
+    customerEmail: order.customerEmail,
+    customerPhoto: order.customerPhoto,
+    table: "5",
+    tableId: "5123",
+    items: order.items,
+    rate: order.rate,
+    subtotal: order.total,
+    total: order.rate + order.total,
+    status: "onHold",
+    createdAt: new Date().toISOString(),
+  });
+  return {
+    ...data,
+    numberOrder: newOrderId, // Return the sequential ID
+  };
 }
 
 export async function getOrders(filters = {}) {
-    const db = firedb;
-    let q = query(collection(db, "orders"));
+  const db = firedb;
+  let q = query(collection(db, "orders"));
 
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        const data = doc.data();
-        const createdAt = data.createdAt;
-        const formattedCreatedAt = createdAt instanceof Timestamp
-            ? createdAt.toDate().toISOString() : null;
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
 
-        return {
-            ...data,
-            createdAt: formattedCreatedAt,
-        };
-    });
+  return results.docs.map((doc) => {
+    const data = doc.data();
+
+    return {
+      id: doc.id,
+      ...data,
+    };
+  });
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getOrdersSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "orders"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "orders"));
+  q = applyQueryFilters(q, filters);
 
-    const orders = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            const data = doc.data();
-            const createdAt = data.createdAt;
-            const formattedCreatedAt = createdAt instanceof Timestamp
-                ? createdAt.toDate().toISOString() : null;
+  const orders = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      const data = doc.data();
 
-            return ({
-                id: doc.id,
-                createdAt: formattedCreatedAt,
-                ...doc.data(),
-            })
-        });
-
-        // Detect changes (added, modified, removed)
-        const changes = querySnapshot.docChanges().map(change => {
-            if (change.type === "modified") {
-                return {
-                    type: change.type,
-                    doc: {
-                        id: change.doc.id,
-                        ...change.doc.data(),
-                    }
-                };
-            }
-            else if (change.type === "added") {
-                return {
-                    type: change.type,
-                    doc: {
-                        id: change.doc.id,
-                        ...change.doc.data(),
-                    }
-                };
-            }
-            else return null;
-        });
-
-        // Pass both the results and changes to the callback
-        cb({ results, changes });
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return orders;
+    // Detect changes (added, modified, removed)
+    const changes = querySnapshot.docChanges().map((change) => {
+      if (change.type === "modified") {
+        return {
+          type: change.type,
+          doc: {
+            id: change.doc.id,
+            ...change.doc.data(),
+          },
+        };
+      } else if (change.type === "added") {
+        return {
+          type: change.type,
+          doc: {
+            id: change.doc.id,
+            ...change.doc.data(),
+          },
+        };
+      } else return null;
+    });
+    // Pass both the results and changes to the callback
+    cb({ results, changes });
+  });
+
+  return orders;
 }
 
 export async function updateStatusOrder(orderId: string, status: string) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await updateDoc(doc(db, "orders", orderId), {
-        status: status,
-        updatedAt: new Date().toISOString(),
-    });
+  const data = await updateDoc(doc(db, "orders", orderId), {
+    status: status,
+    updatedAt: new Date().toISOString(),
+  });
 
-    return data;
+  return data;
 }
-
 
 export async function getFavorites(db: Firestore, filters = {}) {
-    let q = query(collection(db, "favorites"));
+  let q = query(collection(db, "favorites"));
 
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  const favoritesWithProducts = await Promise.all(
+    results.docs.map(async (docSnapshot) => {
+      const favoriteData = docSnapshot.data();
+      const productId = favoriteData.productId;
 
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    const favoritesWithProducts = await Promise.all(
-        results.docs.map(async (docSnapshot) => {
-            const favoriteData = docSnapshot.data();
-            const productId = favoriteData.productId;
+      const productRef = doc(db, "products", productId);
+      const productSnapshot = await getDoc(productRef);
 
-            const productRef = doc(db, "products", productId);
-            const productSnapshot = await getDoc(productRef);
+      return {
+        id: docSnapshot.id,
+        ...favoriteData,
+        product: productSnapshot.exists() ? productSnapshot.data() : null,
+      };
+    })
+  );
 
-            return {
-                id: docSnapshot.id,
-                ...favoriteData,
-                product: productSnapshot.exists() ? productSnapshot.data() : null,
-            };
-        })
+  return favoritesWithProducts;
+}
+
+export async function createFavorites({
+  productId,
+  customerEmail,
+}: {
+  productId: string;
+  customerEmail: string;
+}) {
+  const db = firedb;
+
+  const favorites = await addDoc(collection(db, "favorites"), {
+    productId: productId,
+    customerEmail: customerEmail,
+    createdAt: new Date().toISOString(),
+  });
+
+  return {
+    id: favorites.id,
+    productId: productId,
+    customerEmail: customerEmail,
+  };
+}
+
+export async function getFavoriteById(
+  productId: string,
+  customerEmail: string | null | undefined
+) {
+  const db = firedb;
+
+  if (!customerEmail) {
+    console.log("Error: Invalid Email received: ", customerEmail);
+    return null;
+  }
+
+  if (!productId) {
+    console.log("Error: Invalid ID received: ", productId);
+    return null;
+  }
+
+  try {
+    const q = query(
+      collection(db, "favorites"),
+      where("productId", "==", productId),
+      where("customerEmail", "==", customerEmail)
     );
 
-    return favoritesWithProducts;
-}
+    // Executa a consulta
+    const querySnapshot = await getDocs(q);
 
-export async function createFavorites({ productId, customerEmail }: { productId: string, customerEmail: string }) {
-    const db = firedb;
-
-    const favorites = await addDoc(collection(db, "favorites"), {
-        productId: productId,
-        customerEmail: customerEmail,
-        createdAt: new Date().toISOString(),
-    });
-
-    return {
-        id: favorites.id,
-        productId: productId,
-        customerEmail: customerEmail,
-    }
-}
-
-export async function getFavoriteById(productId: string, customerEmail: string | null | undefined) {
-    const db = firedb;
-
-    if (!customerEmail) {
-        console.log("Error: Invalid Email received: ", customerEmail);
-        return null;
+    // Verifica se o documento foi encontrado
+    if (querySnapshot.empty) {
+      console.log("Nenhum documento encontrado com productId:", productId);
+      return null;
     }
 
-    if (!productId) {
-        console.log("Error: Invalid ID received: ", productId);
-        return null;
-    }
-
-    try {
-        const q = query(
-            collection(db, 'favorites'),
-            where('productId', '==', productId),
-            where('customerEmail', '==', customerEmail)
-        );
-
-        // Executa a consulta
-        const querySnapshot = await getDocs(q);
-
-        // Verifica se o documento foi encontrado
-        if (querySnapshot.empty) {
-            console.log("Nenhum documento encontrado com productId:", productId);
-            return null;
-        }
-
-        // Retorna o primeiro documento que corresponder à consulta
-        const favoriteDoc = querySnapshot.docs[0];
-        return { id: favoriteDoc.id, productId: favoriteDoc.data().productId };
-
-    } catch (error) {
-        console.error("Erro ao buscar o documento por productId:", error);
-        return null;
-    }
+    // Retorna o primeiro documento que corresponder à consulta
+    const favoriteDoc = querySnapshot.docs[0];
+    return { id: favoriteDoc.id, productId: favoriteDoc.data().productId };
+  } catch (error) {
+    console.error("Erro ao buscar o documento por productId:", error);
+    return null;
+  }
 }
 
 export function deleteFavorites(favoriteId: string) {
-    const db = firedb;
-    const docRef = doc(db, "favorites", favoriteId);
-    return deleteDoc(docRef);
+  const db = firedb;
+  const docRef = doc(db, "favorites", favoriteId);
+  return deleteDoc(docRef);
 }
 
 export function createTable(table: DocumentData) {
-    const db = firedb;
-    return addDoc(collection(db, "tables"), table);
+  const db = firedb;
+  return addDoc(collection(db, "tables"), table);
 }
 
 export async function getTables(filters = {}) {
-    const db = firedb;
-    let q = query(collection(db, "tables"));
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        return {
-            id: doc.id,
-            ...doc.data(),
-        };
-    });
+  const db = firedb;
+  let q = query(collection(db, "tables"));
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  return results.docs.map((doc) => {
+    return {
+      id: doc.id,
+      ...doc.data(),
+    };
+  });
 }
 
 export async function updateTable(tableId: string, table: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await updateDoc(doc(db, "tables", tableId), {
-        number: table.number,
-        attendantId: table.attendantId,
-        status: table.status,
-    });
+  const data = await updateDoc(doc(db, "tables", tableId), {
+    number: table.number,
+    attendantId: table.attendantId,
+    status: table.status,
+  });
 
-    return data;
+  return data;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getTablesSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "tables"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "tables"));
+  q = applyQueryFilters(q, filters);
 
-    const categories = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            return {
-                id: doc.id,
-                ...doc.data(),
-            };
-        });
-
-        cb(results);
+  const categories = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return categories;
+    cb(results);
+  });
+
+  return categories;
 }
 
 export async function deleteTable(tableId: string) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await deleteDoc(doc(db, "tables", tableId));
+  const data = await deleteDoc(doc(db, "tables", tableId));
 
-    return data;
+  return data;
 }
 
 export async function createUsers(user: DocumentData) {
-    const db = firedb;
+  const db = firedb;
 
-    const data = await addDoc(collection(db, "users"), {
-        name: user.name,
-        email: user.email,
-        password: user.password,
-        role: user.role,
-    });
+  const data = await addDoc(collection(db, "users"), {
+    name: user.name,
+    email: user.email,
+    password: user.password,
+    role: user.role,
+  });
 
-    return data;
+  return data;
 }
 
 export async function getUsers(filters = {}) {
-    const db = firedb;
-    let q = query(collection(db, "users"));
-    q = applyQueryFilters(q, filters);
-    const results = await getDocs(q);
-    return results.docs.map(doc => {
-        return {
-            id: doc.id,
-            ...doc.data(),
-        };
-    });
+  const db = firedb;
+  let q = query(collection(db, "users"));
+  q = applyQueryFilters(q, filters);
+  const results = await getDocs(q);
+  return results.docs.map((doc) => {
+    return {
+      id: doc.id,
+      ...doc.data(),
+    };
+  });
 }
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function getUsersSnapshot(cb: any, filters = {}) {
-    if (typeof cb !== "function") {
-        console.log("Error: The callback parameter is not a function");
-        return;
-    }
+  if (typeof cb !== "function") {
+    console.log("Error: The callback parameter is not a function");
+    return;
+  }
 
-    let q = query(collection(firedb, "users"));
-    q = applyQueryFilters(q, filters);
+  let q = query(collection(firedb, "users"));
+  q = applyQueryFilters(q, filters);
 
-    const users = onSnapshot(q, querySnapshot => {
-        const results = querySnapshot.docs.map(doc => {
-            return {
-                id: doc.id,
-                ...doc.data(),
-            };
-        });
-
-        cb(results);
+  const users = onSnapshot(q, (querySnapshot) => {
+    const results = querySnapshot.docs.map((doc) => {
+      return {
+        id: doc.id,
+        ...doc.data(),
+      };
     });
 
-    return users;
+    cb(results);
+  });
+
+  return users;
 }
 export { firedb };

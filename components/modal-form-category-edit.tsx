@@ -18,7 +18,7 @@ import { Input } from "@/components/ui/input"
 import { useState } from "react";
 import { updateCategory } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
-import { DocumentData } from "firebase-admin/firestore";
+import { DocumentData } from "firebase/firestore";
 
 const formSchema = z.object({
     name: z.string().min(2, {
@@ -60,7 +60,7 @@ export function ModalFormCategoryEdit({ category }: { category: DocumentData }) 
     return (
         <Dialog open={isOpen} onOpenChange={() => setIsOpen(open => !open)}>
             <DialogTrigger asChild>
-                <Button size={'icon'} variant="outline">
+                <Button size="icon" variant="outline">
                     <Pencil />
                 </Button>
             </DialogTrigger>

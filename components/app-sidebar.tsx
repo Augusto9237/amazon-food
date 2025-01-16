@@ -1,6 +1,6 @@
-"use client"
+"use client";
 
-import * as React from "react"
+import * as React from "react";
 import {
   AudioWaveform,
   Boxes,
@@ -8,8 +8,7 @@ import {
   DollarSign,
   Settings,
   Users,
-} from "lucide-react"
-
+} from "lucide-react";
 
 // import { TeamSwitcher } from "./team-switcher"
 import {
@@ -21,10 +20,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
-} from "@/components/ui/sidebar"
-import { NavMain } from "./nav-main"
-import { NavUser } from "./nav-user"
-import Link from "next/link"
+} from "@/components/ui/sidebar";
+import { NavMain } from "./nav-main";
+import { NavUser } from "./nav-user";
+import Link from "next/link";
 
 // This is sample data.
 const data = {
@@ -63,7 +62,7 @@ const data = {
         },
         {
           title: "Clientes",
-          url: "/customers",
+          url: "/admin/customers",
         },
         {
           title: "Mesas",
@@ -104,7 +103,7 @@ const data = {
       ],
     },
   ],
-}
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   return (
@@ -117,11 +116,9 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
                   <Settings className="size-4" />
                 </div>
-                <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
+                <h1 className="text-xl font-semibold text-secondary-foreground gap-2">
                   Amazon
-                  <span className='font-bold text-primary'>
-                    Food
-                  </span>
+                  <span className="font-bold text-primary">Food</span>
                 </h1>
               </Link>
             </SidebarMenuButton>
@@ -136,6 +133,5 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>
-  )
+  );
 }
-
