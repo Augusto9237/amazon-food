@@ -10,9 +10,9 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
-import { getOrders } from "@/lib/firebase/firestore";
+import { getOrders, getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Badge } from "./ui/badge";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface CustomersAllListProps {
   initialCustomers: DocumentData[];
@@ -20,7 +20,34 @@ interface CustomersAllListProps {
 
 export function CustomersAllList({ initialCustomers }: CustomersAllListProps) {
   const [customers, setCustomers] = useState(initialCustomers);
-  console.log(customers)
+  const [orders, setOrders] = useState<DocumentData[]>([]);
+
+  function getTotalByCustomerEmail(
+    orders: DocumentData[],
+    email: string
+  ): number {
+    // Filtra as orders que correspondem ao customerEmail fornecido
+    const customerOrders = orders.filter(
+      (order) => order.customerEmail === email
+    );
+
+    // Soma o total de cada order do cliente
+    const total = customerOrders.reduce((acc, order) => acc + order.total, 0);
+
+    return total;
+  }
+
+  useEffect(() => {
+    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+      setOrders(data.results);
+    });
+
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, []);
 
   return (
     <Table>
@@ -29,8 +56,7 @@ export function CustomersAllList({ initialCustomers }: CustomersAllListProps) {
           <TableHead>Foto</TableHead>
           <TableHead>Nome</TableHead>
           <TableHead>E-mail</TableHead>
-          <TableHead>Status</TableHead>
-          <TableHead className="text-right">Total</TableHead>
+          <TableHead className="text-right">Consumo total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -44,6 +70,11 @@ export function CustomersAllList({ initialCustomers }: CustomersAllListProps) {
             </TableCell>
             <TableCell>{customer.displayName}</TableCell>
             <TableCell>{customer.email}</TableCell>
+            <TableCell className="text-right">
+              {formaterCurrency(
+                getTotalByCustomerEmail(orders, customer.email)
+              )}
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
