@@ -22,7 +22,6 @@ interface ModalViewOrderProps {
 }
 
 export function ModalViewOrder({ order }: ModalViewOrderProps) {
-    console.log(order)
     async function handleUpdateStatusOrder(order: DocumentData, status: string) {
         try {
             await updateStatusOrder(order.id, status);

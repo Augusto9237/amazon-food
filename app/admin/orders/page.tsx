@@ -1,16 +1,32 @@
 import { OrdersAllList } from "@/components/orders-all-list";
 import { Button } from "@/components/ui/button";
-import { Card} from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getOrders } from "@/lib/firebase/firestore";
 import { Select } from "@radix-ui/react-select";
-import { DocumentData} from "firebase/firestore";
+import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function Page() {
     const orders: DocumentData[] = await getOrders();
-    
+    function serializeOrders (orders: DocumentData[]){
+        return orders.map((order) => ({
+            id: order.id,
+            table: order.table,
+            subtotal: order.subtotal,
+            createdAt: order.createdAt,
+            total: order.total,
+            customerEmail: order.customerEmail,
+            status: order.status,
+            tableId: order.tableId,
+            customerPhoto: order.customerPhoto,
+            customerName: order.customerName,
+            items: order.items,
+            rate: order.rate,
+            numberOrder: order.numberOrder
+        }));
+    }
     return (
         <main className="p-5">
             <Card className="p-5 space-y-4">
@@ -31,7 +47,7 @@ export default async function Page() {
                         </SelectContent>
                     </Select>
                 </div>
-                <OrdersAllList initialOrders={orders}/>
+                <OrdersAllList initialOrders={serializeOrders(orders)} />
             </Card>
         </main>
     )

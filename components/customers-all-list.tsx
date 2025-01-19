@@ -10,8 +10,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
-import { getOrders, getOrdersSnapshot } from "@/lib/firebase/firestore";
-import { Badge } from "./ui/badge";
+import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { useEffect, useState } from "react";
 
 interface CustomersAllListProps {
@@ -19,8 +18,9 @@ interface CustomersAllListProps {
 }
 
 export function CustomersAllList({ initialCustomers }: CustomersAllListProps) {
-  const [customers, setCustomers] = useState(initialCustomers);
+  const [customers, setCustomers] = useState<DocumentData[]>([]);
   const [orders, setOrders] = useState<DocumentData[]>([]);
+  
 
   function getTotalByCustomerEmail(
     orders: DocumentData[],
@@ -41,26 +41,27 @@ export function CustomersAllList({ initialCustomers }: CustomersAllListProps) {
     const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
       setOrders(data.results);
     });
+    setCustomers(initialCustomers);
 
     return () => {
       if (unsubscribe) {
         unsubscribe();
       }
     };
-  }, []);
+  }, [initialCustomers]);
 
   return (
     <Table>
       <TableHeader>
         <TableRow>
-          <TableHead>Foto</TableHead>
-          <TableHead>Nome</TableHead>
-          <TableHead>E-mail</TableHead>
-          <TableHead className="text-right">Consumo total</TableHead>
+          <TableHead className="font-semibold">Foto</TableHead>
+          <TableHead className="font-semibold">Nome</TableHead>
+          <TableHead className="font-semibold">E-mail</TableHead>
+          <TableHead className="text-right font-semibold">Consumo total</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
-        {customers.map((customer, i) => (
+        {customers.map((customer) => (
           <TableRow key={customer.uid}>
             <TableCell className="flex items-center gap-2 w-12">
               <Avatar className="h-8 w-8">

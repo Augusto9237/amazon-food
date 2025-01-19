@@ -2,20 +2,28 @@ import { CustomersAllList } from "@/components/customers-all-list";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import {
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { getOrders } from "@/lib/firebase/firestore";
 import { getAllUsers } from "@/lib/firebase/users";
-import { Select } from "@radix-ui/react-select";
 import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function Page() {
   const customers: DocumentData[] = await getAllUsers();
+
+  function serializeUser (user: DocumentData) {
+    return {
+      uid: user.uid,
+      email: user.email,
+      emailVerified: user.emailVerified,
+      displayName: user.displayName,
+      photoURL: user.photoURL, // Se necessário
+    };
+  };
+
+  const serializeUsersArray = (customers: DocumentData[]) => {
+    return customers.map((user) => serializeUser(user));
+  };
+
+  const plainCustomers : DocumentData[] = serializeUsersArray(customers);
 
   return (
     <main className="p-5">
@@ -37,7 +45,7 @@ export default async function Page() {
                         </SelectContent>
                     </Select> */}
         </div>
-        <CustomersAllList initialCustomers={customers} />
+        <CustomersAllList initialCustomers={plainCustomers} />
       </Card>
     </main>
   );

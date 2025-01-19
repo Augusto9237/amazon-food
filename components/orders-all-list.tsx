@@ -30,18 +30,18 @@ interface OrdersAllListProps {
 
 export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
   const [orders, setOrders] = useState(initialOrders);
-  
-  // useEffect(() => {
-  //   const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-  //     setOrders(data.results);
-  //   });
 
-  //   return () => {
-  //     if (unsubscribe) {
-  //       unsubscribe();
-  //     }
-  //   };
-  // }, []);
+  useEffect(() => {
+    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+      setOrders(data.results);
+    });
+
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, []);
 
   return (
     <Table>
@@ -69,12 +69,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   {order.customerName}
                 </TableCell>
                 <TableCell>
-                  {format(
-                    new Date(
-                      order.createdAt.seconds * 1000 +
-                        order.createdAt.nanoseconds / 1000000
-                    ),
-                    "dd/MM/yyyy"
+                  {format(order.createdAt, "dd/MM/yyyy"
                   )}
                 </TableCell>
                 <TableCell>{order.numberOrder}</TableCell>

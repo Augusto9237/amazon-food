@@ -63,7 +63,9 @@ export function TablesAllList({
     try {
       await deleteTable(table.id);
       toast.success(`Mesa Nº${table.number} foi excluída com sucesso!`);
-    } catch (error) {}
+    } catch (error) {
+      console.error("Erro ao deletar a mesa:", error);
+    }
   }
 
   return (

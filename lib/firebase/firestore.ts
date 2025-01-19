@@ -72,8 +72,8 @@ function applyQueryFilters(
 
     q = query(
       q,
-      where("createdAt", ">=", startOfDayTimestamp),
-      where("createdAt", "<=", endOfDayTimestamp)
+      where("timestamp", ">=", startOfDayTimestamp),
+      where("timestamp", "<=", endOfDayTimestamp)
     );
   }
 
@@ -357,6 +357,7 @@ export async function createOrder(order: DocumentData) {
     total: order.rate + order.total,
     status: "onHold",
     createdAt: new Date().toISOString(),
+    timestamp: Timestamp.now(),
   });
   return {
     ...data,
@@ -393,7 +394,6 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
 
   const orders = onSnapshot(q, (querySnapshot) => {
     const results = querySnapshot.docs.map((doc) => {
-      const data = doc.data();
 
       return {
         id: doc.id,
