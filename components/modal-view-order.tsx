@@ -38,7 +38,7 @@ export function ModalViewOrder({ order }: ModalViewOrderProps) {
                             Pedido Nº {order.numberOrder}
                         </h2>
                         <Badge variant={order.status === 'ready' && 'success' || order.status === 'inPreparation' && 'sent' || 'secondary'}>
-                            {format(order.createdAt, 'dd/MM/yyyy HH:mm')}
+                            {format(order.createdAt, 'HH:mm')}
                         </Badge>
                     </CardHeader>
                     <CardContent className="px-0 py-2">
