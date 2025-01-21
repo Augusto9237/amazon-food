@@ -8,7 +8,14 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Switch } from "@/components/ui/switch";
-
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { DocumentData } from "firebase-admin/firestore";
 import { useEffect, useState } from "react";
 import {
@@ -18,7 +25,7 @@ import {
 } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { Button } from "./ui/button";
-import { Trash2Icon } from "lucide-react";
+import { Download, QrCode, Trash2Icon } from "lucide-react";
 import { ModalFormTableEdit } from "./modal-form-table-edit";
 
 interface TablesAllListProps {
@@ -26,6 +33,30 @@ interface TablesAllListProps {
   attendants: DocumentData[];
   currentUrl: string;
 }
+
+const ModalQrCode = ({ table }: { table: DocumentData }) => {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button size="icon" variant="outline">
+          <QrCode />
+        </Button>
+      </DialogTrigger>
+
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle className="text-center">Qr Code</DialogTitle>
+        </DialogHeader>
+        <div className="flex justify-center text-center">
+          <Button>
+            <Download />
+            Baixar
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+};
 
 export function TablesAllList({
   initialTables,
@@ -52,9 +83,11 @@ export function TablesAllList({
   ) {
     try {
       await updateTable(tableId, { ...table, status: checked });
-      toast.success(
-        `A mesa nº ${table.number} está ${checked ? "livre" : "ocupada"}`
-      );
+      if (checked) {
+        toast.success(`Mesa Nº${table.number} está disponivel!`);
+      } else {
+        toast.error(`Mesa Nº${table.number} está ocupada!`);
+      }
     } catch (error) {
       console.error("Erro ao atualizar o status da mesa:", error);
     }
@@ -77,7 +110,7 @@ export function TablesAllList({
           <TableHead className="font-semibold">Nº Mesa</TableHead>
           <TableHead className="font-semibold">Atendente</TableHead>
           <TableHead className="font-semibold">Disponivel</TableHead>
-          <TableHead className="text-right pr-[2.8rem] font-semibold">
+          <TableHead className="text-right pr-[4.5rem] font-semibold">
             •••
           </TableHead>
         </TableRow>
@@ -104,6 +137,7 @@ export function TablesAllList({
             </TableCell>
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
+                <ModalQrCode table={table} />
                 <ModalFormTableEdit table={table} />
                 <Button
                   size="icon"
