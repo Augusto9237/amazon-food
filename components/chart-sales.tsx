@@ -24,6 +24,7 @@ import {
 import { DocumentData } from "firebase/firestore";
 import { useEffect, useState } from "react";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
+import { formaterCurrency } from "@/utils/formater-currency";
 
 const chartConfig = {
   desktop: {
@@ -48,13 +49,14 @@ const months = [
 ];
 
 const now = new Date();
+const currentYear = now.getFullYear();
 const currentMonth = now.getMonth() + 1;
 
 
 interface GroupedOrders {
   date: string;
-  orders: DocumentData[];
   total: number;
+  totalLabel: string;
 }
 
 export function ChartSales() {
@@ -62,17 +64,17 @@ export function ChartSales() {
   const [groupedOrders, setGroupedOrders] = useState<GroupedOrders[]>([]);
   const [month, setMonth] = useState(currentMonth);
 
-   useEffect(() => {
-      const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-        setOrders(data.results);
-      }, {month: month});
-  
-      return () => {
-        if (unsubscribe) {
-          unsubscribe();
-        }
-      };
-    }, [month]);
+  useEffect(() => {
+    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+      setOrders(data.results);
+    }, { month: month });
+
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, [month]);
 
   useEffect(() => {
     function groupOrdersByDate(orders: DocumentData[]): GroupedOrders[] {
@@ -103,8 +105,8 @@ export function ChartSales() {
 
         return {
           date,
-          orders,
-          total, // Incluindo a soma do total
+          total: total,
+          totalLabel: formaterCurrency(total), // Incluindo a soma do total
         };
       });
     }
@@ -118,7 +120,7 @@ export function ChartSales() {
       <CardHeader className="flex flex-row justify-between items-start p-5">
         <div>
           <CardTitle>Vendas Diárias</CardTitle>
-          <CardDescription>Dezembro - 2024</CardDescription>
+          <CardDescription>{months[month - 1].name} - {currentYear}</CardDescription>
         </div>
         <Select onValueChange={(value) => setMonth(Number(value))}>
           <SelectTrigger className="w-[180px] -mt-4">
@@ -163,6 +165,7 @@ export function ChartSales() {
                 offset={12}
                 className="fill-foreground"
                 fontSize={12}
+                dataKey={"totalLabel"}
               />
             </Bar>
           </BarChart>
