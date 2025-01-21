@@ -146,11 +146,11 @@ export function ProductsAllList({ initialProducts }: OrdersAllListProps) {
   ) {
     try {
       await updateAvailableProduct(product.id, checked);
-      toast.success(
-        `O produto ${product.name} está ${
-          checked ? "disponivel" : "indisponivel"
-        }`
-      );
+      if (checked) {
+        toast.success(`O produto ${product.name} está disponivel`);
+      } else {
+        toast.error(`O produto ${product.name} está indisponivel`);
+      }
     } catch (error) {
       console.error("Erro ao atualizar o status da mesa:", error);
     }

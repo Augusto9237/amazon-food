@@ -92,14 +92,14 @@ export function ListAllPromotionsBanner({ initialBanners }: ListAllPromotionsBan
       <TableHeader>
         <TableRow>
           <TableHead className="font-semibold">Imagem</TableHead>
-          <TableHead className="font-semibold">Nome</TableHead>
+          <TableHead className="font-semibold">Titulo</TableHead>
+          <TableHead className="font-semibold">Subtitulo</TableHead>
           <TableHead className="font-semibold">Link</TableHead>
           <TableHead className="text-right pr-[4.5rem] font-semibold">•••</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         {banners?.map((banner) => {
-
           return (
             <TableRow key={banner.id} className="hover:cursor-pointer">
               <TableCell className="flex items-center gap-2">
@@ -108,7 +108,7 @@ export function ListAllPromotionsBanner({ initialBanners }: ListAllPromotionsBan
                   <AvatarFallback>CN</AvatarFallback>
                 </Avatar>
               </TableCell>
-
+              <TableCell>{banner.name}</TableCell>
               <TableCell>{banner.name}</TableCell>
               <TableCell>{banner.link}</TableCell>
               <TableCell >
