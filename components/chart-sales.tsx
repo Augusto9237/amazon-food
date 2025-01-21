@@ -21,18 +21,13 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-const chartData = [
-  { month: "January", desktop: 186 },
-  { month: "February", desktop: 305 },
-  { month: "March", desktop: 237 },
-  { month: "April", desktop: 73 },
-  { month: "May", desktop: 209 },
-  { month: "June", desktop: 214 },
-];
+import { DocumentData } from "firebase/firestore";
+import { useEffect, useState } from "react";
+import { formaterCurrency } from "@/utils/formater-currency";
 
 const chartConfig = {
   desktop: {
-    label: "Desktop",
+    label: "R$ ",
     color: "hsl(var(--primary))",
   },
 } satisfies ChartConfig;
@@ -52,7 +47,58 @@ const months = [
   { id: "12", name: "Dezembro" },
 ];
 
-export function ChartSales() {
+interface ChartSalesProps {
+  orders: DocumentData[];
+}
+
+interface GroupedOrders {
+  date: string;
+  orders: DocumentData[];
+  total: number;
+}
+
+export function ChartSales({ orders }: ChartSalesProps) {
+  const [groupedOrders, setGroupedOrders] = useState<DocumentData[]>([]);
+
+  useEffect(() => {
+    function groupOrdersByDate(orders: DocumentData[]): GroupedOrders[] {
+      // Agrupando as ordens por data
+      const grouped = orders.reduce(
+        (acc: Record<string, DocumentData[]>, order: DocumentData) => {
+          const date = new Date(order.createdAt);
+          // Extraímos apenas o dia do mês
+          const dayOfMonth = date.getDate(); // Pega o dia do mês (1 a 31)
+
+          // Usamos o dia como chave
+          const dateKey = dayOfMonth.toString().padStart(2, "0"); // Formata o dia com 2 dígitos (por exemplo, "01" para o primeiro dia)
+
+          if (!acc[dateKey]) {
+            acc[dateKey] = [];
+          }
+          acc[dateKey].push(order);
+
+          return acc;
+        },
+        {}
+      );
+
+      // Convertendo o objeto para um array de objetos no formato desejado com soma total
+      return Object.keys(grouped).map((date) => {
+        const orders = grouped[date];
+        const total = orders.reduce((sum, order) => sum + order.total, 0); // Soma do total de cada ordem do dia
+
+        return {
+          date,
+          orders,
+          total, // Incluindo a soma do total
+        };
+      });
+    }
+
+    const grouped = groupOrdersByDate(orders);
+    setGroupedOrders(grouped);
+  }, [orders]);
+
   return (
     <Card className="w-full h-full">
       <CardHeader className="flex flex-row justify-between items-start p-5">
@@ -80,14 +126,14 @@ export function ChartSales() {
         >
           <BarChart
             accessibilityLayer
-            data={chartData}
+            data={groupedOrders}
             margin={{
               top: 20,
             }}
           >
             <CartesianGrid vertical={false} />
             <XAxis
-              dataKey="month"
+              dataKey="date"
               tickLine={false}
               tickMargin={10}
               axisLine={false}
@@ -97,7 +143,7 @@ export function ChartSales() {
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={8}>
+            <Bar dataKey="total" fill="var(--color-desktop)" radius={8}>
               <LabelList
                 position="top"
                 offset={12}
