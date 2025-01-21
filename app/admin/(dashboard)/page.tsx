@@ -7,6 +7,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import { getOrders } from "@/lib/firebase/firestore";
 import { getAllUsers } from "@/lib/firebase/users";
@@ -56,15 +57,16 @@ export default async function Page() {
 
         <Card className="p-5 w-full lg:max-w-[660px]">
           <div className="flex w-full justify-between items-center">
-            <h2 className="font-semibold text-secondary-foreground">
-              Pedidos do dia
-            </h2>
-            <Link href="/admin/orders" className="text-sm text-primary flex items-center">
+            <CardTitle>Pedidos do dia</CardTitle>
+            <Link
+              href="/admin/orders"
+              className="text-sm text-primary flex items-center"
+            >
               Ver todos
               <ChevronRight size={18} />
             </Link>
           </div>
-          <RecentSales/>
+          <RecentSales />
         </Card>
       </section>
     </main>

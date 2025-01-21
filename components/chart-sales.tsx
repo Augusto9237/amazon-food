@@ -116,9 +116,9 @@ export function ChartSales() {
   }, [orders]);
 
   return (
-    <Card className="w-full h-full">
-      <CardHeader className="flex flex-row justify-between items-start p-5">
-        <div>
+    <Card className="w-full h-full p-5">
+      <CardHeader className="flex flex-row justify-between items-start p-0">
+        <div className="space-y-2">
           <CardTitle>Vendas Diárias</CardTitle>
           <CardDescription>{months[month - 1].name} - {currentYear}</CardDescription>
         </div>
@@ -135,7 +135,7 @@ export function ChartSales() {
           </SelectContent>
         </Select>
       </CardHeader>
-      <CardContent>
+      <CardContent className="p-0">
         <ChartContainer
           config={chartConfig}
           className="max-md:h-[300px] max-lg:h-[400px] h-[600px] w-full"
@@ -144,7 +144,7 @@ export function ChartSales() {
             accessibilityLayer
             data={groupedOrders}
             margin={{
-              top: 20,
+              top: 18,
             }}
           >
             <CartesianGrid vertical={false} />

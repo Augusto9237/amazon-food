@@ -24,6 +24,7 @@ import { ModalFormTableEdit } from "./modal-form-table-edit";
 interface TablesAllListProps {
   initialTables: DocumentData[];
   attendants: DocumentData[];
+  currentUrl: string;
 }
 
 export function TablesAllList({
