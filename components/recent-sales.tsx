@@ -1,4 +1,4 @@
-
+'use client'
 import {
   Table,
   TableBody,
@@ -10,12 +10,23 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar"
 import { DocumentData } from "firebase/firestore"
 import { formaterCurrency } from "@/utils/formater-currency"
-import { getOrders} from "@/lib/firebase/firestore"
+import { getOrdersSnapshot } from "@/lib/firebase/firestore"
 import { Badge } from "./ui/badge"
+import { useEffect, useState } from "react"
 
+export function RecentSales() {
+  const [orders, setOrders] = useState<DocumentData[]>([]);
+  useEffect(() => {
+    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+      setOrders(data.results);
+    }, { today: true });
 
-export async function RecentSales() {
-  const orders: DocumentData[] = await getOrders({today: true});
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+    };
+  }, []);
 
   return (
     <Table>

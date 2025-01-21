@@ -23,7 +23,7 @@ import {
 } from "@/components/ui/chart";
 import { DocumentData } from "firebase/firestore";
 import { useEffect, useState } from "react";
-import { formaterCurrency } from "@/utils/formater-currency";
+import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 
 const chartConfig = {
   desktop: {
@@ -33,23 +33,23 @@ const chartConfig = {
 } satisfies ChartConfig;
 
 const months = [
-  { id: "1", name: "Janeiro" },
-  { id: "2", name: "Fevereiro" },
-  { id: "3", name: "Março" },
-  { id: "4", name: "Abril" },
-  { id: "5", name: "Maio" },
-  { id: "6", name: "Junho" },
-  { id: "7", name: "Julho" },
-  { id: "8", name: "Agosto" },
-  { id: "9", name: "Setembro" },
-  { id: "10", name: "Outubro" },
-  { id: "11", name: "Novembro" },
-  { id: "12", name: "Dezembro" },
+  { id: 1, name: "Janeiro" },
+  { id: 2, name: "Fevereiro" },
+  { id: 3, name: "Março" },
+  { id: 4, name: "Abril" },
+  { id: 5, name: "Maio" },
+  { id: 6, name: "Junho" },
+  { id: 7, name: "Julho" },
+  { id: 8, name: "Agosto" },
+  { id: 9, name: "Setembro" },
+  { id: 10, name: "Outubro" },
+  { id: 11, name: "Novembro" },
+  { id: 12, name: "Dezembro" },
 ];
 
-interface ChartSalesProps {
-  orders: DocumentData[];
-}
+const now = new Date();
+const currentMonth = now.getMonth() + 1;
+
 
 interface GroupedOrders {
   date: string;
@@ -57,8 +57,22 @@ interface GroupedOrders {
   total: number;
 }
 
-export function ChartSales({ orders }: ChartSalesProps) {
-  const [groupedOrders, setGroupedOrders] = useState<DocumentData[]>([]);
+export function ChartSales() {
+  const [orders, setOrders] = useState<DocumentData[]>([]);
+  const [groupedOrders, setGroupedOrders] = useState<GroupedOrders[]>([]);
+  const [month, setMonth] = useState(currentMonth);
+
+   useEffect(() => {
+      const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
+        setOrders(data.results);
+      }, {month: month});
+  
+      return () => {
+        if (unsubscribe) {
+          unsubscribe();
+        }
+      };
+    }, [month]);
 
   useEffect(() => {
     function groupOrdersByDate(orders: DocumentData[]): GroupedOrders[] {
@@ -106,13 +120,13 @@ export function ChartSales({ orders }: ChartSalesProps) {
           <CardTitle>Vendas Diárias</CardTitle>
           <CardDescription>Dezembro - 2024</CardDescription>
         </div>
-        <Select>
+        <Select onValueChange={(value) => setMonth(Number(value))}>
           <SelectTrigger className="w-[180px] -mt-4">
             <SelectValue placeholder="Selecione um mês" />
           </SelectTrigger>
           <SelectContent>
             {months.map((month) => (
-              <SelectItem key={month.id} value={month.id}>
+              <SelectItem key={month.id} value={`${month.id}`}>
                 {month.name}
               </SelectItem>
             ))}

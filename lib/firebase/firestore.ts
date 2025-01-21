@@ -26,6 +26,7 @@ function applyQueryFilters(
     email,
     productId,
     today,
+    month,
     role,
   }: {
     category?: string;
@@ -33,6 +34,7 @@ function applyQueryFilters(
     email?: string;
     productId?: string;
     today?: boolean;
+    month?: number;
     role?: string;
   }
 ) {
@@ -76,6 +78,25 @@ function applyQueryFilters(
       where("timestamp", "<=", endOfDayTimestamp)
     );
   }
+
+  if (month !== undefined) {
+    const now = new Date();
+    const year = now.getFullYear();
+
+    // Ajusta o número do mês para o formato 0-11, onde 0 = janeiro e 11 = dezembro
+    const startOfMonth = new Date(year, month - 1, 1);
+    const endOfMonth = new Date(year, month, 0, 23, 59, 59, 999);
+
+    const startOfMonthTimestamp = Timestamp.fromDate(startOfMonth);
+    const endOfMonthTimestamp = Timestamp.fromDate(endOfMonth);
+
+    q = query(
+      q,
+      where("timestamp", ">=", startOfMonthTimestamp),
+      where("timestamp", "<=", endOfMonthTimestamp)
+    );
+  }
+
 
   if (role) {
     q = query(q, where("role", "==", role));

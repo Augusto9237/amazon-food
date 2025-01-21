@@ -18,24 +18,6 @@ export default async function Page() {
   const orders: DocumentData[] = await getOrders();
   const customers: DocumentData[] = await getAllUsers();
 
-  function serializeOrders (orders: DocumentData[]){
-    return orders.map((order) => ({
-        id: order.id,
-        table: order.table,
-        subtotal: order.subtotal,
-        createdAt: order.createdAt,
-        total: order.total,
-        customerEmail: order.customerEmail,
-        status: order.status,
-        tableId: order.tableId,
-        customerPhoto: order.customerPhoto,
-        customerName: order.customerName,
-        items: order.items,
-        rate: order.rate,
-        numberOrder: order.numberOrder
-    }));
-}
-
   return (
     <main className="p-5 space-y-4 max-h-screen">
       <section className="grid grid-cols-4 max-lg:grid-cols-2 gap-4">
@@ -70,7 +52,7 @@ export default async function Page() {
       </section>
 
       <section className="flex max-lg:flex-col gap-4 flex-1 max-h-600px">
-        <ChartSales orders={serializeOrders(orders)} />
+        <ChartSales />
 
         <Card className="p-5 w-full lg:max-w-[660px]">
           <div className="flex w-full justify-between items-center">
