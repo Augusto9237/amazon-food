@@ -16,7 +16,7 @@ export default async function Page() {
   const banners = await getBanners(getFirestore(firebaseServerApp));
 
   return (
-    <div className="space-y-5 w-full pt-20 h-full">
+    <div className="space-y-5 w-full pt-20 max-sm:pb-20 h-full">
       <section className="px-5">
         <InputSearch />
       </section>
@@ -38,8 +38,8 @@ export default async function Page() {
         ))}
       </section>
       
-      <section className="w-full pl-5 space-y-4">
-        <div className='flex justify-between w-full items-center pr-5'>
+      <section className="w-full space-y-4">
+        <div className='flex justify-between w-full items-center px-5'>
           <h1 className='text-secondary-foreground font-semibold'>
             Mais populares
           </h1>
@@ -51,7 +51,7 @@ export default async function Page() {
             <ChevronRight size={18} />
           </Link>
         </div>
-        <div className="flex w-full overflow-x-auto gap-4 [&::-webkit-scrollbar]:hidden">
+        <div className="flex w-full overflow-x-auto gap-4 pl-5 [&::-webkit-scrollbar]:hidden">
           {products.map((product) => (
             <ProductItem key={product.id} product={product} />
           ))}

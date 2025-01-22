@@ -85,7 +85,11 @@ export function ModalOrderEdit({
           </div>
           {order.items.map((item: DocumentData, i: Key) => (
             <div key={i} className="grid grid-cols-5">
-              <span>x{item.quantity}</span>
+              <Input
+                className="h-5 w-12 p-0 pl-1 bg-transparent border-none shadow-none"
+                type="number"
+                defaultValue={item.quantity}
+              />
               <span className="col-span-2">{item.product.name}</span>
               <span>{formaterCurrency(Number(item.product.price))}</span>
               <span className="text-right">
@@ -102,12 +106,17 @@ export function ModalOrderEdit({
             <div className="flex justify-between border-b border-inherit py-2">
               Subtotal: <span>{formaterCurrency(Number(order.subtotal))}</span>
             </div>
-            <div className="flex justify-between border-b border-inherit py-2">
+            <div className="relative flex justify-between border-b border-inherit py-2">
               Taxa de serviço:
               <span>{formaterCurrency(Number(order.rate))}</span>
+              <Input
+                className="absolute h-5 w-12 p-0 pl-1 bg-transparent border-none shadow-none"
+                type="number"
+                defaultValue={order.rate}
+              />
             </div>
             <div className="flex justify-between text-sm py-2 text-secondary-foreground">
-              Total:{" "}
+              Total:
               <span className="font-semibold">
                 {formaterCurrency(Number(order.total))}
               </span>
