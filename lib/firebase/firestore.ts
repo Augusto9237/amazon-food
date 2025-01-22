@@ -97,7 +97,6 @@ function applyQueryFilters(
     );
   }
 
-
   if (role) {
     q = query(q, where("role", "==", role));
   }
@@ -259,10 +258,13 @@ export async function updateProduct(productId: string, product: DocumentData) {
   return data;
 }
 
-export async function updateAvailableProduct(productId: string, available: boolean) {
+export async function updateAvailableProduct(
+  productId: string,
+  available: boolean
+) {
   const db = firedb;
   const data = await updateDoc(doc(db, "products", productId), {
-    available: available
+    available: available,
   });
 
   return data;
@@ -415,7 +417,6 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
 
   const orders = onSnapshot(q, (querySnapshot) => {
     const results = querySnapshot.docs.map((doc) => {
-
       return {
         id: doc.id,
         ...doc.data(),
@@ -456,6 +457,14 @@ export async function updateStatusOrder(orderId: string, status: string) {
     status: status,
     updatedAt: new Date().toISOString(),
   });
+
+  return data;
+}
+
+export async function deleteOrder(orderId: string) {
+  const db = firedb;
+
+  const data = await deleteDoc(doc(db, "orders", orderId));
 
   return data;
 }

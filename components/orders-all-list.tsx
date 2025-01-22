@@ -23,6 +23,8 @@ import { Key, useEffect, useState } from "react";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Separator } from "./ui/separator";
+import { Button } from "./ui/button";
+import { Trash2 } from "lucide-react";
 
 interface OrdersAllListProps {
   initialOrders: DocumentData[];
@@ -68,10 +70,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                   </Avatar>
                   {order.customerName}
                 </TableCell>
-                <TableCell>
-                  {format(order.createdAt, "dd/MM/yyyy"
-                  )}
-                </TableCell>
+                <TableCell>{format(order.createdAt, "dd/MM/yyyy")}</TableCell>
                 <TableCell>{order.numberOrder}</TableCell>
                 <TableCell>{order.table}</TableCell>
                 <TableCell>{order.items.length} itens</TableCell>
@@ -155,6 +154,15 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                     </span>
                   </div>
                 </div>
+              </div>
+              <div className="flex w-full justify-center">
+                <Button
+                  variant="outline"
+                  className="border-primary text-primary hover:text-white hover:bg-primary"
+                >
+                  <Trash2 />
+                  Cancelar Pedido
+                </Button>
               </div>
             </DialogContent>
           </Dialog>
