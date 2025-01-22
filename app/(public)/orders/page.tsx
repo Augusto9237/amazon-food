@@ -1,7 +1,7 @@
 
 import { OrderList } from "@/components/orders-list";
 import { getOrders } from "@/lib/firebase/firestore";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
+import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData, getFirestore } from "firebase/firestore";
 
 export default async function Page() {
@@ -12,7 +12,7 @@ export default async function Page() {
             <div className='flex gap-5 max-sm:gap-3 items-center'>
                 <h1 className='font-semibold text-lg md:text-xl text-secondary-foreground'>Meus Pedidos</h1>
             </div>
-            <OrderList initialOrders={orders} />
+            <OrderList initialOrders={serializeOrders(orders)} />
         </main>
     )
 }
