@@ -24,26 +24,28 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { deleteOrder, getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Separator } from "./ui/separator";
 import { Button } from "./ui/button";
-import { SquareArrowOutUpRight, Trash2 } from "lucide-react";
+import {
+  Printer,
+  SquareArrowOutUpRight,
+  Trash2,
+  Trash2Icon,
+} from "lucide-react";
 import toast from "react-hot-toast";
+import { ModalOrderEdit } from "./modal-form-order-edit";
 
 interface OrdersAllListProps {
   initialOrders: DocumentData[];
 }
 
-const ModalViewOrder = ({ order, isOpen, setIsOpen }: { order: DocumentData, children: React.ReactNode, isOpen: boolean, setIsOpen: React.Dispatch<React.SetStateAction<boolean>> }) => {
+const ModalViewOrder = ({ order }: { order: DocumentData }) => {
+  const [isOpen, setIsOpen] = useState(false);
 
-  async function handleDeleteOrder(order: DocumentData) {
-    try {
-      await deleteOrder(order.id);
-      toast.error("Pedido deletado com sucesso!");
-      setIsOpen(false);
-    } catch (error) {
-      console.error(error);
-    }
-  }
   return (
-    <Dialog key={order.id} open={isOpen} onOpenChange={() => setIsOpen(open => !open)}>
+    <Dialog
+      key={order.id}
+      open={isOpen}
+      onOpenChange={() => setIsOpen((open) => !open)}
+    >
       <DialogTrigger asChild>
         <Button size="icon" variant="outline">
           <SquareArrowOutUpRight />
@@ -55,16 +57,13 @@ const ModalViewOrder = ({ order, isOpen, setIsOpen }: { order: DocumentData, chi
             Pedido Nº {order.numberOrder}
           </DialogTitle>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Cliente:{" "}
-            <span className="font-normal">{order.customerName}</span>
+            Cliente: <span className="font-normal">{order.customerName}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Mesa:{" "}
-            <span className="font-normal">{order.customerName}</span>
+            Mesa: <span className="font-normal">{order.customerName}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Atendente:{" "}
-            <span className="font-normal">{order.customerName}</span>
+            Atendente: <span className="font-normal">{order.customerName}</span>
           </div>
           <Separator />
         </DialogHeader>
@@ -93,8 +92,7 @@ const ModalViewOrder = ({ order, isOpen, setIsOpen }: { order: DocumentData, chi
         <div>
           <div className="text-xs">
             <div className="flex justify-between border-b border-inherit py-2">
-              Subtotal:{" "}
-              <span>{formaterCurrency(Number(order.subtotal))}</span>
+              Subtotal: <span>{formaterCurrency(Number(order.subtotal))}</span>
             </div>
             <div className="flex justify-between border-b border-inherit py-2">
               Taxa de serviço:{" "}
@@ -109,22 +107,17 @@ const ModalViewOrder = ({ order, isOpen, setIsOpen }: { order: DocumentData, chi
           </div>
         </div>
         <div className="flex w-full justify-center">
-          <Button
-            variant="outline"
-            className="border-primary text-primary hover:text-white hover:bg-primary"
-            onClick={() => handleDeleteOrder(order)}
-          >
-            <Trash2 />
-            Cancelar Pedido
+          <Button>
+            <Printer />
+            Imprimir
           </Button>
         </div>
       </DialogContent>
     </Dialog>
-  )
-}
+  );
+};
 
 export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
-  const [isOpen, setIsOpen] = useState(false);
   const [orders, setOrders] = useState(initialOrders);
 
   useEffect(() => {
@@ -139,6 +132,15 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
     };
   }, []);
 
+  async function handleDeleteOrder(order: DocumentData) {
+    try {
+      await deleteOrder(order.id);
+      toast.error("Pedido deletado com sucesso!");
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   return (
     <Table>
       <TableHeader>
@@ -148,8 +150,8 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
           <TableHead className="font-semibold">Nº Pedido</TableHead>
           <TableHead className="font-semibold">Nº Mesa</TableHead>
           <TableHead className="font-semibold">Itens</TableHead>
+          <TableHead className="font-semibold">Total</TableHead>
           <TableHead className="font-semibold">Status</TableHead>
-          <TableHead >Total</TableHead>
           <TableHead className="text-right pr-[4.5rem] font-semibold">
             •••
           </TableHead>
@@ -157,8 +159,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
       </TableHeader>
       <TableBody>
         {orders.map((order) => (
-          // <ModalViewOrder key={order.id} order={order} isOpen={isOpen} setIsOpen={setIsOpen}>
-          <TableRow key={order.id} className="hover:cursor-pointer">
+          <TableRow key={order.id}>
             <TableCell className="flex items-center gap-2">
               <Avatar className="h-8 w-8">
                 <AvatarImage src={order.customerPhoto} />
@@ -166,10 +167,15 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
               </Avatar>
               {order.customerName}
             </TableCell>
-            <TableCell>{format(order.createdAt, "dd/MM/yyyy")}</TableCell>
+            <TableCell>
+              {order.createdAt !== undefined
+                ? format(order.createdAt, "dd/MM/yyyy")
+                : ""}
+            </TableCell>
             <TableCell>{order.numberOrder}</TableCell>
             <TableCell>{order.table}</TableCell>
             <TableCell>{order.items.length} itens</TableCell>
+            <TableCell>{formaterCurrency(Number(order.total))}</TableCell>
             <TableCell>
               <Badge
                 variant={
@@ -188,14 +194,16 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
               </Badge>
             </TableCell>
             <TableCell>
-              {formaterCurrency(Number(order.total))}
-            </TableCell>
-            <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
-                <ModalViewOrder key={order.id} order={order} isOpen={isOpen} setIsOpen={setIsOpen} />
-                {/* <ModalFormEditProduct product={product} />
+                <ModalViewOrder key={order.id} order={order} />
+                <ModalOrderEdit initialOrder={order}/>
+                <Button
+                  size="icon"
+                  variant="outline"
+                  onClick={() => handleDeleteOrder(order)}
+                >
                   <Trash2Icon />
-                </Button> */}
+                </Button>
               </div>
             </TableCell>
           </TableRow>

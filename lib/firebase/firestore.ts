@@ -17,6 +17,7 @@ import {
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/config";
+import { serializeOrders } from "@/utils/serialize-orders";
 
 function applyQueryFilters(
   q: Query<DocumentData>,
@@ -444,7 +445,7 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
       } else return null;
     });
     // Pass both the results and changes to the callback
-    cb({ results, changes });
+    cb({ results: serializeOrders(results), changes });
   });
 
   return orders;
