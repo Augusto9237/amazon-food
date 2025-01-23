@@ -7,7 +7,12 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { ChevronLeftIcon, ChevronRightIcon, Pencil, Trash2 } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Key, useState } from "react";
@@ -15,7 +20,6 @@ import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { Separator } from "./ui/separator";
 import { Card } from "./ui/card";
-
 
 export function ModalOrderEdit({
   initialOrder,
@@ -25,20 +29,64 @@ export function ModalOrderEdit({
   const [isOpen, setIsOpen] = useState(false);
   const [order, setOrder] = useState(initialOrder);
 
-  // async function onSubmit(values: z.infer<typeof formSchema>) {
-  //   try {
-  //     setIsOpen(false);
+  function handleUpdateItemsOrder(index: Key, quantity: Number) {
+    const itemOrder = order.items.filter(
+      (_: DocumentData, i: Key) => i === index
+    );
 
-  //     toast.success("Categoria editada com sucesso!");
-  //   } catch (error) {
-  //     console.error(error);
-  //     toast.error("Erro ao editar categoria, tenta novamente!");
-  //   }
-  // }
+    if (itemOrder) {
+      setOrder((prev) => {
+        const newOrder = { ...prev };
+        newOrder.items[Number(index)].quantity = quantity;
+        return newOrder;
+      });
+    }
+  }
 
   function handleCancel() {
     setIsOpen(false);
+    setOrder(initialOrder);
   }
+
+  //   async function handleAddToOrder(product: DocumentData, quantity: number) {
+  //     setOrder((prevState) => {
+  //         const itemIndex = prevState.items.findIndex(
+  //             (orderItem: DocumentData) => orderItem.product.id === product.id
+  //         );
+
+  //         if (itemIndex < 0) {
+  //             const newItem = {
+  //                 quantity: quantity,
+  //                 product: {
+  //                     id: product.id,
+  //                     name: product.name,
+  //                     subtitle: product.subtitle,
+  //                     price: product.price,
+  //                     image: product.image,
+  //                     excludedIngredients: product.excludedIngredients
+  //                 }
+  //             };
+  //             const newCartItems: DocumentData[] = [...prevState, newItem];
+  //             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
+  //             return newCartItems;
+  //         }
+
+  //         const newCartItems : DocumentData[] = [...prevState];
+  //         const item = newCartItems[itemIndex];
+
+  //         newCartItems[itemIndex] = {
+  //             ...item,
+  //             quantity: item.quantity + quantity,
+  //             product: {
+  //                 ...item.product,
+  //                 excludedIngredients: product.excludedIngredients
+  //             },
+  //         };
+
+  //         localStorage.setItem('cartItems', JSON.stringify(newCartItems));
+  //         return newCartItems;
+  //     });
+  // }
 
   return (
     <Dialog open={isOpen} onOpenChange={() => setIsOpen((open) => !open)}>
@@ -68,33 +116,39 @@ export function ModalOrderEdit({
 
         <div className="text-sm text-secondary-foreground space-y-2">
           {order.items.map((item: DocumentData, i: Key) => (
-            <Card key={i} className="relative w-full bg-background  flex  items-center shadow-sm p-1 border-none">
+            <Card
+              key={i}
+              className="relative w-full bg-background  flex  items-center  p-1 rounded-sm border-none"
+            >
               <img
                 className="w-[72px] h-[72px] rounded-lg shadow-sm"
                 src={item.product.image}
-                alt={item.product.name} />
+                alt={item.product.name}
+              />
 
               <div className="flex flex-col flex-1 ml-3 items-start justify-between">
                 <span className="text-secondary-foreground">
                   {item.product.name}
                 </span>
-                <span className="text-sm">
-                  {item.product.subtitle}
-                </span>
+                <span className="text-sm">{item.product.subtitle}</span>
                 <div className="flex w-full justify-between items-center mt-2">
                   <h1 className="font-semibold text-secondary-foreground">
                     {formaterCurrency(Number(item.product.price))}
                   </h1>
                   <div className="flex justify-between items-center gap-2">
                     <Button
-                      // onClick={() => decrementToCartItem()}
+                      onClick={() =>
+                        handleUpdateItemsOrder(i, item.quantity - 1)
+                      }
                       className="bg-primary/30 w-7 h-7"
                     >
                       <ChevronLeftIcon size={16} />
                     </Button>
                     <span className="text-textColor-50">{item.quantity}</span>
                     <Button
-                      // onClick={() => handleAddToCart(product, 1)}
+                      onClick={() =>
+                        handleUpdateItemsOrder(i, item.quantity + 1)
+                      }
                       className="w-7 h-7"
                     >
                       <ChevronRightIcon size={16} />
@@ -138,8 +192,10 @@ export function ModalOrderEdit({
           </div>
         </div>
         <div className="flex justify-center items-center gap-4">
-          <Button>Imprimir</Button>
-          <Button type="button" variant='secondary' onClick={handleCancel}>Cancelar</Button>
+          <Button>Salvar</Button>
+          <Button type="button" variant="secondary" onClick={handleCancel}>
+            Cancelar
+          </Button>
         </div>
       </DialogContent>
     </Dialog>

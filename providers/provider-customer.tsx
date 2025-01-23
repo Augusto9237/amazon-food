@@ -68,35 +68,6 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
         setIsLoadingCart(false)
     }, [isLoadingCart])
 
-    // useEffect(() => {
-    //     // if (status.id !== undefined && status.status !== undefined) {
-    //     //     // if (status.status === 'todo') {
-    //     //     //     toast.error(`O pedido id: ${status.id}, teve o status alterado para: Em espera`, {
-    //     //     //         theme: 'colored',
-    //     //     //         icon: ({ theme, type }) => <RiTimeFill size={20} color="#FFF" />
-    //     //     //     })
-    //     //     // }
-
-    //     //     // if (status.status === 'inProgress') {
-    //     //     //     toast.warning(`O pedido id: ${status.id}, teve o status alterado para: Em processo`, {
-    //     //     //         theme: 'colored',
-    //     //     //         icon: ({ theme, type }) => <MdRoomService size={20} color="#FFF" />
-    //     //     //     })
-    //     //     // }
-
-    //     //     // if (status.status === 'done') {
-    //     //     //     toast.info(`O pedido id: ${status.id}, teve o status alterado para: Pronto`, {
-    //     //     //         theme: 'colored',
-    //     //     //         icon: ({ theme, type }) => <RiCheckboxCircleFill size={20} color="#FFF" />
-    //     //     //     })
-    //     //     // }
-    //     // }
-    // }, [status])
-
-    // function filterPromo(id: string): { promoPrice: number } {
-    //     const promo = promotions.length > 0 ? promotions.filter((item) => item.productId === id) : [];
-    //     return { promoPrice: promo[0]?.price }
-    // }
 
     async function handleAddToCart(product: ProductType, quantity: number) {
         setCartItems((prevState) => {
