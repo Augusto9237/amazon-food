@@ -7,25 +7,15 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Pencil } from "lucide-react";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
-import { z } from "zod";
+import { ChevronLeftIcon, ChevronRightIcon, Pencil, Trash2 } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
 import { Key, useState } from "react";
-import { updateCategory } from "@/lib/firebase/firestore";
-import toast from "react-hot-toast";
 import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { Separator } from "./ui/separator";
+import { Card } from "./ui/card";
 
-const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "Username must be at least 2 characters.",
-  }),
-  image: z.string().url().optional(),
-});
 
 export function ModalOrderEdit({
   initialOrder,
@@ -35,16 +25,16 @@ export function ModalOrderEdit({
   const [isOpen, setIsOpen] = useState(false);
   const [order, setOrder] = useState(initialOrder);
 
-  async function onSubmit(values: z.infer<typeof formSchema>) {
-    try {
-      setIsOpen(false);
+  // async function onSubmit(values: z.infer<typeof formSchema>) {
+  //   try {
+  //     setIsOpen(false);
 
-      toast.success("Categoria editada com sucesso!");
-    } catch (error) {
-      console.error(error);
-      toast.error("Erro ao editar categoria, tenta novamente!");
-    }
-  }
+  //     toast.success("Categoria editada com sucesso!");
+  //   } catch (error) {
+  //     console.error(error);
+  //     toast.error("Erro ao editar categoria, tenta novamente!");
+  //   }
+  // }
 
   function handleCancel() {
     setIsOpen(false);
@@ -76,28 +66,50 @@ export function ModalOrderEdit({
           <Separator />
         </DialogHeader>
 
-        <div className="text-sm text-secondary-foreground">
-          <div className="grid grid-cols-5 text-xs">
-            <span>Qtd</span>
-            <span className="col-span-2">Produto</span>
-            <span>Valor</span>
-            <span className="text-right">Subtotal</span>
-          </div>
+        <div className="text-sm text-secondary-foreground space-y-2">
           {order.items.map((item: DocumentData, i: Key) => (
-            <div key={i} className="grid grid-cols-5">
-              <Input
-                className="h-5 w-12 p-0 pl-1 bg-transparent border-none shadow-none"
-                type="number"
-                defaultValue={item.quantity}
-              />
-              <span className="col-span-2">{item.product.name}</span>
-              <span>{formaterCurrency(Number(item.product.price))}</span>
-              <span className="text-right">
-                {formaterCurrency(
-                  Number(item.quantity) * Number(item.product.price)
-                )}
-              </span>
-            </div>
+            <Card key={i} className="relative w-full bg-background  flex  items-center shadow-sm p-1 border-none">
+              <img
+                className="w-[72px] h-[72px] rounded-lg shadow-sm"
+                src={item.product.image}
+                alt={item.product.name} />
+
+              <div className="flex flex-col flex-1 ml-3 items-start justify-between">
+                <span className="text-secondary-foreground">
+                  {item.product.name}
+                </span>
+                <span className="text-sm">
+                  {item.product.subtitle}
+                </span>
+                <div className="flex w-full justify-between items-center mt-2">
+                  <h1 className="font-semibold text-secondary-foreground">
+                    {formaterCurrency(Number(item.product.price))}
+                  </h1>
+                  <div className="flex justify-between items-center gap-2">
+                    <Button
+                      // onClick={() => decrementToCartItem()}
+                      className="bg-primary/30 w-7 h-7"
+                    >
+                      <ChevronLeftIcon size={16} />
+                    </Button>
+                    <span className="text-textColor-50">{item.quantity}</span>
+                    <Button
+                      // onClick={() => handleAddToCart(product, 1)}
+                      className="w-7 h-7"
+                    >
+                      <ChevronRightIcon size={16} />
+                    </Button>
+                  </div>
+                  <Button
+                    // onClick={() => handleDeleteCartItem()}
+                    className="absolute top-1 right-1 h-7 w-7"
+                    variant="outline"
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
+              </div>
+            </Card>
           ))}
         </div>
         <Separator />
@@ -108,12 +120,14 @@ export function ModalOrderEdit({
             </div>
             <div className="relative flex justify-between border-b border-inherit py-2">
               Taxa de serviço:
-              <span>{formaterCurrency(Number(order.rate))}</span>
-              <Input
-                className="absolute h-5 w-12 p-0 pl-1 bg-transparent border-none shadow-none"
-                type="number"
-                defaultValue={order.rate}
-              />
+              <div className="flex items-center">
+                <span>R$</span>
+                <Input
+                  className="h-5 w-[50px] -mr-[0.79rem] p-0 pl-1 bg-transparent border-none shadow-none md:text-xs"
+                  type="number"
+                  defaultValue={order.rate}
+                />
+              </div>
             </div>
             <div className="flex justify-between text-sm py-2 text-secondary-foreground">
               Total:
@@ -123,8 +137,9 @@ export function ModalOrderEdit({
             </div>
           </div>
         </div>
-        <div className="flex w-full justify-center">
+        <div className="flex justify-center items-center gap-4">
           <Button>Imprimir</Button>
+          <Button type="button" variant='secondary' onClick={handleCancel}>Cancelar</Button>
         </div>
       </DialogContent>
     </Dialog>

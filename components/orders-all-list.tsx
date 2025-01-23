@@ -27,7 +27,6 @@ import { Button } from "./ui/button";
 import {
   Printer,
   SquareArrowOutUpRight,
-  Trash2,
   Trash2Icon,
 } from "lucide-react";
 import toast from "react-hot-toast";
