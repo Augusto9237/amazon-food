@@ -43,6 +43,10 @@ export function ModalOrderEdit({
     }
   }
 
+  function handleDeleteItemOrder(i:Key){
+    
+  }
+
   function handleCancel() {
     setIsOpen(false);
     setOrder(initialOrder);
