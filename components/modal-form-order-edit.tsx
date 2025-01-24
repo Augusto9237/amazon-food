@@ -15,11 +15,12 @@ import {
 } from "lucide-react";
 
 import { Input } from "@/components/ui/input";
-import { Key, useState } from "react";
+import { Key, useEffect, useState } from "react";
 import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { Separator } from "./ui/separator";
 import { Card } from "./ui/card";
+import toast from "react-hot-toast";
 
 export function ModalOrderEdit({
   initialOrder,
@@ -28,69 +29,76 @@ export function ModalOrderEdit({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [order, setOrder] = useState(initialOrder);
+  const [isLoading, setIsLoading] = useState(false);
+  const [percentage, setPercentage] = useState(10);
 
-  function handleUpdateItemsOrder(index: Key, quantity: Number) {
+  useEffect(() => {
+    const subtotal = order.items.reduce((acc: number, item: DocumentData) => {
+      return acc + item.quantity * Number(item.product.price);
+    }, 0);
+
+    function calculatePercentage(number: number, percentage: number): number {
+      if (number === null || percentage === null) {
+        throw new Error("Cannot calculate percentage with null values");
+      }
+      if (isNaN(number) || isNaN(percentage)) {
+        throw new Error("Cannot calculate percentage with non-numeric values");
+      }
+      return (percentage / 100) * number;
+    }
+    setOrder((prev) => {
+      const newOrder = { ...prev };
+      newOrder.subtotal = subtotal;
+      newOrder.rate = calculatePercentage(subtotal, percentage);
+      const total = subtotal + calculatePercentage(subtotal, percentage);
+      newOrder.total = total;
+      return newOrder;
+    })
+    setIsLoading(false);
+
+  }, [order.items, percentage, isLoading]);
+
+
+  function handleUpdateItemsOrder(index: Key, quantity: number) {
     const itemOrder = order.items.filter(
       (_: DocumentData, i: Key) => i === index
     );
 
     if (itemOrder) {
-      setOrder((prev) => {
-        const newOrder = { ...prev };
-        newOrder.items[Number(index)].quantity = quantity;
-        return newOrder;
-      });
+      setIsLoading(true);
+      if (quantity === 0) {
+        handleDeleteItemOrder(index);
+      }
+      else if (quantity > 0) {
+        setIsLoading(true);
+        setOrder((prev) => {
+          const newOrder = { ...prev };
+          newOrder.items[Number(index)].quantity = quantity;
+          return newOrder;
+        });
+      }
+
     }
   }
 
-  function handleDeleteItemOrder(i:Key){
-    
+  function handleDeleteItemOrder(index: Key) {
+    const itemOrder = order.items.filter((_: DocumentData, i: Key) => i !== index);
+    if (order.items.length > 1) {
+      setOrder((prev) => {
+        const newOrder = { ...prev };
+        newOrder.items = itemOrder;
+        return newOrder;
+      })
+    }
+    else {
+      toast.error('Não é possível remover todos os itens do pedido, caso deseje pode cancelar o pedido');
+    }
   }
 
   function handleCancel() {
     setIsOpen(false);
     setOrder(initialOrder);
   }
-
-  //   async function handleAddToOrder(product: DocumentData, quantity: number) {
-  //     setOrder((prevState) => {
-  //         const itemIndex = prevState.items.findIndex(
-  //             (orderItem: DocumentData) => orderItem.product.id === product.id
-  //         );
-
-  //         if (itemIndex < 0) {
-  //             const newItem = {
-  //                 quantity: quantity,
-  //                 product: {
-  //                     id: product.id,
-  //                     name: product.name,
-  //                     subtitle: product.subtitle,
-  //                     price: product.price,
-  //                     image: product.image,
-  //                     excludedIngredients: product.excludedIngredients
-  //                 }
-  //             };
-  //             const newCartItems: DocumentData[] = [...prevState, newItem];
-  //             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-  //             return newCartItems;
-  //         }
-
-  //         const newCartItems : DocumentData[] = [...prevState];
-  //         const item = newCartItems[itemIndex];
-
-  //         newCartItems[itemIndex] = {
-  //             ...item,
-  //             quantity: item.quantity + quantity,
-  //             product: {
-  //                 ...item.product,
-  //                 excludedIngredients: product.excludedIngredients
-  //             },
-  //         };
-
-  //         localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-  //         return newCartItems;
-  //     });
-  // }
 
   return (
     <Dialog open={isOpen} onOpenChange={() => setIsOpen((open) => !open)}>
@@ -159,7 +167,7 @@ export function ModalOrderEdit({
                     </Button>
                   </div>
                   <Button
-                    // onClick={() => handleDeleteCartItem()}
+                    onClick={() => handleDeleteItemOrder(i)}
                     className="absolute top-1 right-1 h-7 w-7"
                     variant="outline"
                   >
@@ -178,13 +186,18 @@ export function ModalOrderEdit({
             </div>
             <div className="relative flex justify-between border-b border-inherit py-2">
               Taxa de serviço:
-              <div className="flex items-center">
-                <span>R$</span>
-                <Input
-                  className="h-5 w-[50px] -mr-[0.79rem] p-0 pl-1 bg-transparent border-none shadow-none md:text-xs"
-                  type="number"
-                  defaultValue={order.rate}
-                />
+              <div className="flex items-center gap-2">
+                <div className="relative">
+                  <Input
+                    className="h-5 w-8 p-0 pl-1 bg-transparent border-none shadow-none text-sm md:text-xs"
+                    type="number"
+                    defaultValue={percentage}
+                    onChange={(e) => setPercentage(Number(e.target.value))}
+                  />
+                  <span className="absolute top-[2px] right-0">%</span>
+                </div>
+                =
+                <span>{formaterCurrency(Number(order.rate))}</span>
               </div>
             </div>
             <div className="flex justify-between text-sm py-2 text-secondary-foreground">

@@ -14,6 +14,12 @@ export function CheckoutCart() {
     }, 0);
 
     function calculatePercentage(number: number, percentage: number): number {
+        if (number === null || percentage === null) {
+            throw new Error("Cannot calculate percentage with null values");
+        }
+        if (isNaN(number) || isNaN(percentage)) {
+            throw new Error("Cannot calculate percentage with non-numeric values");
+        }
         return (percentage / 100) * number;
     }
     const percentage = 10;
