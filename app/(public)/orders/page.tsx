@@ -2,7 +2,7 @@
 import { OrderList } from "@/components/orders-list";
 import { getOrders } from "@/lib/firebase/firestore";
 import { serializeOrders } from "@/utils/serialize-orders";
-import { DocumentData, getFirestore } from "firebase/firestore";
+import { DocumentData} from "firebase/firestore";
 
 export default async function Page() {
     const orders: DocumentData[] = await getOrders({ email: 'augusto.souza8330@gmail.com' });

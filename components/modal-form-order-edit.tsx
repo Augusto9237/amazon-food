@@ -81,6 +81,10 @@ export function ModalOrderEdit({
     }
   }
 
+  async function handleUpdateOrder(){
+    
+  }
+
   function handleDeleteItemOrder(index: Key) {
     const itemOrder = order.items.filter((_: DocumentData, i: Key) => i !== index);
     if (order.items.length > 1) {
