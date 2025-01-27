@@ -21,6 +21,7 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { Separator } from "./ui/separator";
 import { Card } from "./ui/card";
 import toast from "react-hot-toast";
+import { updateOrder } from "@/lib/firebase/firestore";
 
 export function ModalOrderEdit({
   initialOrder,
@@ -81,9 +82,6 @@ export function ModalOrderEdit({
     }
   }
 
-  async function handleUpdateOrder(){
-    
-  }
 
   function handleDeleteItemOrder(index: Key) {
     const itemOrder = order.items.filter((_: DocumentData, i: Key) => i !== index);
@@ -96,6 +94,21 @@ export function ModalOrderEdit({
     }
     else {
       toast.error('Não é possível remover todos os itens do pedido, caso deseje pode cancelar o pedido');
+    }
+  }
+
+  async function handleSaveOrder() {
+    try {
+      await updateOrder(order.id, {
+        items: order.items,
+        subtotal: order.subtotal,
+        rate: order.rate,
+        total: order.total,
+      });
+      toast.success("Pedido atualizado com sucesso!");
+      setIsOpen(false);
+    } catch (error) {
+      console.error(error);
     }
   }
 
@@ -213,7 +226,7 @@ export function ModalOrderEdit({
           </div>
         </div>
         <div className="flex justify-center items-center gap-4">
-          <Button>Salvar</Button>
+          <Button onClick={handleSaveOrder}>Salvar</Button>
           <Button type="button" variant="secondary" onClick={handleCancel}>
             Cancelar
           </Button>

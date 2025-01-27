@@ -407,9 +407,9 @@ export async function getOrders(filters = {}) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function getOrdersSnapshot(cb: any, filters = {}) {
+export function getOrdersSnapshot(cb: (data: { results: DocumentData[]; changes: { type: "added" | "modified" | "removed"; doc: DocumentData }[] }) => void, filters = {}) {
   if (typeof cb !== "function") {
-    console.log("Error: The callback parameter is not a function");
+    console.error("Error: The callback parameter is not a function");
     return;
   }
 
@@ -418,32 +418,47 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
 
   const orders = onSnapshot(q, (querySnapshot) => {
     const results = querySnapshot.docs.map((doc) => {
+      if (doc.data() === undefined) {
+        console.error("Error: doc.data() is undefined", doc);
+        return null;
+      }
       return {
         id: doc.id,
         ...doc.data(),
       };
-    });
+    }).filter((result) => result !== null);
 
     // Detect changes (added, modified, removed)
-    const changes = querySnapshot.docChanges().map((change) => {
-      if (change.type === "modified") {
-        return {
-          type: change.type,
-          doc: {
-            id: change.doc.id,
-            ...change.doc.data(),
-          },
-        };
-      } else if (change.type === "added") {
-        return {
-          type: change.type,
-          doc: {
-            id: change.doc.id,
-            ...change.doc.data(),
-          },
-        };
-      } else return null;
-    });
+    const changes = querySnapshot.docChanges()
+      .map((change) => {
+        if (change.type === "modified") {
+          if (change.doc.data() === undefined) {
+            console.error("Error: change.doc.data() is undefined", change.doc);
+            return null;
+          }
+          return {
+            type: change.type,
+            doc: {
+              id: change.doc.id,
+              ...change.doc.data(),
+            },
+          };
+        } else if (change.type === "added") {
+          if (change.doc.data() === undefined) {
+            console.error("Error: change.doc.data() is undefined", change.doc);
+            return null;
+          }
+          return {
+            type: change.type,
+            doc: {
+              id: change.doc.id,
+              ...change.doc.data(),
+            },
+          };
+        } else return null;
+      })
+      .filter((change) => change !== null);
+
     // Pass both the results and changes to the callback
     cb({ results: serializeOrders(results), changes });
   });
@@ -451,15 +466,33 @@ export function getOrdersSnapshot(cb: any, filters = {}) {
   return orders;
 }
 
-export async function updateStatusOrder(orderId: string, status: string) {
+
+export async function updateOrder(orderId: string, updatedFields: DocumentData) {
   const db = firedb;
+  // Validate input parameters
+  if (!orderId) {
+    throw new Error("orderId is required");
+  }
+  if (!updatedFields) {
+    throw new Error("updatedFields is required");
+  }
 
-  const data = await updateDoc(doc(db, "orders", orderId), {
-    status: status,
-    updatedAt: new Date().toISOString(),
-  });
+  try {
+    // Get a reference to the document using the orderId
+    const orderRef = doc(db, "orders", orderId);
 
-  return data;
+    // Check if the document exists
+    const docSnap = await getDoc(orderRef);
+    if (!docSnap.exists()) {
+      throw new Error(`Order with id ${orderId} does not exist`);
+    }
+
+    // Update only the fields that were passed in the `updatedFields` object
+    await updateDoc(orderRef, updatedFields);
+    console.log(`Pedido atualizado com sucesso!`);
+  } catch (error) {
+    console.error("Erro ao atualizar pedido: ", error);
+  }
 }
 
 export async function deleteOrder(orderId: string) {

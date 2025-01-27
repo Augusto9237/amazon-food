@@ -11,7 +11,6 @@ import { Switch } from "@/components/ui/switch";
 import {
   Dialog,
   DialogContent,
-  DialogFooter,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -26,7 +25,10 @@ import {
 import toast from "react-hot-toast";
 import { Button } from "./ui/button";
 import { Download, QrCode, Trash2Icon } from "lucide-react";
+import { QRCodeSVG } from 'qrcode.react';
 import { ModalFormTableEdit } from "./modal-form-table-edit";
+import { toPng } from "html-to-image";
+import { saveAs } from "file-saver";
 
 interface TablesAllListProps {
   initialTables: DocumentData[];
@@ -34,7 +36,33 @@ interface TablesAllListProps {
   currentUrl: string;
 }
 
-const ModalQrCode = ({ table }: { table: DocumentData }) => {
+interface ModalQrCodeProps {
+  table: DocumentData;
+  currentUrl: string;
+}
+
+const ModalQrCode = ({ table, currentUrl }: ModalQrCodeProps) => {
+  const [url, setUrl] = useState(`${currentUrl}/${table.id}`);
+
+  useEffect(() => {
+    setUrl(`${currentUrl}/${table.id}`);
+  }, [table.id, currentUrl]);
+
+  function handleDownload(){
+    const qrCodeElem = document.getElementById("qr-code");
+
+    if (qrCodeElem) {
+      toPng(qrCodeElem, { skipFonts: true })
+          .then((dataUrl) => {
+            saveAs(dataUrl, `qr-code-${table.number}.png`);
+          })
+          .catch((err) => {
+            console.log("Error generating QR code", err);
+          });
+      }
+    }
+    
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -47,20 +75,27 @@ const ModalQrCode = ({ table }: { table: DocumentData }) => {
         <DialogHeader>
           <DialogTitle className="text-center">Qr Code</DialogTitle>
         </DialogHeader>
-        <div className="flex justify-center text-center">
-          <Button>
+        <div className="text-center space-y-4">
+          <div id="qr-code" className="flex justify-center p-4">
+            <QRCodeSVG
+              value={url}
+              size={256}
+            />
+          </div>
+          <Button onClick={handleDownload}>
             <Download />
             Baixar
           </Button>
         </div>
       </DialogContent>
-    </Dialog>
+    </Dialog >
   );
 };
 
 export function TablesAllList({
   initialTables,
   attendants,
+  currentUrl
 }: TablesAllListProps) {
   const [tables, setTables] = useState(initialTables);
 
@@ -137,7 +172,7 @@ export function TablesAllList({
             </TableCell>
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
-                <ModalQrCode table={table} />
+                <ModalQrCode table={table} currentUrl={currentUrl} />
                 <ModalFormTableEdit table={table} />
                 <Button
                   size="icon"

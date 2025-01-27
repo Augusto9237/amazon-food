@@ -7,7 +7,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { updateStatusOrder } from "@/lib/firebase/firestore";
+import { updateOrder} from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { Badge } from "./ui/badge";
 import { formaterCurrency } from "@/utils/formater-currency";
@@ -24,7 +24,7 @@ interface ModalViewOrderProps {
 export function ModalViewOrder({ order }: ModalViewOrderProps) {
     async function handleUpdateStatusOrder(order: DocumentData, status: string) {
         try {
-            await updateStatusOrder(order.id, status);
+            await updateOrder(order.id, { status: status });
         } catch (error) {
             console.error("Erro ao atualizar o status do pedido:", error);
         }
