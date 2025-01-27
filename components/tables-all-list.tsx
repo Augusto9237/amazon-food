@@ -54,7 +54,7 @@ const ModalQrCode = ({ table, currentUrl }: ModalQrCodeProps) => {
     if (qrCodeElem) {
       toPng(qrCodeElem, { skipFonts: true })
           .then((dataUrl) => {
-            saveAs(dataUrl, `qr-code-${table.number}.png`);
+            saveAs(dataUrl, `qr-code-mesa-${table.number}.png`);
           })
           .catch((err) => {
             console.log("Error generating QR code", err);
