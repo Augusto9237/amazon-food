@@ -32,10 +32,8 @@ export function CarouselPromo({ banners }: CarouselPromoProps) {
     >
       <CarouselContent>
         {banners.map((banner) => (
-          <CarouselItem key={banner.id} >
-
+          <CarouselItem key={banner.id} className="relative">
             <BannerItem banner={banner} />
-
           </CarouselItem>
         ))}
       </CarouselContent>
