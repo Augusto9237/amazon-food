@@ -15,9 +15,10 @@ import { DocumentData } from "firebase/firestore"
 
 interface CarouselPromoProps {
   banners: DocumentData[]
+  tableId: string
 }
 
-export function CarouselPromo({ banners }: CarouselPromoProps) {
+export function CarouselPromo({ banners, tableId }: CarouselPromoProps) {
   return (
     <Carousel
       className="w-full"
@@ -33,7 +34,7 @@ export function CarouselPromo({ banners }: CarouselPromoProps) {
       <CarouselContent>
         {banners.map((banner) => (
           <CarouselItem key={banner.id} className="relative">
-            <BannerItem banner={banner} />
+            <BannerItem banner={banner} tableId={tableId} />
           </CarouselItem>
         ))}
       </CarouselContent>

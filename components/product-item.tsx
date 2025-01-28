@@ -11,14 +11,15 @@ import { Suspense } from "react";
 
 interface ProductItemProps {
     product: DocumentData
+    tableId: string
 }
 
 
-export function ProductItem({ product }: ProductItemProps) {
+export function ProductItem({ product, tableId }: ProductItemProps) {
 
     return (
         <Suspense fallback={<SkeletonProductItem />}>
-            <Link href={`/product/${product.id}`} className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
+            <Link href={`${tableId}/product/${product.id}`} className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
                 <Card className="overflow-hidden border-none relative">
                     {product.discountPercentage > 0 && (
                         <Badge className="absolute left-2 top-2 h-[22px] w-12 px-0 justify-center" >

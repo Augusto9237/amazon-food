@@ -614,6 +614,13 @@ export async function getTables(filters = {}) {
   });
 }
 
+export async function getTable(tableId: string) {
+  const db = firedb;
+  const docRef = doc(db, "tables", tableId);
+  const docSnap = await getDoc(docRef);
+  return {id: docSnap.id, ...docSnap.data()}
+}
+
 export async function updateTable(tableId: string, table: DocumentData) {
   const db = firedb;
 
