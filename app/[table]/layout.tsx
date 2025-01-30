@@ -5,6 +5,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
+import { getTable } from "@/lib/firebase/firestore";
+import { TableProvider } from "@/providers/table-provider";
 
 export const dynamic = "force-dynamic";
 
@@ -15,25 +17,49 @@ export const metadata: Metadata = {
 
 export default async function RootLayout({
   children,
+  params,
 }: Readonly<{
   children: React.ReactNode;
+  params: Promise<{ table: string }>;
 }>) {
-
-
-  return (
-    <html lang="pt-br">
-      <body
-        className={` antialiased`}
-      >
-        <ProviderCostumer>
-          <Header initialUser={null} />
-          <Container>
-            {children}
-          </Container>
-          <Footer />
-          <Toaster />
-        </ProviderCostumer>
-      </body>
-    </html>
-  );
+  const { table } = await params;
+  const tableData = await getTable(table)
+  console.log("testtable", tableData);
+  if (!tableData) {
+    return (
+      <html lang="pt-br">
+        <body
+          className={` antialiased`}
+        >
+          <div className="flex flex-col flex-1 items-center justify-center h-screen">
+            <h1 className="text-2xl font-bold text-secondary-foreground">
+              Mesa não encontrada
+            </h1>
+            <p>
+              Por favor, scaneie o QR Code novamente
+            </p>
+          </div>
+        </body>
+      </html>
+    );
+  } else {
+    return (
+      <html lang="pt-br">
+        <body
+          className={` antialiased`}
+        >
+          <TableProvider table={tableData}>
+            <ProviderCostumer>
+              <Header initialUser={null} />
+              <Container>
+                {children}
+              </Container>
+              <Footer />
+              <Toaster />
+            </ProviderCostumer>
+          </TableProvider>
+        </body>
+      </html>
+    );
+  }
 }

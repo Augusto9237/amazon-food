@@ -1,4 +1,4 @@
-
+'use client'
 import Link from "next/link";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
@@ -8,18 +8,18 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { applyDiscount } from "@/utils/apply-discount";
 import { Skeleton } from "./ui/skeleton";
 import { Suspense } from "react";
+import { useTable } from "@/providers/table-provider";
 
 interface ProductItemProps {
     product: DocumentData
-    tableId: string
 }
 
 
-export function ProductItem({ product, tableId }: ProductItemProps) {
-
+export function ProductItem({ product}: ProductItemProps) {
+    const tableId = useTable()?.id;
     return (
         <Suspense fallback={<SkeletonProductItem />}>
-            <Link href={`${tableId}/product/${product.id}`} className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
+            <Link href={`/${tableId}/product/${product.id}`} className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
                 <Card className="overflow-hidden border-none relative">
                     {product.discountPercentage > 0 && (
                         <Badge className="absolute left-2 top-2 h-[22px] w-12 px-0 justify-center" >

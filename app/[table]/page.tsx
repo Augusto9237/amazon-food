@@ -18,17 +18,8 @@ export default async function Page({
   const categories = await getCategories(getFirestore(firebaseServerApp));
   const products = await getProducts(getFirestore(firebaseServerApp));
   const banners = await getBanners(getFirestore(firebaseServerApp));
-  console.log(table)
 
-  if (!table) {
-    return (
-      <div className="flex flex-1 items-center justify-center pt-20">
-        <h1 className="text-2xl font-bold text-secondary-foreground">
-          Mesa não encontrada
-        </h1>
-      </div>
-    );
-  }
+
   return (
     <div className="space-y-5 w-full pt-20 max-sm:pb-20 h-full">
       <section className="px-5">
@@ -37,7 +28,7 @@ export default async function Page({
 
       <section className="md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
-          <CategoryItem key={category.id} category={category} tableId={table.id} />
+          <CategoryItem key={category.id} category={category}/>
         ))}
       </section>
 
@@ -48,7 +39,7 @@ export default async function Page({
 
       <section className="max-md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
-          <CategoryItem key={category.id} category={category} tableId={table.id} />
+          <CategoryItem key={category.id} category={category}/>
         ))}
       </section>
 
@@ -67,7 +58,7 @@ export default async function Page({
         </div>
         <div className="flex w-full overflow-x-auto gap-4 pl-5 [&::-webkit-scrollbar]:hidden">
           {products.map((product) => (
-            <ProductItem key={product.id} product={product} tableId={table.id} />
+            <ProductItem key={product.id} product={product} />
           ))}
         </div>
       </section>

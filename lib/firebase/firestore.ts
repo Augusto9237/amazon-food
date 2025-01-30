@@ -142,6 +142,21 @@ export function getCategoriesSnapshot(cb: any, filters = {}) {
   return categories;
 }
 
+export async function getCategory( id: string) {
+  const db = firedb;
+  const docRef = doc(db, "categories", id);
+  const docSnap = await getDoc(docRef);
+
+  if (docSnap.exists()) {
+    return {
+      id: docSnap.id,
+      ...docSnap.data(),
+    };
+  } else {
+    return null;
+  }
+}
+
 export async function createCategory(category: DocumentData) {
   const db = firedb;
 
@@ -618,6 +633,9 @@ export async function getTable(tableId: string) {
   const db = firedb;
   const docRef = doc(db, "tables", tableId);
   const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) {
+    return null;
+  }
   return {id: docSnap.id, ...docSnap.data()}
 }
 
