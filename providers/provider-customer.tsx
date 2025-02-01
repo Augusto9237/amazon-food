@@ -2,7 +2,7 @@
 "use client";
 import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
-import { getOrdersSnapshot } from "@/lib/firebase/firestore";
+import { getOrdersSnapshot, getUser } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { useUserSession } from "@/hooks/use-session";
 
@@ -22,6 +22,7 @@ export interface CartItem {
 }
 
 interface GlobalsProps {
+    table: DocumentData
     children: ReactNode;
 }
 
@@ -31,11 +32,21 @@ export interface ToastNotificationsProps {
     variant: "default" | "destructive" | "sent" | "success" | "finished" | null | undefined
 }
 
-export const ProviderCostumer = ({ children }: GlobalsProps) => {
+export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
+    const [tableData, setTableData] = useState<DocumentData>(table);
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
-     const session = useUserSession(null);
+    const session = useUserSession(null);
+
+    useEffect(() => {
+        if (table) {
+            (async () => {
+                const user : DocumentData = await getUser(table.attendantId);
+                setTableData({ ...table, attendant: user.name });
+            })();
+        }
+    }, [table]);
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
@@ -44,7 +55,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
                 setToastNotifications({
                     title: `Pedido Nº ${data.changes[0].doc.numberOrder} teve seu status alterado`,
                     description: `O pedido está ${data.changes[0].doc.status === 'onHold' && 'Em espera' || data.changes[0].doc.status === 'inPreparation' && 'Em preparação' || data.changes[0].doc.status === 'ready' && 'Pronto' || data.changes[0].doc.status === 'paid' && 'Pago' || data.changes[0].doc.status === 'finished' && 'Finalizado'}`,
-                    variant: `${data.changes[0].doc.status === 'onHold' && "default" || data.changes[0].doc.status === 'inPreparation' && "sent"|| data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'finished' || 'default'}`
+                    variant: `${data.changes[0].doc.status === 'onHold' && "default" || data.changes[0].doc.status === 'inPreparation' && "sent" || data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'finished' || 'default'}`
                 })
             }
         }, { email: 'augusto.souza8330@gmail.com' });
@@ -52,7 +63,6 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
         return () => {
             if (unsubscribe) {
                 unsubscribe();
-
             }
         };
     }, []);
@@ -145,6 +155,7 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
 
     return (
         <ContextCostumer.Provider value={{
+            tableData,
             cartItems,
             setCartItems,
             handleAddToCart,
@@ -154,11 +165,6 @@ export const ProviderCostumer = ({ children }: GlobalsProps) => {
             toastNotifications,
             setToastNotifications,
             session,
-            // loadingOrders,
-            // status,
-            // // filterPromo,
-            // // filterProductItems,
-            // table
         }}>
             {children}
         </ContextCostumer.Provider>

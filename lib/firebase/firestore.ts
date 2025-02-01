@@ -388,8 +388,10 @@ export async function createOrder(order: DocumentData) {
     customerName: order.customerName,
     customerEmail: order.customerEmail,
     customerPhoto: order.customerPhoto,
-    table: "5",
-    tableId: "5123",
+    tableId: order.tableId,
+    tableNumber: order.tableNumber,
+    attendantId: order.attendantId,
+    attendantName: order.attendantName,
     items: order.items,
     rate: order.rate,
     subtotal: order.total,
@@ -728,7 +730,17 @@ export function getUsersSnapshot(cb: any, filters = {}) {
 
     cb(results);
   });
-
   return users;
 }
+
+export async function getUser(userId: string) {
+  const db = firedb;
+  const docRef = doc(db, "users", userId);
+  const docSnap = await getDoc(docRef);
+  if (!docSnap.exists()) {
+    return {};
+  }
+  return {id: docSnap.id, ...docSnap.data()}
+}
+
 export { firedb };

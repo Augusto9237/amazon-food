@@ -6,7 +6,6 @@ import { Footer } from "@/components/footer";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
 import { getTable } from "@/lib/firebase/firestore";
-import { TableProvider } from "@/providers/table-provider";
 
 export const dynamic = "force-dynamic";
 
@@ -24,12 +23,11 @@ export default async function RootLayout({
 }>) {
   const { table } = await params;
   const tableData = await getTable(table)
-  console.log("testtable", tableData);
   if (!tableData) {
     return (
       <html lang="pt-br">
         <body
-          className={` antialiased`}
+          className={`antialiased`}
         >
           <div className="flex flex-col flex-1 items-center justify-center h-screen">
             <h1 className="text-2xl font-bold text-secondary-foreground">
@@ -48,16 +46,14 @@ export default async function RootLayout({
         <body
           className={` antialiased`}
         >
-          <TableProvider table={tableData}>
-            <ProviderCostumer>
-              <Header initialUser={null} />
-              <Container>
-                {children}
-              </Container>
-              <Footer />
-              <Toaster />
-            </ProviderCostumer>
-          </TableProvider>
+          <ProviderCostumer table={tableData}>
+            <Header initialUser={null} />
+            <Container>
+              {children}
+            </Container>
+            <Footer tableId={table} />
+            <Toaster />
+          </ProviderCostumer>
         </body>
       </html>
     );

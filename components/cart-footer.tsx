@@ -10,7 +10,7 @@ import { ShoppingCart } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 export function CartFoorter() {
-    const { cartItems } = useContext(ContextCostumer);
+    const { cartItems, tableData } = useContext(ContextCostumer);
     const path = usePathname()
 
     if (path === '/cart' || path === '/orders') {
@@ -41,7 +41,7 @@ export function CartFoorter() {
                     </div>
                 </div>
 
-                <Link href="/cart">
+                <Link href={`/${tableData?.id}/cart`}>
                     <Button>
                         <ShoppingCart size={20} />
                         Carrinho

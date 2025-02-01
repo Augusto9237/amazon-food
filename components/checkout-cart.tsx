@@ -8,7 +8,7 @@ import { toast } from "@/hooks/use-toast";
 import { DocumentData } from "firebase/firestore";
 
 export function CheckoutCart() {
-    const { cartItems, setCartItems, session } = useContext(ContextCostumer);
+    const { cartItems, setCartItems, tableData, session } = useContext(ContextCostumer);
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
     }, 0);
@@ -26,6 +26,7 @@ export function CheckoutCart() {
     const rate = calculatePercentage(total, percentage);
 
     async function handleOrderSubmit() {
+        if (!tableData) return null;
         if (!cartItems) return null;
         if (session === null) return null
 
@@ -37,14 +38,15 @@ export function CheckoutCart() {
                     customerName: session.displayName,
                     customerEmail: session.email,
                     customerPhoto: session.photoURL,
-                    table: 'teste',
-                    tableId: 'teste',
+                    tableId: tableData.id,
+                    tableNumber: tableData.number,
+                    attendantId: tableData.attendantId,
+                    attendantName: tableData.attendant,
                     items: cartItems,
                     rate: rate,
                     total: total,
                     status: 'onHold'
                 }
-
 
                 const order = await createOrder(data)
                 toast({

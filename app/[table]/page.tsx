@@ -33,7 +33,7 @@ export default async function Page({
       </section>
 
       <section className="flex flex-1 h-fit px-5 overflow-y-hidden">
-        <CarouselPromo banners={banners} tableId={table.id} />
+        <CarouselPromo banners={banners} />
       </section>
 
 
@@ -49,7 +49,7 @@ export default async function Page({
             Mais populares
           </h1>
 
-          <Link href="/" className='text-primary hover:text-textColor-300 text-xs flex gap-1 items-center'>
+          <Link href={`/${table?.id}`} className='text-primary hover:text-textColor-300 text-xs flex gap-1 items-center'>
             <span>
               Ver todos
             </span>
@@ -62,7 +62,6 @@ export default async function Page({
           ))}
         </div>
       </section>
-
     </div>
   );
 }

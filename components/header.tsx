@@ -16,7 +16,7 @@ import { Button } from "./ui/button";
 import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText, User2 } from "lucide-react";
 import { Separator } from "./ui/separator";
 import Link from "next/link";
-import {  useContext, useEffect, } from "react";
+import { useContext, useEffect, } from "react";
 import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ContextCostumer } from "@/providers/context-customers";
@@ -30,7 +30,7 @@ interface HeaderProps {
 }
 
 export function Header({ initialUser }: HeaderProps) {
-    const { toastNotifications } = useContext(ContextCostumer);
+    const { toastNotifications, tableData } = useContext(ContextCostumer);
     const user = useUserSession(initialUser);
 
     useEffect(() => {
@@ -46,7 +46,7 @@ export function Header({ initialUser }: HeaderProps) {
     return (
         <Card className='fixed z-10 top-0 left-0 right-0 backdrop-blur-md bg-background/50 rounded-none border-none'>
             <div className="flex justify-between w-full  max-w-[1184px] items-center px-5 py-3 mx-auto">
-                <Link href="/">
+                <Link href={`/${tableData?.id}`}>
                     <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
                         Amazon
                         <span className='font-bold text-primary'>
@@ -98,23 +98,31 @@ export function Header({ initialUser }: HeaderProps) {
                         <Separator />
 
                         <div className="my-5 space-y-5 text-secondary-foreground">
-                            <Link href="/" className="flex gap-2 items-center">
+                            <Link href={`/${tableData?.id}`} className="flex gap-2 items-center">
                                 <House />
                                 Ínicio
                             </Link>
 
-                            <Link href="/orders" className="flex gap-2 items-center">
+                            <Link href={`/${tableData?.id}/orders`} className="flex gap-2 items-center">
                                 <ScrollText />
                                 Meus Pedidos
                             </Link>
 
-                            <Link href="/favorites" className="flex gap-2 items-center">
+                            <Link href={`/${tableData?.id}/favorites`} className="flex gap-2 items-center">
                                 <Heart />
                                 Pratos Favoritos
                             </Link>
                         </div>
 
                         <Separator />
+                        <div className="flex flex-col mt-5 gap-5">
+                            <span className="text-secondary-foreground">
+                                Mesa: {tableData?.number}
+                            </span>
+                            <span className="text-secondary-foreground">
+                                Atendente: {tableData?.attendant}
+                            </span>
+                        </div>
 
                         <Button className="w-full mt-5">
                             <CircleDollarSign />

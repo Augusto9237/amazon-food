@@ -12,13 +12,16 @@ import {
 } from "@/components/ui/carousel"
 import { BannerItem } from "./banner-item"
 import { DocumentData } from "firebase/firestore"
+import { ContextCostumer } from "@/providers/context-customers"
+import { useContext } from "react"
 
 interface CarouselPromoProps {
   banners: DocumentData[]
-  tableId: string
 }
 
-export function CarouselPromo({ banners, tableId }: CarouselPromoProps) {
+export function CarouselPromo({ banners}: CarouselPromoProps) {
+  const { tableData } = useContext(ContextCostumer);
+
   return (
     <Carousel
       className="w-full"
@@ -34,7 +37,7 @@ export function CarouselPromo({ banners, tableId }: CarouselPromoProps) {
       <CarouselContent>
         {banners.map((banner) => (
           <CarouselItem key={banner.id} className="relative">
-            <BannerItem banner={banner} tableId={tableId} />
+            <BannerItem banner={banner} tableId={tableData?.id} />
           </CarouselItem>
         ))}
       </CarouselContent>
