@@ -1,6 +1,6 @@
 import { DocumentData } from "firebase/firestore";
 
-export function serializeOrders (orders: DocumentData[]){
+export function serializeOrders(orders: DocumentData[]) {
     return orders.map((order) => ({
         id: order.id,
         table: order.table,
@@ -10,6 +10,9 @@ export function serializeOrders (orders: DocumentData[]){
         customerEmail: order.customerEmail,
         status: order.status,
         tableId: order.tableId,
+        tableNumber: order.tableNumber,
+        attendantId: order.attendantId,
+        attendantName: order.attendantName,
         customerPhoto: order.customerPhoto,
         customerName: order.customerName,
         items: order.items,

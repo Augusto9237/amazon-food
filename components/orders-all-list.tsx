@@ -59,10 +59,10 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
             Cliente: <span className="font-normal">{order.customerName}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Mesa: <span className="font-normal">{order.customerName}</span>
+            Mesa: <span className="font-normal">{order.tableNumber}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Atendente: <span className="font-normal">{order.customerName}</span>
+            Atendente: <span className="font-normal">{order.attendantName}</span>
           </div>
           <Separator />
         </DialogHeader>
@@ -172,7 +172,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
                 : ""}
             </TableCell>
             <TableCell>{order.numberOrder}</TableCell>
-            <TableCell>{order.table}</TableCell>
+            <TableCell>{order.tableNumber}</TableCell>
             <TableCell>{order.items.length} itens</TableCell>
             <TableCell>{formaterCurrency(Number(order.total))}</TableCell>
             <TableCell>

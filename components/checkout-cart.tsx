@@ -90,8 +90,8 @@ export function CheckoutCart() {
             </div>
             <Button
                 onClick={() => handleOrderSubmit()}
-                // disabled={cartItems.length > 0 ? false : true}
-                // variant={cartItems.length > 0 ? "default" : "secondary"}
+                disabled={cartItems.length > 0 ? false : true}
+                variant={cartItems.length > 0 ? "default" : "secondary"}
                 className="my-4"
             >
                 Finalizar Pedido
