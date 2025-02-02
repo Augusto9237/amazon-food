@@ -3,7 +3,7 @@ import { useContext } from "react";
 import { Button } from "./ui/button";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { ContextCostumer } from "@/providers/context-customers";
-import { createOrder } from "@/lib/firebase/firestore";
+import { createOrder, updateTable } from "@/lib/firebase/firestore";
 import { toast } from "@/hooks/use-toast";
 import { DocumentData } from "firebase/firestore";
 
@@ -47,7 +47,7 @@ export function CheckoutCart() {
                     total: total,
                     status: 'onHold'
                 }
-
+                await updateTable(tableData.id, { status: true })
                 const order = await createOrder(data)
                 toast({
                     title: 'Pedido enviado com sucesso',

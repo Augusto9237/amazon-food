@@ -142,7 +142,7 @@ export function getCategoriesSnapshot(cb: any, filters = {}) {
   return categories;
 }
 
-export async function getCategory( id: string) {
+export async function getCategory(id: string) {
   const db = firedb;
   const docRef = doc(db, "categories", id);
   const docSnap = await getDoc(docRef);
@@ -631,6 +631,7 @@ export async function getTables(filters = {}) {
   });
 }
 
+
 export async function getTable(tableId: string) {
   const db = firedb;
   const docRef = doc(db, "tables", tableId);
@@ -638,17 +639,13 @@ export async function getTable(tableId: string) {
   if (!docSnap.exists()) {
     return null;
   }
-  return {id: docSnap.id, ...docSnap.data()}
+  return { id: docSnap.id, ...docSnap.data() }
 }
 
 export async function updateTable(tableId: string, table: DocumentData) {
   const db = firedb;
-
-  const data = await updateDoc(doc(db, "tables", tableId), {
-    number: table.number,
-    attendantId: table.attendantId,
-    status: table.status,
-  });
+  const tableRef = doc(db, "tables", tableId);
+  const data = await updateDoc(tableRef, table);
 
   return data;
 }
@@ -740,7 +737,7 @@ export async function getUser(userId: string) {
   if (!docSnap.exists()) {
     return {};
   }
-  return {id: docSnap.id, ...docSnap.data()}
+  return { id: docSnap.id, ...docSnap.data() }
 }
 
 export { firedb };

@@ -164,7 +164,7 @@ export function TablesAllList({
             </TableCell>
             <TableCell>
               <Switch
-                defaultChecked={table.status}
+                checked={table.status}
                 onCheckedChange={(checked) =>
                   handleUpdateTableStatus(table.id, table, checked)
                 }
