@@ -28,7 +28,7 @@ export default function Page() {
     return (
         <main className="p-5 space-y-4 h-full flex-1">
             <div className="grid grid-cols-3 gap-5">
-                <div className="space-y-4">
+                <div className="space-y-4 flex-1 overflow-hidden">
                     <header className="flex justify-between items-center border-b-2 border-secondary bg-secondary/75 p-4">
                         <h2 className="flex gap-2 items-center font-semibold">
                             <Clock2 size={16} />
@@ -40,7 +40,7 @@ export default function Page() {
                         </Badge>
                     </header>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 overflow-y-auto h-full max-h-[80vh] [&::-webkit-scrollbar]:hidden">
                         {onHoldFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
@@ -59,7 +59,7 @@ export default function Page() {
                         </Badge>
                     </header>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 overflow-y-auto h-full max-h-[80vh] [&::-webkit-scrollbar]:hidden">
                         {inPreparationFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
@@ -78,7 +78,7 @@ export default function Page() {
                         </Badge>
                     </header>
 
-                    <div className="space-y-4">
+                    <div className="space-y-4 overflow-y-auto h-full max-h-[80vh] [&::-webkit-scrollbar]:hidden">
                         {readyFilter.map((order) => (
                             <ModalViewOrder key={order.id} order={order} />
                         ))}
