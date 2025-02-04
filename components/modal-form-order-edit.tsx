@@ -135,10 +135,10 @@ export function ModalOrderEdit({
             Cliente: <span className="font-normal">{order.customerName}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Mesa: <span className="font-normal">{order.customerName}</span>
+            Mesa: <span className="font-normal">{order.tableNumber}</span>
           </div>
           <div className="font-semibold text-sm text-secondary-foreground">
-            Atendente: <span className="font-normal">{order.customerName}</span>
+            Atendente: <span className="font-normal">{order.attendantName}</span>
           </div>
           <Separator />
         </DialogHeader>

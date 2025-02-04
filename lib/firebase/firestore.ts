@@ -763,4 +763,12 @@ export async function updateUser(userId: string, user: DocumentData) {
   return data;
 }
 
+export async function deleteUser(userId: string) {
+  const db = firedb;
+
+  const data = await deleteDoc(doc(db, "users", userId));
+
+  return data;
+}
+
 export { firedb };
