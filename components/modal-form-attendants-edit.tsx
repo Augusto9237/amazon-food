@@ -7,7 +7,7 @@ import {
   DialogTrigger,
 } from "./ui/dialog";
 import { Button } from "./ui/button";
-import { Plus } from "lucide-react";
+import { Pencil} from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -85,8 +85,8 @@ export function ModalFormAttendantsEdit({ attendant }: ModalFormAttendantsEditPr
   return (
     <Dialog open={isOpen} onOpenChange={() => setIsOpen((open) => !open)}>
       <DialogTrigger asChild>
-        <Button>
-          <Plus />
+        <Button size="icon" variant="outline">
+          <Pencil />
         </Button>
       </DialogTrigger>
 
