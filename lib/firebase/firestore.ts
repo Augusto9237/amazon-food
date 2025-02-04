@@ -19,7 +19,6 @@ import {
 import { db as firedb } from "../firebase/config";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { hashSync } from "bcrypt-ts";
-
 function applyQueryFilters(
   q: Query<DocumentData>,
   {
@@ -759,7 +758,7 @@ export async function getUserByEmail(email: string) {
 export async function updateUser(userId: string, user: DocumentData) {
   const db = firedb;
   const userRef = doc(db, "users", userId);
-  const data = await updateDoc(userRef, { password: hashSync(user.password), ...user });
+  const data = await updateDoc(userRef, { ...user, password: hashSync(user.password) });
 
   return data;
 }

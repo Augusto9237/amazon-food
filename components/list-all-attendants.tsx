@@ -10,14 +10,14 @@ import {
 
 import { DocumentData } from "firebase-admin/firestore"
 import { useState } from "react"
-import toast from "react-hot-toast";
+import { ModalFormAttendantsEdit } from "./modal-form-attendants-edit";
 
 interface ListAllAttendantsProps {
   initialAttendants: DocumentData[]
 }
 
 export function ListAllAttendants({ initialAttendants }: ListAllAttendantsProps) {
-  const [attendants, setTables] = useState(initialAttendants)
+  const [attendants, setAttendants] = useState(initialAttendants)
 
   // useEffect(() => {
   //   const unsubscribe = getTablesSnapshot((data: DocumentData[]) => {
@@ -50,6 +50,9 @@ export function ListAllAttendants({ initialAttendants }: ListAllAttendantsProps)
             <TableCell>{attendant.name}</TableCell>
             <TableCell>{attendant.email}</TableCell>
             <TableCell>{attendant.password}</TableCell>
+            <TableCell className="text-right">
+              <ModalFormAttendantsEdit attendant={attendant}/>
+            </TableCell>
           </TableRow>
         ))}
       </TableBody>
