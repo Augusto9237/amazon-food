@@ -15,7 +15,7 @@ export default async function Page() {
     return (
         <main className="p-5">
             <Card className="p-5 space-y-4">
-                <div className="flex items-center justify-between p-0 gap-4">
+                <div className="flex items-center p-0 gap-4">
                     <div className="flex w-full lg:max-w-screen-md relative">
                         <Input placeholder="Pesquisar pedido" />
                         <Button size="icon" className="absolute right-0">
@@ -27,8 +27,8 @@ export default async function Page() {
                             <SelectValue placeholder="Filtrar por" />
                         </SelectTrigger>
                         <SelectContent>
-                            <SelectItem value="light">Cliente</SelectItem>
-                            <SelectItem value="dark">Mesa</SelectItem>
+                            <SelectItem value="attedant">Atendente</SelectItem>
+                            <SelectItem value="table">Mesa</SelectItem>
                         </SelectContent>
                     </Select>
                 </div>
