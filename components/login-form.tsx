@@ -17,7 +17,7 @@ export function LoginForm({
               <div className="flex flex-col items-center text-center">
                 <h1 className="text-2xl font-bold">Bem-vindo</h1>
                 <p className="text-balance text-muted-foreground text-sm">
-                  Acesso restrito apenas para colaboradores
+                  Acesso restrito - somente colaboradores
                 </p>
               </div>
               <div className="grid gap-2">
@@ -29,14 +29,14 @@ export function LoginForm({
                   required
                 />
               </div>
-              <div className="grid gap-2">
+              <div className="grid gap-2 mb-5">
                 <div className="flex items-center">
                   <Label htmlFor="password">Senha</Label>
                   <a
                     href="#"
                     className="ml-auto text-sm underline-offset-2 hover:underline"
                   >
-                    Forgot your password?
+                    Esqueceu sua senha?
                   </a>
                 </div>
                 <Input id="password" type="password" required />
@@ -44,12 +44,6 @@ export function LoginForm({
               <Button type="submit" className="w-full">
                 Login
               </Button>
-              <div className="text-center text-sm">
-                Don&apos;t have an account?{" "}
-                <a href="#" className="underline underline-offset-4">
-                  Sign up
-                </a>
-              </div>
             </div>
           </form>
           <div className="flex bg-muted justify-center items-center">
