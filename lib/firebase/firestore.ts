@@ -18,6 +18,7 @@ import {
 
 import { db as firedb } from "../firebase/config";
 import { serializeOrders } from "@/utils/serialize-orders";
+import { hashSync } from "bcrypt-ts";
 
 function applyQueryFilters(
   q: Query<DocumentData>,
@@ -738,6 +739,29 @@ export async function getUser(userId: string) {
     return {};
   }
   return { id: docSnap.id, ...docSnap.data() }
+}
+
+export async function getUserByEmail(email: string) {
+  const db = firedb;
+  const q = query(collection(db, "users"), where("email", "==", email));
+  const querySnapshot = await getDocs(q);
+  return querySnapshot.docs.map((doc) => {
+    return {
+      id: doc.id,
+      email: doc.data().email,
+      name: doc.data().name,
+      role: doc.data().role,
+      password: doc.data().password,
+    };
+  });
+}
+
+export async function updateUser(userId: string, user: DocumentData) {
+  const db = firedb;
+  const userRef = doc(db, "users", userId);
+  const data = await updateDoc(userRef, { password: hashSync(user.password), ...user });
+
+  return data;
 }
 
 export { firedb };
