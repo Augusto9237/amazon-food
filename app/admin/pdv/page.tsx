@@ -1,8 +1,11 @@
 import { CarouselPromo } from "@/components/carousel-promo";
 import { CategoryItemPdv } from "@/components/category-item-pdv";
 import { InputSearch } from "@/components/input-search";
+import { ModalFormNewOrder } from "@/components/modal-form-new-order";
 import { ProductItemPdv } from "@/components/product-item-pdv";
+import { Button } from "@/components/ui/button";
 import { getBanners, getCategories, getProducts } from "@/lib/firebase/firestore";
+import { PlusCircle } from "lucide-react";
 
 
 export default async function Page() {
@@ -10,7 +13,7 @@ export default async function Page() {
     const products = await getProducts();
     const banners = await getBanners();
     return (
-        <main className="p-5 space-y-4 h-full flex-1 flex">
+        <main className="p-5 h-full flex-1 flex items-center justify-between">
             <div className="space-y-5 w-full  h-full px-5">
                 <section className="">
                     <InputSearch />
@@ -48,8 +51,8 @@ export default async function Page() {
                 </section>
             </div>
 
-            <div className="w-1/2">
-                <p>cart</p>
+            <div className="flex flex-col w-1/2 h-full px-5">
+                <ModalFormNewOrder />
             </div>
         </main>
     );
