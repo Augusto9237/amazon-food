@@ -3,7 +3,7 @@ import Link from "next/link"
 
 interface BannerItemProps {
     banner: DocumentData;
-    tableId: string;
+    tableId?: string;
 }
 export function BannerItem({ banner, tableId }: BannerItemProps) {
     return (

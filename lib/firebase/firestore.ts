@@ -105,7 +105,8 @@ function applyQueryFilters(
   return q;
 }
 //Categories Collection
-export async function getCategories(db: Firestore, filters = {}) {
+export async function getCategories( filters = {}) {
+  const db = firedb;
   let q = query(collection(db, "categories"));
 
   q = applyQueryFilters(q, filters);
@@ -191,7 +192,8 @@ export async function deleteCategory(categoryId: string) {
 }
 
 //Products Collection
-export async function getProducts(db: Firestore, filters = {}) {
+export async function getProducts(filters = {}) {
+  const db = firedb;
   let q = query(collection(db, "products"));
 
   q = applyQueryFilters(q, filters);
@@ -294,7 +296,8 @@ export async function deleteProduct(productId: string) {
   return data;
 }
 
-export async function getBanners(db: Firestore, filters = {}) {
+export async function getBanners(filters = {}) {
+  const db = firedb;
   let q = query(collection(db, "banners"));
 
   q = applyQueryFilters(q, filters);

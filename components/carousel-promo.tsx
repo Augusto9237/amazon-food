@@ -16,11 +16,11 @@ import { ContextCostumer } from "@/providers/context-customers"
 import { useContext } from "react"
 
 interface CarouselPromoProps {
-  banners: DocumentData[]
+  banners: DocumentData[];
+  tableId?: string;
 }
 
-export function CarouselPromo({ banners}: CarouselPromoProps) {
-  const { tableData } = useContext(ContextCostumer);
+export function CarouselPromo({ banners, tableId }: CarouselPromoProps) {
 
   return (
     <Carousel
@@ -37,7 +37,7 @@ export function CarouselPromo({ banners}: CarouselPromoProps) {
       <CarouselContent>
         {banners.map((banner) => (
           <CarouselItem key={banner.id} className="relative">
-            <BannerItem banner={banner} tableId={tableData?.id} />
+            <BannerItem banner={banner} tableId={tableId} />
           </CarouselItem>
         ))}
       </CarouselContent>
