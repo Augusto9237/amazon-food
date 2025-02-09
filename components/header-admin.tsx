@@ -68,6 +68,7 @@ export default function HeaderAdmin() {
             (path === "/admin/customers" && "Clientes") ||
             (path === "/admin/categories" && "Categorias") ||
             (path === "/admin/kds" && "Painel KDS") ||
+            (path === "/admin/pdv" && "PDV") ||
             (path === "/admin/promotions" && "Promoções") ||
             (path === "/admin/tables" && "Mesas") ||
             (path === "/admin/attendants" && "Atendentes")}

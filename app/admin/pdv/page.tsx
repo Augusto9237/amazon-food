@@ -1,4 +1,5 @@
 import { CarouselPromo } from "@/components/carousel-promo";
+import { CartPDV } from "@/components/cart-pdv";
 import { CategoryItemPdv } from "@/components/category-item-pdv";
 import { InputSearch } from "@/components/input-search";
 import { ModalFormNewOrder } from "@/components/modal-form-new-order";
@@ -51,9 +52,7 @@ export default async function Page() {
                 </section>
             </div>
 
-            <div className="flex flex-col w-1/2 h-full px-5">
-                <ModalFormNewOrder />
-            </div>
+            <CartPDV />
         </main>
     );
 };
