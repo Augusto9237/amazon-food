@@ -13,6 +13,13 @@ interface SelectFilterOrderProps {
   tables: DocumentData[];
   attendants: DocumentData[];
 }
+const status = [
+  { id: "onHold", name: "Em espera" },
+  { id: "inPreparation", name: "Em preparação" },
+  { id: "ready", name: "Pronto" },
+  { id: "paid", name: "Pago" },
+  { id: "finished", name: "Finalizado" },
+];
 
 export function SelectFilterOrder({
   tables,
@@ -30,6 +37,14 @@ export function SelectFilterOrder({
     replace(`?${params.toString()}`);
   }
 
+  function handleSelectValue(value: string) {
+    const params = new URLSearchParams();
+    if (value) {
+      params.set("value", value);
+    }
+    replace(`?filter=${filter}&${params.toString()}`);
+  }
+
   return (
     <div className="flex gap-5">
       <Select
@@ -42,11 +57,12 @@ export function SelectFilterOrder({
         <SelectContent>
           <SelectItem value="attedant">Atendente</SelectItem>
           <SelectItem value="table">Mesa</SelectItem>
+          <SelectItem value="status">Status</SelectItem>
         </SelectContent>
       </Select>
 
       {filter === "table" && (
-        <Select onValueChange={(value) => handleSelectFilter(value)}>
+        <Select onValueChange={(value) => handleSelectValue(value)}>
           <SelectTrigger className="w-[160px]">
             <SelectValue placeholder="Selecione a mesa" />
           </SelectTrigger>
@@ -60,7 +76,7 @@ export function SelectFilterOrder({
         </Select>
       )}
       {filter === "attedant" && (
-        <Select onValueChange={(value) => handleSelectFilter(value)}>
+        <Select onValueChange={(value) => handleSelectValue(value)}>
           <SelectTrigger className="w-[200px]">
             <SelectValue placeholder="Selecione o atendente" />
           </SelectTrigger>
@@ -68,6 +84,20 @@ export function SelectFilterOrder({
             {attendants.map((attendant) => (
               <SelectItem key={attendant.id} value={attendant.id}>
                 {attendant.name}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      )}
+      {filter === "status" && (
+        <Select onValueChange={(value) => handleSelectValue(value)}>
+          <SelectTrigger className="w-[180px]">
+            <SelectValue placeholder="Selecione o status" />
+          </SelectTrigger>
+          <SelectContent>
+            {status.map((item) => (
+              <SelectItem key={item.id} value={item.id}>
+                {item.name}
               </SelectItem>
             ))}
           </SelectContent>
