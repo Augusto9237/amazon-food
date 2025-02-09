@@ -24,6 +24,7 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { deleteOrder, getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Separator } from "./ui/separator";
 import { Button } from "./ui/button";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Printer,
   SquareArrowOutUpRight,
@@ -118,18 +119,21 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
 
 export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
   const [orders, setOrders] = useState(initialOrders);
+  const searchParams = useSearchParams();
+  const filter = searchParams.get("filter");
+  const value = searchParams.get('value');
 
   useEffect(() => {
     const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
       setOrders(data.results);
-    });
+    }, filter === 'table' && { tableId: value } || filter === 'status' && { statusOrder: value });
 
     return () => {
       if (unsubscribe) {
         unsubscribe();
       }
     };
-  }, []);
+  }, [filter, value]);
 
   async function handleDeleteOrder(order: DocumentData) {
     try {
@@ -195,7 +199,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
             <TableCell>
               <div className="flex justify-end w-full items-center gap-4">
                 <ModalViewOrder key={order.id} order={order} />
-                <ModalOrderEdit initialOrder={order}/>
+                <ModalOrderEdit initialOrder={order} />
                 <Button
                   size="icon"
                   variant="outline"

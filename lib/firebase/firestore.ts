@@ -26,6 +26,7 @@ function applyQueryFilters(
     name,
     email,
     productId,
+    statusOrder,
     today,
     month,
     role,
@@ -34,6 +35,7 @@ function applyQueryFilters(
     name?: string;
     email?: string;
     productId?: string;
+    statusOrder?: string;
     today?: boolean;
     month?: number;
     role?: string;
@@ -50,6 +52,9 @@ function applyQueryFilters(
   }
   if (productId) {
     q = query(q, where("productId", "==", productId));
+  }
+  if (statusOrder) {
+    q = query(q, where("status", "==", statusOrder));
   }
 
   if (today) {
@@ -105,7 +110,7 @@ function applyQueryFilters(
   return q;
 }
 //Categories Collection
-export async function getCategories( filters = {}) {
+export async function getCategories(filters = {}) {
   const db = firedb;
   let q = query(collection(db, "categories"));
 
