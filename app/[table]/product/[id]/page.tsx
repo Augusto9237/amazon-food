@@ -15,7 +15,7 @@ export default async function Page({
 }) {
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
-    const products = await getProducts(getFirestore(firebaseServerApp), { category: product?.category });
+    const products = await getProducts({ category: product?.category });
 
         return (
             <main className="relative min-h-screen h-full pb-8">
