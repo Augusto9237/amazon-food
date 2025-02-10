@@ -62,7 +62,8 @@ export default function HeaderAdmin() {
         <SidebarTrigger className="-ml-1" />
         <Separator orientation="vertical" className="mr-2 h-4" />
         <h1 className="text-lg font-semibold text-secondary-foreground">
-          {(path === "/admin" && "Dashboard") ||
+          {
+            (path === "/admin" && "Dashboard") ||
             (path === "/admin/orders" && "Pedidos") ||
             (path === "/admin/products" && "Produtos") ||
             (path === "/admin/customers" && "Clientes") ||
@@ -71,7 +72,8 @@ export default function HeaderAdmin() {
             (path === "/admin/pdv" && "PDV") ||
             (path === "/admin/promotions" && "Promoções") ||
             (path === "/admin/tables" && "Mesas") ||
-            (path === "/admin/attendants" && "Atendentes")}
+            (path === "/admin/attendants" && "Atendentes")
+          }
         </h1>
       </div>
       <div className="px-5">Olá! Augusto Sousa</div>

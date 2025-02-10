@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import { ModalFormNewOrder } from "./modal-form-new-order";
 import { ContextPdv } from "@/providers/context-pdv";
+import { Separator } from "./ui/separator";
 
 export function CartPDV() {
     const { cart } = useContext(ContextPdv)
@@ -11,7 +12,7 @@ export function CartPDV() {
             {cart === null ? <ModalFormNewOrder />
                 :
                 <div>
-                    <div>
+                    <div className="space-y-2">
                         <div className="font-semibold text-sm text-secondary-foreground">
                             Cliente: <span className="font-normal">{cart.customerName}</span>
                         </div>
@@ -21,6 +22,7 @@ export function CartPDV() {
                         <div className="font-semibold text-sm text-secondary-foreground">
                             Atendente: <span className="font-normal">PDV</span>
                         </div>
+                        <Separator />
                     </div>
                     <div className="flex flex-col flex-1 h-full gap-4 overflow-y-auto [&::-webkit-scrollbar]:hidden ">
                         {cart.cartItems.map((item, i) => (
