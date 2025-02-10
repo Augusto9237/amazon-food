@@ -30,8 +30,6 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
     const [cart, setCart] = useState<Cart>(null!);
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
-    console.log(cart)
-
 
     useEffect(() => {
         const newOrder = localStorage.getItem("NewOrderPDV")
@@ -53,8 +51,11 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
 
     async function handleAddToCart(product: ProductType, quantity: number) {
         setCart((prevState) => {
-            const itemIndex = prevState.cartItems.findIndex(
-                (carItem) => carItem.product.id === product.id
+            // Garante que prevState.cartItems seja sempre um array
+            const cartItems = prevState.cartItems ?? [];
+
+            const itemIndex = cartItems.findIndex(
+                (cartItem) => cartItem.product.id === product.id
             );
 
             if (itemIndex < 0) {
@@ -69,13 +70,14 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
                         excludedIngredients: product.excludedIngredients
                     }
                 };
-                const newCartItems = [...prevState.cartItems, newItem];
+                // Adiciona o novo item ao array, garantindo que seja um array válido
+                const newCartItems = [...cartItems, newItem];
                 const updatedCart = { ...prevState, cartItems: newCartItems };
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
                 return updatedCart;
             }
 
-            const newCartItems = [...prevState.cartItems];
+            const newCartItems = [...cartItems];
             const item = newCartItems[itemIndex];
 
             newCartItems[itemIndex] = {
@@ -95,28 +97,40 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
 
 
     function handleDecrementCartItem(product: ProductType) {
-        setCartItems((prevState) => {
-            const itemIndex = prevState.findIndex(
-                (carItem) => carItem.product.id === product.id
+        setCart((prevState) => {
+            // Garante que prevState.cartItems seja sempre um array
+            const cartItems = prevState.cartItems ?? [];
+
+            const itemIndex = cartItems.findIndex(
+                (cartItem) => cartItem.product.id === product.id
             );
 
-            const item = prevState[itemIndex];
-            const newCartItems = [...prevState];
+            // Se o item não estiver no carrinho, retorna o estado atual
+            if (itemIndex < 0) return prevState;
 
+            const item = cartItems[itemIndex];
+            const newCartItems = [...cartItems];
+
+            // Se a quantidade for 1, remove o item do carrinho
             if (item.quantity === 1) {
                 newCartItems.splice(itemIndex, 1);
+                const updatedCart = { ...prevState, cartItems: newCartItems };
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-                return newCartItems;
+                return updatedCart;
             }
 
+            // Decrementa a quantidade do item
             newCartItems[itemIndex] = {
                 ...item,
                 quantity: item.quantity - 1,
             };
+
+            const updatedCart = { ...prevState, cartItems: newCartItems };
             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-            return newCartItems;
+            return updatedCart;
         });
     }
+
 
     async function deleteCartItemById(array: CartItem[], productId: string) {
         setCartItems((_prevState) => {

@@ -1,14 +1,10 @@
-import { CarouselPromo } from "@/components/carousel-promo";
 import { CartPDV } from "@/components/cart-pdv";
 import { CategoriesListPDV } from "@/components/categories-list-pdv";
 import { CategoryItemPdv } from "@/components/category-item-pdv";
 import { InputSearch } from "@/components/input-search";
-import { ModalFormNewOrder } from "@/components/modal-form-new-order";
-import { ProductItemPdv } from "@/components/product-item-pdv";
 import { ProductsListPDV } from "@/components/products-list-pdv";
-import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
 import { getBanners, getCategories, getProducts } from "@/lib/firebase/firestore";
-import { PlusCircle } from "lucide-react";
 
 
 export default async function Page() {
@@ -27,6 +23,8 @@ export default async function Page() {
 
                 <ProductsListPDV initialproducts={products} />
             </div>
+
+            <Separator orientation="vertical"/>
 
             <CartPDV />
         </main>

@@ -668,7 +668,7 @@ export function getTablesSnapshot(cb: any, filters = {}) {
   let q = query(collection(firedb, "tables"));
   q = applyQueryFilters(q, filters);
 
-  const categories = onSnapshot(q, (querySnapshot) => {
+  const tables = onSnapshot(q, (querySnapshot) => {
     const results = querySnapshot.docs.map((doc) => {
       return {
         id: doc.id,
@@ -679,7 +679,7 @@ export function getTablesSnapshot(cb: any, filters = {}) {
     cb(results);
   });
 
-  return categories;
+  return tables;
 }
 
 export async function deleteTable(tableId: string) {

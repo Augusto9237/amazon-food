@@ -26,7 +26,7 @@ export function CategoriesListPDV({ categories }: CategoriesListProps) {
     }
 
     return (
-        <section className="flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
+        <section className="flex w-full overflow-x-auto gap-3 [&::-webkit-scrollbar]:hidden">
             {categories.map((category) => (
                 <button key={category.id} onClick={() => handleSelectCategory(category.id)}>
                     <CategoryItem category={category} />
