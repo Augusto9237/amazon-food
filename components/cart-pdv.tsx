@@ -25,7 +25,7 @@ export function CartPDV() {
                         <Separator />
                     </div>
                     <div className="flex flex-col flex-1 h-full gap-4 overflow-y-auto [&::-webkit-scrollbar]:hidden ">
-                        {cart.cartItems.map((item, i) => (
+                        {cart.cartItems?.map((item, i) => (
                             <div key={i} className="flex items-center justify-between">
                                 <span className="text-sm">{item.product.name}</span>
                                 <span className="text-sm">{item.quantity}</span>

@@ -32,31 +32,28 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     console.log(cart)
 
-    useEffect(() => {
-        const newOrder = JSON.parse(localStorage.getItem("NewOrderPDV") || '[]')
-        if (newOrder.length > 0) {
-            setCart({
-                tableId: newOrder.tableId,
-                customerName: newOrder.customerName,
-                cartItems: []
-            });
-        }
-    }, []);
 
     useEffect(() => {
-        const cartLocal = localStorage.getItem('cartItems');
-        setIsLoadingCart(false)
-        if (cartLocal) return () => {
-            const cart = JSON.parse(cartLocal);
-            setCartItems(cart)
+        const newOrder = localStorage.getItem("NewOrderPDV")
+        const itemsLocal = localStorage.getItem('cartItems');
+
+        if (newOrder) {
+            const orderLocal = JSON.parse(newOrder)
+            setCart(orderLocal)
+
+            if (itemsLocal) {
+                const cart = JSON.parse(itemsLocal)
+                setCart({ ...orderLocal, cartItems: cart });
+            }
         }
         setIsLoadingCart(false)
-    }, [isLoadingCart])
+
+    }, [isLoadingCart]);
 
 
     async function handleAddToCart(product: ProductType, quantity: number) {
-        setCartItems((prevState) => {
-            const itemIndex = prevState.findIndex(
+        setCart((prevState) => {
+            const itemIndex = prevState.cartItems.findIndex(
                 (carItem) => carItem.product.id === product.id
             );
 
@@ -72,13 +69,13 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
                         excludedIngredients: product.excludedIngredients
                     }
                 };
-                const newCartItems = [...prevState, newItem];
+                const newCartItems = [...prevState.cartItems, newItem];
+                const updatedCart = { ...prevState, cartItems: newCartItems };
                 localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-                setCart((prevState) => prevState ? { ...prevState, cartItems: newCartItems } : null!);
-                return newCartItems;
+                return updatedCart;
             }
 
-            const newCartItems = [...prevState];
+            const newCartItems = [...prevState.cartItems];
             const item = newCartItems[itemIndex];
 
             newCartItems[itemIndex] = {
@@ -90,9 +87,9 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
                 },
             };
 
+            const updatedCart = { ...prevState, cartItems: newCartItems };
             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-            setCart((prevState) => prevState ? { ...prevState, cartItems: newCartItems } : null!);
-            return newCartItems;
+            return updatedCart;
         });
     }
 
@@ -117,7 +114,6 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
                 quantity: item.quantity - 1,
             };
             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
-            setCart((prevState) => prevState ? { ...prevState, cartItems: newCartItems } : null!);
             return newCartItems;
         });
     }
@@ -140,6 +136,7 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
             handleDecrementCartItem,
             deleteCartItemById,
             isLoadingCart,
+            setIsLoadingCart
         }}>
             {children}
         </ContextPdv.Provider>

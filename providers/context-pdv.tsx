@@ -9,6 +9,7 @@ export interface ContextPdvProps {
     handleDecrementCartItem(product: ProductType): void;
     deleteCartItemById(array: CartItem[], productId: string): Promise<void>;
     isLoadingCart: boolean;
+    setIsLoadingCart: Dispatch<SetStateAction<boolean>>
 }
 
 export const ContextPdv = createContext<ContextPdvProps>(null!);

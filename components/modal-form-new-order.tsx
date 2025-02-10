@@ -16,10 +16,11 @@ import {
     FormMessage,
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { createTable, getTablesSnapshot, getUsersSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
+import { ContextPdv } from "@/providers/context-pdv";
 
 const formSchema = z.object({
     tableId: z.string().min(0, {
@@ -31,6 +32,7 @@ const formSchema = z.object({
 })
 
 export function ModalFormNewOrder() {
+    const { setIsLoadingCart } = useContext(ContextPdv)
     const [isOpen, setIsOpen] = useState(false);
     const [tables, setTables] = useState<DocumentData[]>([]);
 
@@ -58,8 +60,8 @@ export function ModalFormNewOrder() {
         try {
             localStorage.setItem('NewOrderPDV', JSON.stringify(values));
             form.reset();
+            setIsLoadingCart(true)
             setIsOpen(false)
-
             toast.success('Mesa criada com sucesso!');
         } catch (error) {
             console.error(error);
