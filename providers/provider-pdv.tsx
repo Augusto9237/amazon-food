@@ -30,17 +30,18 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
     const [cart, setCart] = useState<Cart>(null!);
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
+    console.log(cart)
 
     useEffect(() => {
         const newOrder = JSON.parse(localStorage.getItem("NewOrderPDV") || '[]')
-        if (newOrder) {
-          setCart({
-            tableId: newOrder.tableId,
-            customerName: newOrder.customerName,
-            cartItems: []
-          });
+        if (newOrder.length > 0) {
+            setCart({
+                tableId: newOrder.tableId,
+                customerName: newOrder.customerName,
+                cartItems: []
+            });
         }
-      }, []);
+    }, []);
 
     useEffect(() => {
         const cartLocal = localStorage.getItem('cartItems');

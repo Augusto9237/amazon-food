@@ -23,11 +23,6 @@ export default async function Page() {
                     <InputSearch />
                 </section>
 
-                {/* <section className="flex flex-1 h-fit  overflow-y-hidden">
-                    <CarouselPromo banners={banners} />
-                </section> */}
-
-
                 <CategoriesListPDV categories={categories} />
 
                 <ProductsListPDV initialproducts={products} />
