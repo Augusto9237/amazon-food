@@ -16,8 +16,8 @@ export default async function Page({
 }) {
     const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const category = await getCategory((await params).reference) as Category;
-    const products = await getProducts(getFirestore(firebaseServerApp), { category: (await params).reference });
-    
+    const products = await getProducts({ category: (await params).reference });
+
     return (
         <main className=" flex flex-col  gap-4 w-full overflow-x-hidden overflow-y-auto justify-center pt-20 p-5 max-sm:pt-20">
             <div className='flex gap-5 max-sm:gap-3 items-center'>

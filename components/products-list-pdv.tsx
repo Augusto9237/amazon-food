@@ -14,12 +14,11 @@ export function ProductsListPDV({ initialproducts }: ProductsListProps) {
     const [products, setProducts] = useState<DocumentData[]>(initialproducts);
     const searchParams = useSearchParams();
     const category = searchParams.get("category");
-    console.log(category);
 
     useEffect(() => {
         const unsubscribe = getProductsSnapshot((data: DocumentData[]) => {
             setProducts(data);
-        }, category ?? { categoryId: category });
+        }, category && category.length > 1 ? { category: category } : {});
 
         return () => {
             if (unsubscribe) {

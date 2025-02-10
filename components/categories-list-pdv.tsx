@@ -2,7 +2,7 @@
 import React from 'react';
 import { CategoryItem } from './category-item';
 import { DocumentData } from 'firebase/firestore';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
 interface CategoriesListProps {
     categories: DocumentData[];
@@ -10,15 +10,19 @@ interface CategoriesListProps {
 
 export function CategoriesListPDV({ categories }: CategoriesListProps) {
     const { replace } = useRouter();
+    const searchParams = useSearchParams();
+    const path = usePathname()
+    const category = searchParams.get("category");
 
     function handleSelectCategory(categoryId: string) {
         const params = new URLSearchParams();
 
-        if (categoryId) {
+        if (categoryId === category) {
+            replace(path)
+        } else if (categoryId && category !== categoryId) {
             params.set("category", categoryId);
+            replace(`?${params.toString()}`);
         }
-
-        replace(`?${params.toString()}`);
     }
 
     return (
