@@ -137,8 +137,14 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
             localStorage.setItem('cartItems', JSON.stringify(deleteItem));
             return prevState ? { ...prevState, cartItems: deleteItem } : null!;
         })
-
     }
+
+    function handleClearCart() {
+        setCart(null!);
+        localStorage.removeItem('cartItems');
+        localStorage.removeItem('NewOrderPDV');
+    }
+
 
     return (
         <ContextPdv.Provider value={{
@@ -146,6 +152,7 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
             handleAddToCart,
             handleDecrementCartItem,
             deleteCartItemById,
+            handleClearCart,
             isLoadingCart,
             setIsLoadingCart
         }}>

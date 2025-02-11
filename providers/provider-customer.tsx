@@ -42,7 +42,7 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
     useEffect(() => {
         if (table) {
             (async () => {
-                const user : DocumentData = await getUser(table.attendantId);
+                const user: DocumentData = await getUser(table.attendantId);
                 setTableData({ ...table, attendant: user.name });
             })();
         }
@@ -153,6 +153,7 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
 
     }
 
+  
     return (
         <ContextCostumer.Provider value={{
             tableData,
