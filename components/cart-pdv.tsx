@@ -61,6 +61,9 @@ export function CartPDV() {
                                 Cliente: <span className="font-normal">{cart.customerName}</span>
                             </div>
                             <div className="font-semibold text-sm text-secondary-foreground">
+                                E-mail: <span className="font-normal">{cart.customerEmail}</span>
+                            </div>
+                            <div className="font-semibold text-sm text-secondary-foreground">
                                 Mesa: <span className="font-normal">{table?.number}</span>
                             </div>
                             <div className="font-semibold text-sm text-secondary-foreground">

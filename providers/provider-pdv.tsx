@@ -23,6 +23,7 @@ export interface CartItem {
 export interface Cart {
     tableId: string;
     customerName: string;
+    customerEmail: string;
     cartItems: CartItem[];
 }
 

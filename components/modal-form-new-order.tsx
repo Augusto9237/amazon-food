@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { useContext, useEffect, useState } from "react";
-import { getTablesSnapshot} from "@/lib/firebase/firestore";
+import { getTablesSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 import { ContextPdv } from "@/providers/context-pdv";
@@ -27,8 +27,9 @@ const formSchema = z.object({
         message: "Selecione um atendente.",
     }),
     customerName: z.string().min(0, {
-        message: "Digite o nº da mesa.",
+        message: "Digite o nome do cliente.",
     }),
+    customerEmail: z.string().email(),
 })
 
 export function ModalFormNewOrder() {
@@ -53,6 +54,7 @@ export function ModalFormNewOrder() {
         defaultValues: {
             tableId: "",
             customerName: "",
+            customerEmail: "email.default@email.com",
         },
     })
 
@@ -124,7 +126,20 @@ export function ModalFormNewOrder() {
                                 <FormItem>
                                     <FormLabel>Nome do Cliente</FormLabel>
                                     <FormControl>
-                                        <Input placeholder="Digite o nº da mesa" {...field} />
+                                        <Input placeholder="Digite o nome do cliente" {...field} />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name='customerEmail'
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>E-mail do Cliente</FormLabel>
+                                    <FormControl>
+                                        <Input placeholder="Digite o e-mail do cliente" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
