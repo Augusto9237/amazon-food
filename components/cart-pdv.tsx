@@ -10,7 +10,6 @@ import { Button } from "./ui/button";
 import { ChevronLeftIcon, ChevronRightIcon, Trash2 } from "lucide-react";
 import { DocumentData } from "firebase-admin/firestore";
 import { getTable } from "@/lib/firebase/firestore";
-import { table } from "console";
 
 export function CartPDV() {
     const { cart, handleDecrementCartItem, handleAddToCart, deleteCartItemById } = useContext(ContextPdv)
@@ -45,7 +44,7 @@ export function CartPDV() {
                         <Separator />
                     </div>
                     <div className="flex flex-col flex-1 h-full gap-4 overflow-y-auto [&::-webkit-scrollbar]:hidden ">
-                        {cart.cartItems.map((item, i) => (
+                        {cart.cartItems?.map((item, i) => (
                             <Card
                                 key={i}
                                 className="relative w-full bg-background  flex  items-center  p-1 rounded-sm border-none"

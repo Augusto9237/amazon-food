@@ -28,7 +28,6 @@ export interface Cart {
 
 export const ProviderPdv = ({ children }: GlobalsProps) => {
     const [cart, setCart] = useState<Cart>(null!);
-    const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
 
     useEffect(() => {
@@ -133,11 +132,10 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
 
 
     async function deleteCartItemById(array: CartItem[], productId: string) {
-        setCartItems((_prevState) => {
+        setCart((prevState) => {
             const deleteItem = array.filter(item => item.product.id !== productId);
             localStorage.setItem('cartItems', JSON.stringify(deleteItem));
-            setCart((prevState) => prevState ? { ...prevState, cartItems: deleteItem } : null!);
-            return deleteItem
+            return prevState ? { ...prevState, cartItems: deleteItem } : null!;
         })
 
     }
@@ -145,7 +143,6 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
     return (
         <ContextPdv.Provider value={{
             cart,
-            setCartItems,
             handleAddToCart,
             handleDecrementCartItem,
             deleteCartItemById,
