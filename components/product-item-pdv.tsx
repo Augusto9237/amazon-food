@@ -10,17 +10,15 @@ import { applyDiscount } from "@/utils/apply-discount";
 import {
     Dialog,
     DialogContent,
-    DialogHeader,
     DialogTitle,
     DialogTrigger,
 } from "@/components/ui/dialog";
 import { useContext, useState } from "react";
-import { ButtonAddcart } from "./button-addcart";
 import { Ingredients } from "./ingredients";
 import { Button } from "./ui/button";
 import { ContextPdv } from "@/providers/context-pdv";
 import { ProductType } from "@/providers/provider-pdv";
-import { toast } from "@/hooks/use-toast";
+import { toast } from "react-hot-toast";
 
 interface ProductItemProps {
     product: DocumentData
@@ -37,29 +35,23 @@ export function ProductItemPdv({ product }: ProductItemProps) {
     const [isOpen, setIsOpen] = useState(false);
 
     async function addToCart() {
-        const convertedProduct: ProductType = {
-            id: product.id,
-            name: product?.name,
-            subtitle: product?.subtitle,
-            price: product?.price,
-            image: product?.image,
-            excludedIngredients: excludedIngredients.map((item) => item.name)
-        };
-
         try {
+            const convertedProduct: ProductType = {
+                id: product.id,
+                name: product?.name,
+                subtitle: product?.subtitle,
+                price: product?.price,
+                image: product?.image,
+                excludedIngredients: excludedIngredients.map((item) => item.name)
+            };
+
             handleAddToCart(convertedProduct, quantity);
-            toast({
-                title: "Produto adicionado ao carrinho",
-                description: `O produto ${product?.name} foi adicionado com sucesso`,
-                variant: "finished",
-            })
+            toast.success(`O produto ${product?.name} foi adicionado com sucesso`)
+            setQuantity(1);
+            setIsOpen(false);
         } catch (error) {
             console.log(error)
-            toast({
-                title: "Erro ao adicionar produto ao carrinho",
-                description: "Ocorreu um erro ao adicionar o produto ao carrinho",
-                variant: 'destructive',
-            })
+            toast.error("Erro ao adicionar produto ao carrinho")
         }
     }
 

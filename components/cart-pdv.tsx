@@ -50,12 +50,6 @@ export function CartPDV() {
         }
     }, [cart]);
 
-
-
-
-
-
-
     return (
         <div className="flex flex-col w-1/2 h-full px-5">
             {cart === null ? <ModalFormNewOrder />

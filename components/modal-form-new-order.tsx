@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/form"
 import { Input } from "@/components/ui/input"
 import { useContext, useEffect, useState } from "react";
-import { createTable, getTablesSnapshot, getUsersSnapshot } from "@/lib/firebase/firestore";
+import { getTablesSnapshot} from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 import { ContextPdv } from "@/providers/context-pdv";
@@ -62,7 +62,7 @@ export function ModalFormNewOrder() {
             form.reset();
             setIsLoadingCart(true)
             setIsOpen(false)
-            toast.success('Mesa criada com sucesso!');
+            toast.success('Pedido iniciado com sucesso!');
         } catch (error) {
             console.error(error);
             toast.error('Erro ao criar categoria, tenta novamente!');
