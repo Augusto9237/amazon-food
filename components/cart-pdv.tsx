@@ -9,10 +9,11 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { Button } from "./ui/button";
 import { ChevronLeftIcon, ChevronRightIcon, Trash2 } from "lucide-react";
 import { DocumentData } from "firebase-admin/firestore";
-import { getTable } from "@/lib/firebase/firestore";
+import { createOrder, getTable } from "@/lib/firebase/firestore";
+import toast from "react-hot-toast";
 
 export function CartPDV() {
-    const { cart, handleDecrementCartItem, handleAddToCart, deleteCartItemById, handleClearCart } = useContext(ContextPdv)
+    const { cart, setCart, handleDecrementCartItem, handleAddToCart, deleteCartItemById, handleClearCart } = useContext(ContextPdv)
     const [table, setTable] = useState<DocumentData | null>(null);
     const [total, setTotal] = useState(0);
     const [rate, setRate] = useState(0);
@@ -50,6 +51,34 @@ export function CartPDV() {
         }
     }, [cart]);
 
+
+    async function handleOrderSubmit() {
+        try {
+            const data: DocumentData = {
+                customerName: cart.customerName,
+                customerEmail: cart.customerEmail,
+                customerPhoto: '',
+                tableId: cart.tableId,
+                tableNumber: table?.number,
+                attendantId: '',
+                attendantName: 'PDV',
+                items: cart.cartItems,
+                rate: rate,
+                total: total,
+                status: 'onHold'
+            }
+            const order = await createOrder(data)
+            toast.success(`Pedido Nº ${order.numberOrder} enviado com sucesso`)
+            setCart(null!);
+            localStorage.removeItem('NewOrderPDV');
+            localStorage.removeItem('cartItems');
+            return order
+        } catch (error) {
+            console.log(error)
+            toast.error('Erro ao enviar pedido, tente novamente!')
+        }
+
+    }
     return (
         <div className="flex flex-col w-1/2 h-full px-5">
             {cart === null ? <ModalFormNewOrder />
@@ -140,7 +169,7 @@ export function CartPDV() {
                         </div>
                         <div className="w-full flex gap-5 items-center justify-center">
                             <Button
-                                // onClick={() => handleOrderSubmit()}
+                                onClick={() => handleOrderSubmit()}
                                 disabled={cart?.cartItems?.length > 0 ? false : true}
                                 variant={cart?.cartItems?.length > 0 ? "default" : "secondary"}
                                 className="my-4"

@@ -1,6 +1,6 @@
 "use client"
 
-import { ChartPie, ChevronRight, CookingPot, type LucideIcon } from "lucide-react"
+import { ChartPie, ChevronRight, CookingPot, WalletCards, type LucideIcon } from "lucide-react"
 
 import {
   Collapsible,
@@ -55,6 +55,18 @@ export function NavMain({
           </Link>
         </SidebarMenuItem>
       </SidebarMenu>
+
+      <SidebarMenu className="group/collapsible">
+        <SidebarMenuItem>
+          <Link href="/admin/pdv">
+            <SidebarMenuButton tooltip="PDV">
+              <WalletCards/>
+              <span className="font-semibold">PDV</span>
+            </SidebarMenuButton>
+          </Link>
+        </SidebarMenuItem>
+      </SidebarMenu>
+
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible

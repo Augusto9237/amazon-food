@@ -45,10 +45,16 @@ export function ProductItemPdv({ product }: ProductItemProps) {
                 excludedIngredients: excludedIngredients.map((item) => item.name)
             };
 
-            handleAddToCart(convertedProduct, quantity);
-            toast.success(`O produto ${product?.name} foi adicionado com sucesso`)
-            setQuantity(1);
-            setIsOpen(false);
+            const response = await handleAddToCart(convertedProduct, quantity);
+            if (response.status === 400) {
+                toast.error(response.message)
+                return
+            }
+            if (response.status === 200) {
+                toast.success(`O produto ${product?.name} foi adicionado com sucesso`)
+                setQuantity(1);
+                setIsOpen(false);
+            }
         } catch (error) {
             console.log(error)
             toast.error("Erro ao adicionar produto ao carrinho")

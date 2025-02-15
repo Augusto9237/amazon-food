@@ -50,9 +50,13 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
 
 
     async function handleAddToCart(product: ProductType, quantity: number) {
+        if (!cart) {
+            return { status: 400, message: 'Inicie um pedido antes de adicionar produtos ao carrinho' }
+        }
+
         setCart((prevState) => {
             // Garante que prevState.cartItems seja sempre um array
-            const cartItems = prevState.cartItems ?? [];
+            const cartItems = prevState?.cartItems ?? [];
 
             const itemIndex = cartItems.findIndex(
                 (cartItem) => cartItem.product.id === product.id
@@ -93,6 +97,7 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
             localStorage.setItem('cartItems', JSON.stringify(newCartItems));
             return updatedCart;
         });
+        return { status: 200, message: 'Produto adicionado ao carrinho com sucesso' }
     }
 
 
@@ -150,6 +155,7 @@ export const ProviderPdv = ({ children }: GlobalsProps) => {
     return (
         <ContextPdv.Provider value={{
             cart,
+            setCart,
             handleAddToCart,
             handleDecrementCartItem,
             deleteCartItemById,
