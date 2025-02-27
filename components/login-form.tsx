@@ -13,13 +13,13 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
-const [state, formAction, isPending] = useActionState(loginAction, null);
-
-useEffect(() => {
-  if (state?.success === false) {
-    toast.error(state?.error || "Algo deu errado");
-  }
-}, [state]);
+  const [state, formAction, isPending] = useActionState(loginAction, null);
+  console.log(isPending)
+  useEffect(() => {
+    if (state?.success === false) {
+      toast.error(state?.error || "Algo deu errado");
+    }
+  }, [state]);
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
@@ -55,7 +55,7 @@ useEffect(() => {
                 </div>
                 <Input id="password" name="password" type="password" required />
               </div>
-              <Button type="submit" className="w-full">
+              <Button type="submit" className="w-full" disabled={isPending} variant={isPending === true ? 'outline' : 'default'}>
                 Login
               </Button>
             </div>
