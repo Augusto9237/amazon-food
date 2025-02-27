@@ -696,7 +696,7 @@ export async function createUsers(user: DocumentData) {
   const data = await addDoc(collection(db, "users"), {
     name: user.name,
     email: user.email,
-    password: user.password,
+    password: hashSync(user.password),
     role: user.role,
   });
 
