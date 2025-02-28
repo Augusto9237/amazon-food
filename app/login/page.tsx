@@ -1,3 +1,4 @@
+import { auth } from "@/auth"
 import { LoginForm } from "@/components/login-form"
 
 export default function LoginPage() {

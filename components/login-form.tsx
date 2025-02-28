@@ -14,7 +14,6 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
-  console.log(isPending)
   useEffect(() => {
     if (state?.success === false) {
       toast.error(state?.error || "Algo deu errado");
