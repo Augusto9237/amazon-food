@@ -1,12 +1,8 @@
 "use client"
 
 import {
-  BadgeCheck,
-  Bell,
   ChevronsUpDown,
-  CreditCard,
   LogOut,
-  Sparkles,
 } from "lucide-react"
 
 import {
@@ -17,7 +13,6 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
@@ -29,6 +24,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar"
+import { logoutAction } from "@/actions/auth"
 
 export function NavUser({
   user,
@@ -40,6 +36,10 @@ export function NavUser({
   }
 }) {
   const { isMobile } = useSidebar()
+
+  async function handleLogout() {
+    await logoutAction()
+  }
 
   return (
     <SidebarMenu>
@@ -81,8 +81,10 @@ export function NavUser({
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
-              <LogOut />
-              Sair
+              <button onClick={handleLogout} className="flex items-center gap-2">
+                <LogOut />
+                Sair
+              </button>
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

@@ -3,62 +3,105 @@ import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import Form from "next/form"
 import { loginAction } from "@/actions/auth"
 import { useActionState, useEffect } from "react"
 import toast from "react-hot-toast"
+import { useRouter } from "next/navigation"
+import {
+  Form as FormComponent,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
+import { useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { z } from "zod"
+import { Spinner } from "./spinner"
+
+const formSchema = z.object({
+  email: z.string().min(2, {
+    message: "Digite um e-mail válido.",
+  }),
+  password: z.string().min(2, {
+    message: "Digite uma senha.",
+  })
+})
 
 export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"div">) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
+  const router = useRouter();
+  console.log(isPending)
+
   useEffect(() => {
     if (state?.success === false) {
       toast.error(state?.error || "Algo deu errado");
     }
+    else if (state?.success === true) {
+      toast.success("Login realizado com sucesso!");
+      router.push("/admin");
+    }
   }, [state]);
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+  })
 
   return (
     <div className={cn("flex flex-col gap-6", className)} {...props}>
       <Card className="overflow-hidden">
         <CardContent className="grid p-0 md:grid-cols-2">
-          <Form action={formAction} className="p-6 md:p-8">
-            <div className="flex flex-col gap-6">
-              <div className="flex flex-col items-center text-center">
-                <h1 className="text-2xl font-bold">Bem-vindo</h1>
-                <p className="text-balance text-muted-foreground text-sm">
-                  Acesso restrito - somente colaboradores
-                </p>
-              </div>
-              <div className="grid gap-2">
-                <Label htmlFor="email">E-mail</Label>
-                <Input
-                  id="email"
-                  type="email"
-                  name="email"
-                  placeholder="m@example.com"
-                  required
-                />
-              </div>
-              <div className="grid gap-2 mb-5">
-                <div className="flex items-center">
-                  <Label htmlFor="password">Senha</Label>
-                  <a
-                    href="#"
-                    className="ml-auto text-sm underline-offset-2 hover:underline"
-                  >
-                    Esqueceu sua senha?
-                  </a>
+          <FormComponent {...form}>
+            <Form action={formAction} className="p-6 md:p-8">
+              <div className="flex flex-col gap-6">
+                <div className="flex flex-col items-center text-center">
+                  <h1 className="text-2xl font-bold">Bem-vindo</h1>
+                  <p className="text-balance text-muted-foreground text-sm">
+                    Acesso restrito - somente colaboradores
+                  </p>
                 </div>
-                <Input id="password" name="password" type="password" required />
+                <FormField
+                  control={form.control}
+                  name='email'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>E-mail</FormLabel>
+                      <FormControl>
+                        <Input placeholder="email@example.com" {...field} required type="email" name="email" disabled={isPending} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name='password'
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Senha</FormLabel>
+                      <FormControl>
+                        <Input placeholder="Digite sua senha" {...field} required type='password' name="password" disabled={isPending} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <Button type="submit" className="w-full" disabled={isPending} variant={isPending === true ? 'outline' : 'default'}>
+                  {isPending === true ? <Spinner /> : 'Entrar'}
+                </Button>
               </div>
-              <Button type="submit" className="w-full" disabled={isPending} variant={isPending === true ? 'outline' : 'default'}>
-                Login
-              </Button>
-            </div>
-          </Form>
+            </Form>
+          </FormComponent>
           <div className="flex bg-muted justify-center items-center">
             <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
               Amazon
