@@ -1,4 +1,4 @@
-import type { NextAuthConfig } from "next-auth"
+import type { NextAuthConfig} from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
 import { cookies } from "next/headers"
 import Credentials from "next-auth/providers/credentials"
@@ -6,6 +6,12 @@ import { getUserByEmail } from "./lib/firebase/firestore"
 import { compareSync, hashSync } from "bcrypt-ts"
 
 // Notice this is only an object, not a full Auth.js instance
+declare module "next-auth" {
+    interface User {
+        role?: string;
+    }
+}
+
 export default {
     providers: [
         Credentials({
@@ -52,6 +58,21 @@ export default {
             },
         }),
     ],
+    callbacks: {
+        async jwt({ token, user }) {
+
+            if (user) {
+                token.id = user.id
+                token.role = user.role as string
+            }
+            return token
+        },
+        async session({ session, token }) {
+            session.user.id = token.id as string
+            session.user.role = token.role as string 
+            return session
+        },
+    },
     pages: {
         signIn: "/login",
     },

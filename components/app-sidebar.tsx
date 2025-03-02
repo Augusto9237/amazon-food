@@ -24,6 +24,7 @@ import {
 import { NavMain } from "./nav-main";
 import { NavUser } from "./nav-user";
 import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 // This is sample data.
 const data = {
@@ -106,6 +107,8 @@ const data = {
 };
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { data: session } = useSession()
+console.log(session?.user)
   return (
     <Sidebar collapsible="icon" {...props}>
       <SidebarHeader>
@@ -129,7 +132,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavMain items={data.navMain} />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        <NavUser user={{ name: session?.user?.name, email: session?.user?.email, avatar: session?.user?.image, role: session?.user?.role}} />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

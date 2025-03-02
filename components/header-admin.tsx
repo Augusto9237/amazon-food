@@ -10,7 +10,10 @@ import toast from "react-hot-toast";
 import { BellRing, CircleCheckBig, CookingPot } from "lucide-react";
 import { Badge } from "./ui/badge";
 
+import { useSession } from "next-auth/react"
+
 export default function HeaderAdmin() {
+  const { data } = useSession()
   const path = usePathname();
 
   useEffect(() => {
@@ -76,7 +79,7 @@ export default function HeaderAdmin() {
           }
         </h1>
       </div>
-      <div className="px-5">Olá! Augusto Sousa</div>
+      <div className="px-5">Olá! {data?.user?.name}</div>
     </header>
   );
 }

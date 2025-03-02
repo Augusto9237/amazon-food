@@ -3,6 +3,7 @@ import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import "../globals.css";
 import HeaderAdmin from "@/components/header-admin";
 import { Toaster } from "react-hot-toast";
+import { AuthProvider } from "@/providers/session-provider";
 
 
 export default async function RootLayout({
@@ -16,16 +17,16 @@ export default async function RootLayout({
       <body
         className={`antialiased`}
       >
-        <Toaster position="top-right" />
-        <SidebarProvider>
-          <AppSidebar />
-          <SidebarInset>
-            <HeaderAdmin />
-
-            {children}
-
-          </SidebarInset>
-        </SidebarProvider>
+        <AuthProvider>
+          <Toaster position="top-right" />
+          <SidebarProvider>
+            <AppSidebar />
+            <SidebarInset>
+              <HeaderAdmin />
+              {children}
+            </SidebarInset>
+          </SidebarProvider>
+        </AuthProvider>
       </body>
     </html >
   );
