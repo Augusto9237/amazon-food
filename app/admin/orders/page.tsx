@@ -10,7 +10,7 @@ import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function Page() {
-  const orders: DocumentData[] = await getOrders();
+  const orders: DocumentData[] = await getOrders({ limit: 12 });
   const tables: DocumentData[] = await getTables();
   const attendants: DocumentData[] = await getUsers({ role: "attendant" });
 

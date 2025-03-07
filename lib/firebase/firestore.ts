@@ -14,6 +14,8 @@ import {
   deleteDoc,
   updateDoc,
   Timestamp,
+  orderBy,
+  limit,
 } from "firebase/firestore";
 
 import { db as firedb } from "../firebase/config";
@@ -27,18 +29,22 @@ function applyQueryFilters(
     email,
     productId,
     statusOrder,
+    tableId,
     today,
     month,
     role,
+    attendantId,
   }: {
     category?: string;
     name?: string;
     email?: string;
     productId?: string;
     statusOrder?: string;
+    tableId?: string;
     today?: boolean;
     month?: number;
     role?: string;
+    attendantId?: string;
   }
 ) {
   if (category) {
@@ -55,6 +61,14 @@ function applyQueryFilters(
   }
   if (statusOrder) {
     q = query(q, where("status", "==", statusOrder));
+  }
+
+  if (tableId) {
+    q = query(q, where("tableId]", "==", tableId));
+  }
+
+  if (attendantId) {
+    q = query(q, where("attendantId", "==", attendantId));
   }
 
   if (today) {
@@ -414,11 +428,14 @@ export async function createOrder(order: DocumentData) {
   };
 }
 
-export async function getOrders(filters = {}) {
+export async function getOrders(filters = {}, limitOrders = 12) {
   const db = firedb;
   let q = query(collection(db, "orders"));
 
   q = applyQueryFilters(q, filters);
+
+  q = query(q, orderBy("createdAt", "desc"), limit(limitOrders));
+
   const results = await getDocs(q);
 
   return results.docs.map((doc) => {
@@ -432,14 +449,16 @@ export async function getOrders(filters = {}) {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function getOrdersSnapshot(cb: (data: { results: DocumentData[]; changes: { type: "added" | "modified" | "removed"; doc: DocumentData }[] }) => void, filters = {}) {
+export function getOrdersSnapshot(cb: (data: { results: DocumentData[]; changes: { type: "added" | "modified" | "removed"; doc: DocumentData }[] }) => void, filters = {}, limitOrders = 12) {
   if (typeof cb !== "function") {
     console.error("Error: The callback parameter is not a function");
     return;
   }
-
+  
   let q = query(collection(firedb, "orders"));
   q = applyQueryFilters(q, filters);
+
+  q = query(q, orderBy("createdAt", "desc"), limit(limitOrders));
 
   const orders = onSnapshot(q, (querySnapshot) => {
     const results = querySnapshot.docs.map((doc) => {

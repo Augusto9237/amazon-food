@@ -11,12 +11,14 @@ import { ChevronLeftIcon, ChevronRightIcon, Trash2 } from "lucide-react";
 import { DocumentData } from "firebase-admin/firestore";
 import { createOrder, getTable } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
+import { useSession } from "next-auth/react";
 
 export function CartPDV() {
     const { cart, setCart, handleDecrementCartItem, handleAddToCart, deleteCartItemById, handleClearCart } = useContext(ContextPdv)
     const [table, setTable] = useState<DocumentData | null>(null);
     const [total, setTotal] = useState(0);
     const [rate, setRate] = useState(0);
+    const { data: session } = useSession()
 
     useEffect(() => {
         const fetchTable = async () => {
@@ -60,8 +62,8 @@ export function CartPDV() {
                 customerPhoto: '',
                 tableId: cart.tableId,
                 tableNumber: table?.number,
-                attendantId: '',
-                attendantName: 'PDV',
+                attendantId: session?.user?.id,
+                attendantName: session?.user?.name,
                 items: cart.cartItems,
                 rate: rate,
                 total: total,

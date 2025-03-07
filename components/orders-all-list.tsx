@@ -24,7 +24,7 @@ import { formaterCurrency } from "@/utils/formater-currency";
 import { deleteOrder, getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { Separator } from "./ui/separator";
 import { Button } from "./ui/button";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import {
   Printer,
   SquareArrowOutUpRight,
@@ -122,18 +122,33 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
   const searchParams = useSearchParams();
   const filter = searchParams.get("filter");
   const value = searchParams.get('value');
+  const limit = searchParams.get('limit')
 
   useEffect(() => {
-    const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-      setOrders(data.results);
-    }, filter === 'table' && { tableId: value } || filter === 'status' && { statusOrder: value });
+    const queryFilters = getQueryFilters(filter, value);
+    const queryLimit = limit ? Number(limit) : 12;
 
-    return () => {
-      if (unsubscribe) {
-        unsubscribe();
-      }
-    };
-  }, [filter, value]);
+    const unsubscribe = getOrdersSnapshot(
+      (data: DocumentData) => setOrders(data.results),
+      queryFilters,
+      queryLimit
+    );
+
+    return () => unsubscribe && unsubscribe();
+  }, [filter, value, limit]);
+
+  function getQueryFilters(filter: string | null, value: string | null) {
+    switch (filter) {
+      case 'table':
+        return { tableNumber: value };
+      case 'status':
+        return { statusOrder: value };
+      case 'attendant':
+        return { attendantId: value };
+      default:
+        return {};
+    }
+  }
 
   async function handleDeleteOrder(order: DocumentData) {
     try {
