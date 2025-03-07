@@ -1,7 +1,7 @@
 "use client"
 
 import {
-  ChevronsUpDown,
+  ChevronRight,
   LogOut,
 } from "lucide-react"
 
@@ -70,7 +70,7 @@ export function NavUser({
             >
               <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user?.avatar ?? ""} alt={user?.name ?? ""} />
-                <AvatarFallback className="rounded-lg p-1 overflow-hidden">
+                <AvatarFallback className="rounded-lg p-1.5 overflow-hidden">
                   {user?.role === "admin" && <AdminIcon />}
                   {user?.role === "attendant" && <AttendantIcon />}
                 </AvatarFallback>
@@ -79,7 +79,7 @@ export function NavUser({
                 <span className="truncate font-semibold">{user?.name}</span>
                 <span className="truncate text-xs">{user?.role === "admin" ? "Administrador" : "Atendente"}</span>
               </div>
-              <ChevronsUpDown className="ml-auto size-4" />
+              <ChevronRight className="ml-auto size-4" />
             </SidebarMenuButton>
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -92,7 +92,7 @@ export function NavUser({
               <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
                 <Avatar className="h-8 w-8 rounded-lg">
                   <AvatarImage src={user?.avatar ?? ""} alt={user?.name ?? ""} />
-                  <AvatarFallback className="rounded-lg p-1 overflow-hidden">
+                  <AvatarFallback className="rounded-lg p-1.5 overflow-hidden">
                     {user?.role === "admin" && <AdminIcon />}
                     {user?.role === "attendant" && <AttendantIcon />}
                   </AvatarFallback>
