@@ -26,15 +26,18 @@ import { Separator } from "./ui/separator";
 import { Button } from "./ui/button";
 import { useSearchParams } from "next/navigation";
 import {
+  ListX,
   Printer,
   SquareArrowOutUpRight,
   Trash2Icon,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { ModalOrderEdit } from "./modal-form-order-edit";
+import { Spinner } from "./spinner";
 
 interface OrdersAllListProps {
   initialOrders: DocumentData[];
+  attendants: DocumentData[];
 }
 
 const ModalViewOrder = ({ order }: { order: DocumentData }) => {
@@ -117,8 +120,9 @@ const ModalViewOrder = ({ order }: { order: DocumentData }) => {
   );
 };
 
-export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
+export function OrdersAllList({ initialOrders, attendants }: OrdersAllListProps) {
   const [orders, setOrders] = useState(initialOrders);
+  const [loading, setLoading] = useState(false);
   const searchParams = useSearchParams();
   const filter = searchParams.get("filter");
   const value = searchParams.get('value');
@@ -128,13 +132,24 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
     const queryFilters = getQueryFilters(filter, value);
     const queryLimit = limit ? Number(limit) : 12;
 
+    // Define o estado de loading como true no início da consulta
+    setLoading(true);
+
     const unsubscribe = getOrdersSnapshot(
-      (data: DocumentData) => setOrders(data.results),
+      (data: DocumentData) => {
+        setOrders(data.results);
+        setLoading(false);
+      },
       queryFilters,
       queryLimit
     );
 
-    return () => unsubscribe && unsubscribe();
+    return () => {
+      if (unsubscribe) {
+        unsubscribe();
+      }
+      setLoading(false);
+    };
   }, [filter, value, limit]);
 
   function getQueryFilters(filter: string | null, value: string | null) {
@@ -164,6 +179,7 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
       <TableHeader>
         <TableRow>
           <TableHead className="font-semibold">Cliente</TableHead>
+          <TableHead className="font-semibold">Atendente</TableHead>
           <TableHead className="font-semibold">Data</TableHead>
           <TableHead className="font-semibold">Nº Pedido</TableHead>
           <TableHead className="font-semibold">Nº Mesa</TableHead>
@@ -175,57 +191,95 @@ export function OrdersAllList({ initialOrders }: OrdersAllListProps) {
           </TableHead>
         </TableRow>
       </TableHeader>
-      <TableBody>
-        {orders.map((order) => (
-          <TableRow key={order.id}>
-            <TableCell className="flex items-center gap-2">
-              <Avatar className="h-8 w-8">
-                <AvatarImage src={order.customerPhoto} />
-                <AvatarFallback>{order.customerName}</AvatarFallback>
-              </Avatar>
-              {order.customerName}
-            </TableCell>
-            <TableCell>
-              {order.createdAt !== undefined
-                ? format(order.createdAt, "dd/MM/yyyy")
-                : ""}
-            </TableCell>
-            <TableCell>{order.numberOrder}</TableCell>
-            <TableCell>{order.tableNumber}</TableCell>
-            <TableCell>{order.items.length} itens</TableCell>
-            <TableCell>{formaterCurrency(Number(order.total))}</TableCell>
-            <TableCell>
-              <Badge
-                variant={
-                  (order.status === "onHold" && "secondary") ||
-                  (order.status === "inPreparation" && "sent") ||
-                  (order.status === "ready" && "success") ||
-                  (order.status === "paid" && "finished") ||
-                  "default"
-                }
-              >
-                {(order.status === "onHold" && "Em espera") ||
-                  (order.status === "inPreparation" && "Em preparação") ||
-                  (order.status === "ready" && "Pronto") ||
-                  (order.status === "paid" && "Pago") ||
-                  (order.status === "finished" && "Finalizado")}
-              </Badge>
-            </TableCell>
-            <TableCell>
-              <div className="flex justify-end w-full items-center gap-4">
-                <ModalViewOrder key={order.id} order={order} />
-                <ModalOrderEdit initialOrder={order} />
-                <Button
-                  size="icon"
-                  variant="outline"
-                  onClick={() => handleDeleteOrder(order)}
-                >
-                  <Trash2Icon />
-                </Button>
+      <TableBody >
+        {loading && (
+          <TableRow>
+            <TableCell colSpan={9}>
+              <div className="flex gap-2 w-full items-center justify-center h-full min-h-[600px] text-secondary-foreground">
+                <Spinner />
               </div>
             </TableCell>
           </TableRow>
-        ))}
+        )}
+
+        {!loading && orders.length > 0 && (
+          <>
+            {
+              orders.map((order) => (
+                <TableRow key={order.id}>
+                  <TableCell className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
+                      <AvatarImage src={order.customerPhoto} />
+                      <AvatarFallback>{order.customerName}</AvatarFallback>
+                    </Avatar>
+                    {order.customerName}
+                  </TableCell>
+                  <TableCell>
+                    {
+                      attendants.find(
+                        (attendant: DocumentData) => attendant.id === order.attendantId
+                      )?.name
+                    }
+                  </TableCell>
+                  <TableCell className="w-28">
+                    {order.createdAt !== undefined
+                      ? format(order.createdAt, "dd/MM/yyyy")
+                      : ""}
+                  </TableCell>
+                  <TableCell className="w-28">
+                    {order.numberOrder}
+                  </TableCell>
+                  <TableCell>{order.tableNumber}</TableCell>
+                  <TableCell>{order.items.length} itens</TableCell>
+                  <TableCell>{formaterCurrency(Number(order.total))}</TableCell>
+                  <TableCell>
+                    <Badge
+                      variant={
+                        (order.status === "onHold" && "secondary") ||
+                        (order.status === "inPreparation" && "sent") ||
+                        (order.status === "ready" && "success") ||
+                        (order.status === "paid" && "finished") ||
+                        "default"
+                      }
+                    >
+                      {(order.status === "onHold" && "Em espera") ||
+                        (order.status === "inPreparation" && "Em preparação") ||
+                        (order.status === "ready" && "Pronto") ||
+                        (order.status === "paid" && "Pago") ||
+                        (order.status === "finished" && "Finalizado")}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex justify-end w-full items-center gap-4">
+                      <ModalViewOrder key={order.id} order={order} />
+                      <ModalOrderEdit initialOrder={order} />
+                      <Button
+                        size="icon"
+                        variant="outline"
+                        onClick={() => handleDeleteOrder(order)}
+                      >
+                        <Trash2Icon />
+                      </Button>
+                    </div>
+                  </TableCell>
+                </TableRow>
+              ))
+            }
+          </>
+        )}
+
+        {orders.length === 0 && (
+          <TableRow>
+            <TableCell colSpan={9}>
+              <div className="flex gap-2 w-full items-center justify-center h-full min-h-[600px] text-secondary-foreground">
+                <ListX size={32} />
+                <span className="font-semibold text-lg">
+                  Nenhum pedido encontrado.
+                </span>
+              </div>
+            </TableCell>
+          </TableRow>
+        )}
       </TableBody>
     </Table>
   );

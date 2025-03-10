@@ -27,7 +27,7 @@ export default async function Page() {
 
           <SelectFilterOrder tables={tables} attendants={attendants} />
         </div>
-        <OrdersAllList initialOrders={serializeOrders(orders)}  />
+        <OrdersAllList initialOrders={serializeOrders(orders)} attendants={attendants} />
       </Card>
     </main>
   );
