@@ -48,7 +48,7 @@ export default {
         }),
         GoogleProvider({
             clientId: process.env.GOOGLE_ID!,
-            clientSecret: process.env.GOOGLE_SECRET!,
+            clientSecret: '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',
         }),
     ],
     callbacks: {

@@ -90,7 +90,7 @@ export function Header({ initialUser }: HeaderProps) {
                                     Olá! faça o login.
                                 </span>
 
-                                <Button size="icon" onClick={async () => await signIn('google')}>
+                                <Button size="icon" onClick={async () => await signIn("google")}>
                                     <LogInIcon />
                                 </Button>
                             </div>
