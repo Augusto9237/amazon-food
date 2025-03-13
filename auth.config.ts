@@ -1,4 +1,4 @@
-import type { NextAuthConfig} from "next-auth"
+import type { NextAuthConfig } from "next-auth"
 import GoogleProvider from "next-auth/providers/google"
 import { cookies } from "next/headers"
 import Credentials from "next-auth/providers/credentials"
@@ -47,15 +47,8 @@ export default {
             }
         }),
         GoogleProvider({
-            clientId: process.env.NEXT_PUBLIC_FIREBASE_CLIENT_ID2,
-            clientSecret: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-            authorization: {
-                params: {
-                    prompt: "consent",
-                    access_type: "offline",
-                    response_type: "code",
-                },
-            },
+            clientId: process.env.GOOGLE_ID!,
+            clientSecret: process.env.GOOGLE_SECRET!,
         }),
     ],
     callbacks: {
@@ -69,7 +62,7 @@ export default {
         },
         async session({ session, token }) {
             session.user.id = token.id as string
-            session.user.role = token.role as string 
+            session.user.role = token.role as string
             return session
         },
     },

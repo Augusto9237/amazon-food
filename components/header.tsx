@@ -23,6 +23,7 @@ import { ContextCostumer } from "@/providers/context-customers";
 import { toast } from "@/hooks/use-toast";
 import { useUserSession } from "@/hooks/use-session";
 import { User } from "firebase/auth";
+import { signIn } from "next-auth/react";
 
 
 interface HeaderProps {
@@ -89,7 +90,7 @@ export function Header({ initialUser }: HeaderProps) {
                                     Olá! faça o login.
                                 </span>
 
-                                <Button size="icon" onClick={signInWithGoogle}>
+                                <Button size="icon" onClick={async () => await signIn('google')}>
                                     <LogInIcon />
                                 </Button>
                             </div>
