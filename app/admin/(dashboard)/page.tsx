@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getOrders } from "@/lib/firebase/firestore";
+import { getOrders, getTables } from "@/lib/firebase/firestore";
 import { getAllUsers } from "@/lib/firebase/users";
 import { DocumentData } from "firebase/firestore";
 import { ChevronRight, TrendingUp, Users } from "lucide-react";
@@ -18,6 +18,7 @@ import Link from "next/link";
 export default async function Page() {
   const orders: DocumentData[] = await getOrders();
   const customers: DocumentData[] = await getAllUsers();
+  const tables: DocumentData[] = await getTables()
 
   return (
     <main className="p-5 space-y-4 max-h-screen">
@@ -40,14 +41,14 @@ export default async function Page() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between max-h-[34px]">
-            <h1 className="font-semibold mt-2">Ativos</h1>
+            <h1 className="font-semibold mt-2">Mesas Ocupadas</h1>
             <TrendingUp size={16} />
           </CardHeader>
           <CardContent className=" max-h-[32px]">
-            <span className="text-xl font-bold">+12.234</span>
+            <span className="text-xl font-bold">{tables.filter(table => table.status === true).length}</span>
           </CardContent>
           <CardFooter>
-            <p className="text-xs">+201 desde a última hora</p>
+            <p className="text-xs">{tables.length} mesas totais</p>
           </CardFooter>
         </Card>
       </section>
