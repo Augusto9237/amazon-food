@@ -7,10 +7,6 @@ import {
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
-import {
-    signInWithGoogle,
-    signOut,
-} from "@/lib/firebase/auth";
 
 import { Button } from "./ui/button";
 import { CircleDollarSign, Heart, House, LogInIcon, LogOutIcon, MenuIcon, ScrollText, User2 } from "lucide-react";
@@ -21,18 +17,11 @@ import { Avatar } from "@radix-ui/react-avatar";
 import { AvatarFallback, AvatarImage } from "./ui/avatar";
 import { ContextCostumer } from "@/providers/context-customers";
 import { toast } from "@/hooks/use-toast";
-import { useUserSession } from "@/hooks/use-session";
-import { User } from "firebase/auth";
-import { signIn } from "next-auth/react";
+import { signIn, useSession, signOut } from "next-auth/react";
 
-
-interface HeaderProps {
-    initialUser: User | null
-}
-
-export function Header({ initialUser }: HeaderProps) {
+export function Header() {
     const { toastNotifications, tableData } = useContext(ContextCostumer);
-    const user = useUserSession(initialUser);
+    const { data: session } = useSession()
 
     useEffect(() => {
         if (toastNotifications.title !== '') {
@@ -67,24 +56,24 @@ export function Header({ initialUser }: HeaderProps) {
                             <SheetTitle className="text-secondary-foreground">Menu</SheetTitle>
                         </SheetHeader>
 
-                        {user && (
+                        {session && (
                             <div className="items-center flex gap-3 my-5">
                                 <Avatar>
                                     <AvatarFallback>
                                         <User2 size={48} />
                                     </AvatarFallback>
 
-                                    {user.photoURL && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={user.photoURL!} />}
+                                    {session.user?.image && <AvatarImage className="overflow-hidden rounded-full border border-primary h-12 w-12 min-w-12" src={session.user?.image} />}
                                 </Avatar>
 
                                 <span className="font-semibold text-secondary-foreground">
-                                    {user.displayName}
-                                    <p className="text-sm max-sm:text-xs font-normal text-foreground">{user.email}</p>
+                                    {session.user?.name}
+                                    <p className="text-sm max-sm:text-xs font-normal text-foreground">{session.user?.email}</p>
                                 </span>
                             </div>
                         )}
 
-                        {!user && (
+                        {!session && (
                             <div className="items-center flex justify-between my-5">
                                 <span>
                                     Olá! faça o login.
@@ -129,7 +118,7 @@ export function Header({ initialUser }: HeaderProps) {
                             <CircleDollarSign />
                             Pedir a Conta
                         </Button>
-                        <Button variant="secondary" className="absolute left-5 bottom-5 right-5" onClick={signOut}>
+                        <Button variant="secondary" className="absolute left-5 bottom-5 right-5" onClick={() => signOut()}>
                             <LogOutIcon />
                             Sair
                         </Button>

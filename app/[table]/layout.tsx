@@ -6,6 +6,7 @@ import { Footer } from "@/components/footer";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
 import { getTable } from "@/lib/firebase/firestore";
+import { AuthProvider } from "@/providers/session-provider";
 
 export const dynamic = "force-dynamic";
 
@@ -46,14 +47,16 @@ export default async function RootLayout({
         <body
           className={` antialiased`}
         >
-          <ProviderCostumer table={tableData}>
-            <Header initialUser={null} />
-            <Container>
-              {children}
-            </Container>
-            <Footer tableId={table} />
-            <Toaster />
-          </ProviderCostumer>
+          <AuthProvider>
+            <ProviderCostumer table={tableData}>
+              <Header />
+              <Container>
+                {children}
+              </Container>
+              <Footer tableId={table} />
+              <Toaster />
+            </ProviderCostumer>
+          </AuthProvider>
         </body>
       </html>
     );
