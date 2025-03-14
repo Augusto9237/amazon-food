@@ -4,12 +4,16 @@ import { OrderList } from "@/components/orders-list";
 import { getOrders } from "@/lib/firebase/firestore";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData} from "firebase/firestore";
-
-export default async function Page() {
+import { redirect } from 'next/navigation'
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ table: string }>
+}) {
+    const table = await params;
     const session = await auth();
     if (!session) {
-        // handle the case when session is null
-        return <div>Session not found</div>;
+        redirect(`/${table.table}`)
     }
     const orders: DocumentData[] = await getOrders({ email: session.user?.email });
 
