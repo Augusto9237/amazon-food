@@ -5,6 +5,7 @@ import { ContextCostumer } from "./context-customers";
 import { getOrdersSnapshot, getUser } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { useUserSession } from "@/hooks/use-session";
+import { useSession } from "next-auth/react";
 
 export interface ProductType {
     id: string;
@@ -37,7 +38,7 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
     const [cartItems, setCartItems] = useState<CartItem[]>([]);
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
-    const session = useUserSession(null);
+    const { data: session } = useSession()
 
     useEffect(() => {
         if (table) {
@@ -58,7 +59,7 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
                     variant: `${data.changes[0].doc.status === 'onHold' && "default" || data.changes[0].doc.status === 'inPreparation' && "sent" || data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'finished' || 'default'}`
                 })
             }
-        }, { email: 'augusto.souza8330@gmail.com' });
+        }, { email: session?.user?.email });
 
         return () => {
             if (unsubscribe) {
@@ -153,7 +154,7 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
 
     }
 
-  
+
     return (
         <ContextCostumer.Provider value={{
             tableData,
@@ -165,7 +166,6 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
             isLoadingCart,
             toastNotifications,
             setToastNotifications,
-            session,
         }}>
             {children}
         </ContextCostumer.Provider>

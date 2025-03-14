@@ -1,11 +1,17 @@
 
+import { auth } from "@/auth";
 import { OrderList } from "@/components/orders-list";
 import { getOrders } from "@/lib/firebase/firestore";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData} from "firebase/firestore";
 
 export default async function Page() {
-    const orders: DocumentData[] = await getOrders({ email: 'augusto.souza8330@gmail.com' });
+    const session = await auth();
+    if (!session) {
+        // handle the case when session is null
+        return <div>Session not found</div>;
+    }
+    const orders: DocumentData[] = await getOrders({ email: session.user?.email });
 
     return (
         <main className=" flex flex-col  gap-4 w-full h-full min-h-screen overflow-hidden pt-20 pb-24 px-5">

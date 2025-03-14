@@ -11,6 +11,7 @@ import { Separator } from "@/components/ui/separator";
 import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { DocumentData } from "firebase/firestore";
+import { useSession } from "next-auth/react";
 import { useEffect, useState } from "react";
 
 interface OrderListProps {
@@ -19,11 +20,12 @@ interface OrderListProps {
 
 export function OrderList({ initialOrders }: OrderListProps) {
     const [orders, setOrders] = useState(initialOrders)
+    const {data: session} = useSession()
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
             setOrders(data.results)
-        }, { email: 'augusto.souza8330@gmail.com' });
+        }, { email: session?.user?.email });
 
         return () => {
             if (unsubscribe) {
