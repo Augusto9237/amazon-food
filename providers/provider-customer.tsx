@@ -4,7 +4,6 @@ import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
 import { getOrdersSnapshot, getUser } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
-import { useUserSession } from "@/hooks/use-session";
 import { useSession } from "next-auth/react";
 
 export interface ProductType {
