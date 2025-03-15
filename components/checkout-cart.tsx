@@ -6,9 +6,11 @@ import { ContextCostumer } from "@/providers/context-customers";
 import { createOrder, updateTable } from "@/lib/firebase/firestore";
 import { toast } from "@/hooks/use-toast";
 import { DocumentData } from "firebase/firestore";
+import { useSession } from "next-auth/react";
 
 export function CheckoutCart() {
-    const { cartItems, setCartItems, tableData, session } = useContext(ContextCostumer);
+    const { cartItems, setCartItems, tableData } = useContext(ContextCostumer);
+    const { data: session } = useSession()
     const total = cartItems.reduce((acc, cartItem) => {
         return acc + cartItem.quantity * Number(cartItem.product.price);
     }, 0);
@@ -31,13 +33,11 @@ export function CheckoutCart() {
         if (session === null) return null
 
         try {
-            if (session.photoURL === undefined) {
-                return null
-            } else {
+            if (session.user) {
                 const data: DocumentData = {
-                    customerName: session.displayName,
-                    customerEmail: session.email,
-                    customerPhoto: session.photoURL,
+                    customerName: session.user.name,
+                    customerEmail: session.user.email,
+                    customerPhoto: session.user.image,
                     tableId: tableData.id,
                     tableNumber: tableData.number,
                     attendantId: tableData.attendantId,
@@ -58,7 +58,6 @@ export function CheckoutCart() {
                 localStorage.removeItem('cartItems');
                 return order
             }
-
         } catch (error) {
             console.log(error)
             toast({
@@ -71,7 +70,7 @@ export function CheckoutCart() {
     }
 
     return (
-        <section className="flex flex-col w-full">
+        <section className="flex flex-col w-full lg:pb-10">
             <div className="bg-background flex flex-col flex-1 p-4 pt-3 rounded-xl border border-inherit">
                 <div className="flex w-full justify-between text-sm text-textColor-50 border-b border-inherit py-2">
                     <span>Subtotal</span>
