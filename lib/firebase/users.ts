@@ -3,7 +3,9 @@ import { getApps } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
 import { app } from "./config";
 
-let firebaseAdminApp: any;
+import { App } from "firebase-admin/app";
+
+let firebaseAdminApp: App | null = null;
 
 function initializeAdminApp() {
     if (getApps().length) { // Verifique se já existe um app inicializado
@@ -38,7 +40,7 @@ export async function listAllUsers(nextPageToken?: string) {
 }
 
 export async function getAllUsers() {
-  let allUsers: any[] = [];
+  let allUsers: { uid: string; email?: string; displayName?: string; }[] = [];
   let nextPageToken: string | undefined;
 
   do {
