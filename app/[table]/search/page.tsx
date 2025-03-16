@@ -1,8 +1,10 @@
 import { ProductItem } from '@/components/product-item'
 import { getProducts } from '@/lib/firebase/firestore';
-
-export default async function Page({ searchParams }: { searchParams?: { search?: string } }) {
-    const params = (await searchParams)?.search
+interface SearchParams {
+    search?: string;
+}
+export default async function Page({ searchParams }: { searchParams?: SearchParams }) {
+    const params = searchParams?.search
     const products = await getProducts({ name: params });
 
     return (
