@@ -1,11 +1,13 @@
 import { ProductItem } from '@/components/product-item'
 import { getProducts } from '@/lib/firebase/firestore';
-interface SearchParams {
-    search?: string;
-}
-export default async function Page({ searchParams }: { searchParams?: SearchParams }) {
-    const params = searchParams?.search
-    const products = await getProducts({ name: params });
+
+export default async function Page({
+    params,
+}: {
+    params: Promise<{ name: string }>
+}) {
+    const name = (await params).name;
+    const products = await getProducts({ name: name });
 
     return (
         <main className=" flex flex-col  gap-4 w-full overflow-x-hidden overflow-y-auto justify-center pt-20 p-5 max-sm:pt-20">
