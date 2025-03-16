@@ -1,11 +1,10 @@
 import "server-only";
-import { getApps } from "firebase-admin/app";
+import { initializeApp, cert, getApps, ServiceAccount } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { app } from "./config";
+import serviceAccount from "../../beerapp-26109-firebase-adminsdk-xu35a-01c4893880.json";
 
-import { App } from "firebase-admin/app";
-
-let firebaseAdminApp: App | null = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let firebaseAdminApp: any;
 
 function initializeAdminApp() {
     if (getApps().length) { // Verifique se já existe um app inicializado
@@ -13,7 +12,9 @@ function initializeAdminApp() {
     }
 
     try {
-        firebaseAdminApp = app
+        firebaseAdminApp = initializeApp({
+            credential: cert(serviceAccount as ServiceAccount), // Use cert(serviceAccount)
+        });
         return firebaseAdminApp
     } catch (error) {
         console.error("Firebase Admin initialization error", error);
@@ -40,7 +41,8 @@ export async function listAllUsers(nextPageToken?: string) {
 }
 
 export async function getAllUsers() {
-  let allUsers: { uid: string; email?: string; displayName?: string; }[] = [];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let allUsers: any[] = [];
   let nextPageToken: string | undefined;
 
   do {
