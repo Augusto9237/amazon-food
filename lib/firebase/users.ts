@@ -1,7 +1,7 @@
 import "server-only";
-import { initializeApp, cert, getApps } from "firebase-admin/app";
+import { getApps } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import serviceAccount from "../../beerapp-26109-firebase-adminsdk-xu35a-01c4893880.json";
+import { app } from "./config";
 
 let firebaseAdminApp: any;
 
@@ -11,9 +11,7 @@ function initializeAdminApp() {
     }
 
     try {
-        firebaseAdminApp = initializeApp({
-            credential: cert(serviceAccount), // Use cert(serviceAccount)
-        });
+        firebaseAdminApp = app
         return firebaseAdminApp
     } catch (error) {
         console.error("Firebase Admin initialization error", error);

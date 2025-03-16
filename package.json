@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "build": "npm run build-service-worker && next build",
     "start": "next start",
     "lint": "next lint"
   },
