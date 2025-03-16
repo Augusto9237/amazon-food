@@ -1,8 +1,5 @@
 'use client'
-import { ContextCostumer } from "@/providers/context-customers";
 import { DocumentData } from "firebase/firestore";
-import Link from "next/link";
-import { useContext } from "react";
 
 interface CategoryItemProps {
     category: DocumentData;
