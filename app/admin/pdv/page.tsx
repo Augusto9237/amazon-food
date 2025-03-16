@@ -2,8 +2,10 @@ import { CartPDV } from "@/components/cart-pdv";
 import { CategoriesListPDV } from "@/components/categories-list-pdv";
 import { InputSearch } from "@/components/input-search";
 import { ProductsListPDV } from "@/components/products-list-pdv";
+import { Spinner } from "@/components/spinner";
 import { Separator } from "@/components/ui/separator";
 import { getCategories, getProducts } from "@/lib/firebase/firestore";
+import { Suspense } from "react";
 
 
 export default async function Page() {
@@ -11,20 +13,22 @@ export default async function Page() {
     const products = await getProducts();
 
     return (
-        <main className="p-5 h-full flex-1 flex gap-5 items-center justify-between">
-            <div className="space-y-5 w-full  h-full px-5">
-                <section className="">
-                    <InputSearch />
-                </section>
+        <Suspense fallback={<Spinner />}>
+            <main className="p-5 h-full flex-1 flex gap-5 items-center justify-between">
+                <div className="space-y-5 w-full  h-full px-5">
+                    <section className="">
+                        <InputSearch />
+                    </section>
 
-                <CategoriesListPDV categories={categories} />
+                    <CategoriesListPDV categories={categories} />
 
-                <ProductsListPDV initialproducts={products} />
-            </div>
+                    <ProductsListPDV initialproducts={products} />
+                </div>
 
-            <Separator orientation="vertical"/>
+                <Separator orientation="vertical" />
 
-            <CartPDV />
-        </main>
+                <CartPDV />
+            </main>
+        </Suspense>
     );
 };
