@@ -1,8 +1,5 @@
 import { ProductItem } from '@/components/product-item'
 import { getCategory, getProducts } from '@/lib/firebase/firestore';
-import { getAuthenticatedAppForUser } from '@/lib/firebase/serverApp';
-import { getFirestore } from 'firebase/firestore';
-
 
 interface Category {
     id: string;
@@ -14,7 +11,6 @@ export default async function Page({
 }: {
     params: Promise<{ reference: string }>
 }) {
-    const { firebaseServerApp } = await getAuthenticatedAppForUser();
     const category = await getCategory((await params).reference) as Category;
     const products = await getProducts({ category: (await params).reference });
 
