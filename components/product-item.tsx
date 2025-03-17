@@ -1,5 +1,4 @@
 'use client'
-import Link from "next/link";
 import { Card } from "./ui/card";
 import { Badge } from "./ui/badge";
 import { ArrowDown } from "lucide-react";
@@ -7,19 +6,16 @@ import { DocumentData } from "firebase/firestore";
 import { formaterCurrency } from "@/utils/formater-currency";
 import { applyDiscount } from "@/utils/apply-discount";
 import { Skeleton } from "./ui/skeleton";
-import { Suspense, useContext } from "react";
-import { ContextCostumer } from "@/providers/context-customers";
+import { Suspense} from "react";
 
 interface ProductItemProps {
     product: DocumentData
 }
 
 export function ProductItem({ product }: ProductItemProps) {
-    const { tableData } = useContext(ContextCostumer);
 
     return (
-        <Suspense fallback={<SkeletonProductItem />}>
-            <Link href={`/${tableData?.id}/product/${product.id}`}>
+        <Suspense fallback={<SkeletonProductItem />}> 
                 <div className="h-full min-h-[259px] max-h-[259px] w-full min-w-[165px]  max-w-[165px] space-y-2 p-[0.50px] overflow-hidden">
                     <Card className="overflow-hidden border-none relative">
                         {product.discountPercentage > 0 && (
@@ -59,7 +55,6 @@ export function ProductItem({ product }: ProductItemProps) {
                         </div>
                     </div>
                 </div>
-            </Link>
         </Suspense>
     )
 }

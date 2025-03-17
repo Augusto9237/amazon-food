@@ -62,7 +62,9 @@ export default async function Page({
         </div>
         <div className="flex w-full overflow-x-auto gap-4 pl-5 [&::-webkit-scrollbar]:hidden">
           {products.map((product) => (
-            <ProductItem key={product.id} product={product} />
+            <Link key={product.id} href={`/${table?.id}/product/${product.id}`}>
+              <ProductItem product={product} />
+            </Link>
           ))}
         </div>
       </section>
