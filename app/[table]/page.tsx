@@ -28,7 +28,9 @@ export default async function Page({
 
       <section className="md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
-          <CategoryItem key={category.id} category={category}/>
+          <Link href={`/${table?.id}/category/${category.id}`} key={category.id}>
+            <CategoryItem category={category} />
+          </Link>
         ))}
       </section>
 
@@ -39,7 +41,9 @@ export default async function Page({
 
       <section className="max-md:hidden flex w-full overflow-x-auto pl-5 gap-3 [&::-webkit-scrollbar]:hidden">
         {categories.map((category) => (
-          <CategoryItem key={category.id} category={category}/>
+          <Link href={`/${table?.id}/category/${category.id}`} key={category.id}>
+            <CategoryItem category={category} />
+          </Link>
         ))}
       </section>
 
