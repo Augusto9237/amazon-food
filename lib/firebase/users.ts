@@ -1,30 +1,9 @@
 import "server-only";
-import { initializeApp, cert, getApps, ServiceAccount } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import serviceAccount from "../../beerapp-26109-firebase-adminsdk-xu35a-01c4893880.json";
-
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-let firebaseAdminApp: any;
-
-function initializeAdminApp() {
-    if (getApps().length) { // Verifique se já existe um app inicializado
-        return getApps()[0]; // Retorna o app existente
-    }
-
-    try {
-        firebaseAdminApp = initializeApp({
-            credential: cert(serviceAccount as ServiceAccount), // Use cert(serviceAccount)
-        });
-        return firebaseAdminApp
-    } catch (error) {
-        console.error("Firebase Admin initialization error", error);
-        return null; // ou lançar o erro
-    }
-}
-
+import { app } from "./config";
 
 export async function listAllUsers(nextPageToken?: string) {
-  const adminApp = initializeAdminApp();
+  const adminApp = app
   if (!adminApp) return { users: [], nextPageToken: undefined };
 
   try {
