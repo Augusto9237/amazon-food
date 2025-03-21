@@ -11,6 +11,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             privateKey: process.env.AUTH_FIREBASE_PRIVATE_KEY!.replace(/\\n/g, '\n'),
         }),
     }),
+    secret: process.env.AUTH_SECRET,
     session: { strategy: "jwt" },
     ...authConfig,
 })
