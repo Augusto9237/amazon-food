@@ -4,13 +4,10 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { getBanners } from "@/lib/firebase/firestore";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
-import { getFirestore } from "@firebase/firestore";
 import { Search } from "lucide-react";
 
 export default async function page() {
-    const { firebaseServerApp } = await getAuthenticatedAppForUser();
-    const banners = await getBanners(getFirestore(firebaseServerApp));
+    const banners = await getBanners();
 
     return (
         <main className="p-5">

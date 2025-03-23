@@ -3,7 +3,6 @@ import { CategoryItem } from "@/components/category-item";
 import { InputSearch } from "@/components/input-search";
 import { ProductItem } from "@/components/product-item";
 import { getBanners, getCategories, getProducts, getTable } from "@/lib/firebase/firestore";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
 import { DocumentData, getFirestore } from "firebase/firestore";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
@@ -13,11 +12,10 @@ export default async function Page({
 }: {
   params: Promise<{ table: string }>
 }) {
-  const { firebaseServerApp } = await getAuthenticatedAppForUser();
   const table = (await getTable((await params).table)) as DocumentData;
-  const categories = await getCategories(getFirestore(firebaseServerApp));
-  const products = await getProducts(getFirestore(firebaseServerApp));
-  const banners = await getBanners(getFirestore(firebaseServerApp));
+  const categories = await getCategories(getFirestore());
+  const products = await getProducts(getFirestore());
+  const banners = await getBanners(getFirestore());
 
 
   return (

@@ -8,7 +8,6 @@ import {
   onSnapshot,
   doc,
   getDoc,
-  Firestore,
   addDoc,
   runTransaction,
   deleteDoc,
@@ -249,7 +248,8 @@ export function getProductsSnapshot(cb: any, filters = {}) {
   return products;
 }
 
-export async function getProductById(db = firedb, productId: string) {
+export async function getProductById(productId: string) {
+  const db = firedb;
   if (!productId) {
     console.log("Error: Invalid ID received: ", productId);
     return;
@@ -454,7 +454,7 @@ export function getOrdersSnapshot(cb: (data: { results: DocumentData[]; changes:
     console.error("Error: The callback parameter is not a function");
     return;
   }
-  
+
   let q = query(collection(firedb, "orders"));
   q = applyQueryFilters(q, filters);
 
@@ -547,7 +547,8 @@ export async function deleteOrder(orderId: string) {
   return data;
 }
 
-export async function getFavorites(db: Firestore, filters = {}) {
+export async function getFavorites( filters = {}) {
+  const db = firedb;
   let q = query(collection(db, "favorites"));
 
   q = applyQueryFilters(q, filters);

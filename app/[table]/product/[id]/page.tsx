@@ -3,8 +3,6 @@ import { ButtonBack } from "@/components/button-back";
 import ButtonFavorite from "@/components/button-favorite";
 import { ProductItem } from "@/components/product-item";
 import { getProductById, getProducts } from "@/lib/firebase/firestore";
-import { getAuthenticatedAppForUser } from "@/lib/firebase/serverApp";
-import { getFirestore } from "firebase/firestore";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -13,8 +11,7 @@ export default async function Page({
 }: {
     params: Promise<{ id: string }>
 }) {
-    const { firebaseServerApp } = await getAuthenticatedAppForUser();
-    const product = await getProductById(getFirestore(firebaseServerApp), (await params).id);
+    const product = await getProductById((await params).id);
     const products = await getProducts({ category: product?.category });
 
         return (
