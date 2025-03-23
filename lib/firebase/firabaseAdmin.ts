@@ -1,16 +1,13 @@
 // utils/firebaseAdmin.js
 import admin from 'firebase-admin';
 
-let firebaseAdminInitialized = false;
-
 const initializeFirebaseAdmin = () => {
-    if (!firebaseAdminInitialized) {
+    if (!admin.apps.length) { // Checa se já existe algum app inicializado
         try {
             if (process.env.GOOGLE_APPLICATION_CREDENTIALS) {
                 admin.initializeApp({
                     credential: admin.credential.cert(JSON.parse(process.env.GOOGLE_APPLICATION_CREDENTIALS)),
                 });
-                firebaseAdminInitialized = true;
                 console.log('Firebase Admin SDK inicializado com sucesso usando GOOGLE_APPLICATION_CREDENTIALS!');
             } else {
                 console.error("Variável de ambiente GOOGLE_APPLICATION_CREDENTIALS não configurada.");
