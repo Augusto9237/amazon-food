@@ -1,9 +1,9 @@
 import "server-only";
 import { getAuth } from "firebase-admin/auth";
-import { app } from "./config";
+import { getFirebaseAdmin } from "./firabaseAdmin";
 
 export async function listAllUsers(nextPageToken?: string) {
-  const adminApp = app
+  const adminApp = getFirebaseAdmin()?.app()
   if (!adminApp) return { users: [], nextPageToken: undefined };
 
   try {
