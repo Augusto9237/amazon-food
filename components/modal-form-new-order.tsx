@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
+import { clsx } from "clsx"
 
 import {
     Form,
@@ -21,6 +22,7 @@ import { getTablesSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 import { ContextPdv } from "@/providers/context-pdv";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const formSchema = z.object({
     tableId: z.string().min(0, {
@@ -36,6 +38,7 @@ export function ModalFormNewOrder() {
     const { setIsLoadingCart } = useContext(ContextPdv)
     const [isOpen, setIsOpen] = useState(false);
     const [tables, setTables] = useState<DocumentData[]>([]);
+    const isMobile = useIsMobile()
 
     useEffect(() => {
         const unsubscribe = getTablesSnapshot((data: DocumentData[]) => {
@@ -79,10 +82,11 @@ export function ModalFormNewOrder() {
 
     return (
         <Dialog open={isOpen} onOpenChange={() => setIsOpen(open => !open)}>
-            <DialogTrigger asChild>
-                <Button>
+            <DialogTrigger asChild className={clsx('', { 'absolute bottom-5 right-5': isMobile })}>
+                <Button className={clsx('', { 'rounded-full h-12': isMobile })}>
                     <Plus />
-                    Inciar Pedido
+                    {!isMobile && <span>Novo Pedido</span>}
+                    {/* Inciar Pedido */}
                 </Button>
             </DialogTrigger>
 
