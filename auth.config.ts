@@ -53,7 +53,6 @@ export default {
     ],
     callbacks: {
         async jwt({ token, user }) {
-
             if (user) {
                 token.id = user.id
                 token.role = user.role as string
@@ -65,6 +64,9 @@ export default {
             session.user.role = token.role as string
             return session
         },
+        authorized: async ({ auth }) => {
+            return !!auth
+          },
     },
     pages: {
         signIn: "/login",

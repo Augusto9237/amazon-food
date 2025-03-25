@@ -12,27 +12,30 @@ export default auth((req) => {
 
     if (!auth || !auth.role) {
         // Se não houver autenticação ou papel, redireciona para login
-        return NextResponse.redirect('/login');
+        return NextResponse.redirect(
+            new URL(
+         `${process.env.HOST_URL}/login`, req.url)
+        );
     }
 
-    // Utiliza switch para verificar o papel do usuário
-    switch (auth.role) {
-        case 'attendant':
-            return NextResponse.rewrite(
-                new URL(
-                    `${process.env.HOST_URL}/attendant${lastSegment}`, req.url)
-            );
-        case 'admin':
-            return NextResponse.rewrite(
-                new URL(
-                    `${process.env.HOST_URL}/admin${lastSegment}`, req.url)
-            );
-        default:
-            return NextResponse.rewrite(
-                new URL(
-                    `${process.env.HOST_URL}/login`, req.url)
-            );
-    }
+    // // Utiliza switch para verificar o papel do usuário
+    // switch (auth.role) {
+    //     case 'attendant':
+    //         return NextResponse.rewrite(
+    //             new URL(
+    //                 `${process.env.HOST_URL}/attendant${lastSegment}`, req.url)
+    //         );
+    //     case 'admin':
+    //         return NextResponse.rewrite(
+    //             new URL(
+    //                 `${process.env.HOST_URL}/admin${lastSegment}`, req.url)
+    //         );
+    //     default:
+    //         return NextResponse.rewrite(
+    //             new URL(
+    //                 `${process.env.HOST_URL}/login`, req.url)
+    //         );
+    // }
 });
 
 export const config = {
