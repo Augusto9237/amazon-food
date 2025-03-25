@@ -7,7 +7,6 @@ import Form from "next/form"
 import { loginAction } from "@/actions/auth"
 import { useActionState, useEffect } from "react"
 import toast from "react-hot-toast"
-import { useRouter } from "next/navigation"
 import {
   Form as FormComponent,
   FormControl,
@@ -35,8 +34,6 @@ export function LoginForm({
   ...props
 }: React.ComponentProps<"div">) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
-  const router = useRouter();
-  console.log(isPending)
 
   useEffect(() => {
     if (state?.success === false) {
@@ -44,7 +41,6 @@ export function LoginForm({
     }
     else if (state?.success === true) {
       toast.success("Login realizado com sucesso!");
-      router.push("/admin");
     }
   }, [state]);
 
