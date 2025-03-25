@@ -98,11 +98,13 @@ export function CartPDV() {
                 :
                 <>
                     <Sheet>
-                        <SheetTrigger asChild className={clsx('', { 'absolute bottom-5 right-5': isMobile })}>
-                            <Button className={clsx('', { 'rounded-full h-12': isMobile })}>
-                                <div className="absolute top-0 right-0 bg-background border-[1px] border-primary h-5 w-5 rounded-full text-sm text-primary">
-                                    {cart?.cartItems?.length}
-                                </div>
+                        <SheetTrigger asChild className={clsx('hidden', { 'absolute bottom-5 right-5': isMobile })}>
+                            <Button className={clsx({ 'rounded-full h-12 flex': isMobile, 'hidden': !isMobile })}>
+                                {cart?.cartItems?.length > 0 && (
+                                    <div className="absolute top-0 right-0 bg-background border-[1px] border-primary h-5 w-5 rounded-full text-sm text-primary">
+                                        {cart?.cartItems?.length}
+                                    </div>
+                                )}
                                 <ShoppingCart size={20} />
                             </Button>
                         </SheetTrigger>

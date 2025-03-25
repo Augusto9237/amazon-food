@@ -29,7 +29,7 @@ export function ProductItem({ product }: ProductItemProps) {
                         <img className="h-[165px] max-h-[165px] w-[165px] max-w-[165px] object-cover" src={product.image} alt={product.name} />
                     </Card>
 
-                    <div className="flex flex-col flex-1 p-2 w-full justify-between">
+                    <div className="flex flex-col flex-1 p-2 w-full justify-between items-start">
                         <p className="text-ellipsis whitespace-nowrap  overflow-hidden text-secondary-foreground">
                             {product.name}
                         </p>
