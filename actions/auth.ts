@@ -16,7 +16,7 @@ export async function loginAction(_prevState: any, formData: FormData) {
         return { success: true }
     } catch (error) {
         console.log(error)
-        return {success: false, error: 'Erro ao fazer login! Tente novamente'}
+        return { success: false, error: 'Erro ao fazer login! Tente novamente' }
     }
 }
 
