@@ -6,9 +6,6 @@ const { auth } = NextAuth(authConfig);
 
 export default auth((req) => {
     const auth = req.auth?.user;
-    const pathname = req.nextUrl.pathname; // Obtém '/admin/orders'
-    const lastSegment = pathname.substring(pathname.lastIndexOf('/'));
-    console.log('test', lastSegment);
 
     if (!auth || !auth.role) {
         // Se não houver autenticação ou papel, redireciona para login
