@@ -1,5 +1,6 @@
 import { Toaster } from "react-hot-toast";
 import "../globals.css";
+import { AuthProvider } from "@/providers/session-provider";
 
 export const metadata = {
   title: 'Amazon Food - Login',
@@ -15,8 +16,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Toaster position="top-center" />
-        {children}</body>
-    </html>
+        <AuthProvider>
+          <Toaster position="top-center" />
+          {children}
+        </AuthProvider>
+      </body>
+    </html >
   )
 }

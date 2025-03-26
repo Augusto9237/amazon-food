@@ -1,7 +1,9 @@
 'use server'
 
 import { signIn, signOut } from "@/auth"
+import { revalidatePath } from "next/cache"
 import { cookies } from "next/headers"
+
 export async function loginGoogle() {
     await signIn('google')
 }
@@ -13,6 +15,7 @@ export async function loginAction(_prevState: any, formData: FormData) {
 
     try {
         await signIn('credentials', { email: email, password: password, redirect: false });
+        revalidatePath('/login')
         return { success: true }
     } catch (error) {
         console.log(error)
@@ -23,5 +26,4 @@ export async function loginAction(_prevState: any, formData: FormData) {
 export async function logoutAction() {
     (await cookies()).delete('role_token')
     await signOut({ redirect: true, redirectTo: '/login' })
-
 }

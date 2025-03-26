@@ -19,7 +19,8 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Spinner } from "./spinner"
-import { redirect } from "next/navigation"
+import { redirect } from "next/navigation";
+import { Session } from "next-auth"
 
 const formSchema = z.object({
   email: z.string().min(2, {
@@ -30,23 +31,29 @@ const formSchema = z.object({
   })
 })
 
-export function LoginForm({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+export function LoginForm({ authsession }: { authsession: Session | null }) {
   const [state, formAction, isPending] = useActionState(loginAction, null);
 
+  console.log(authsession) 
+
   useEffect(() => {
-    if (state?.success === false) {
+    const handleError = () => {
       toast.error(state?.error || "Algo deu errado");
-    }
-    else if (state?.success === true) {
+    };
+
+    const handleSuccess = () => {
       toast.success("Login realizado com sucesso!");
-      if (isPending === false) {
+      if (authsession?.user?.role === 'admin') {
         redirect("/admin");
       }
+    };
+
+    if (state?.success === false) {
+      handleError();
+    } else if (state?.success === true) {
+      handleSuccess();
     }
-  }, [isPending, state]);
+  }, [state, authsession]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -57,7 +64,7 @@ export function LoginForm({
   })
 
   return (
-    <div className={cn("flex flex-col gap-6", className)} {...props}>
+    <div className={cn("flex flex-col gap-6")}>
       <Card className="overflow-hidden">
         <CardContent className="grid p-0 md:grid-cols-2">
           <FormComponent {...form}>
