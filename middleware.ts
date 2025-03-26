@@ -11,28 +11,10 @@ export default auth((req) => {
         // Se não houver autenticação ou papel, redireciona para login
         return NextResponse.redirect(
             new URL(
-         `${process.env.HOST_URL}/login`, req.url)
+                `/login`, req.url)
         );
     }
-
-    // // Utiliza switch para verificar o papel do usuário
-    // switch (auth.role) {
-    //     case 'attendant':
-    //         return NextResponse.rewrite(
-    //             new URL(
-    //                 `${process.env.HOST_URL}/attendant${lastSegment}`, req.url)
-    //         );
-    //     case 'admin':
-    //         return NextResponse.rewrite(
-    //             new URL(
-    //                 `${process.env.HOST_URL}/admin${lastSegment}`, req.url)
-    //         );
-    //     default:
-    //         return NextResponse.rewrite(
-    //             new URL(
-    //                 `${process.env.HOST_URL}/login`, req.url)
-    //         );
-    // }
+    return NextResponse.next();
 });
 
 export const config = {
