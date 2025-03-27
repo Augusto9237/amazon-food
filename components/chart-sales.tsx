@@ -172,6 +172,7 @@ export function ChartSales() {
               <CartesianGrid vertical={false} />
               <XAxis
                 dataKey="date"
+                className="max-sm:text-[8px]"
                 tickLine={false}
                 tickMargin={10}
                 axisLine={false}
@@ -185,8 +186,7 @@ export function ChartSales() {
                 <LabelList
                   position="top"
                   offset={12}
-                  className="fill-foreground"
-                  fontSize={12}
+                  className="fill-foreground max-sm:text-[8px]"
                   dataKey={"totalLabel"}
                 />
               </Bar>
