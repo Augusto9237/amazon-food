@@ -20,7 +20,6 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Spinner } from "./spinner"
 import { redirect } from "next/navigation";
-import { Session } from "next-auth"
 
 const formSchema = z.object({
   email: z.string().min(2, {
@@ -31,10 +30,8 @@ const formSchema = z.object({
   })
 })
 
-export function LoginForm({ authsession }: { authsession: Session | null }) {
+export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, null);
-
-  console.log(authsession) 
 
   useEffect(() => {
     const handleError = () => {
@@ -43,7 +40,7 @@ export function LoginForm({ authsession }: { authsession: Session | null }) {
 
     const handleSuccess = () => {
       toast.success("Login realizado com sucesso!");
-      if (authsession?.user?.role === 'admin') {
+      if (isPending === false) {
         redirect("/admin");
       }
     };
@@ -53,7 +50,7 @@ export function LoginForm({ authsession }: { authsession: Session | null }) {
     } else if (state?.success === true) {
       handleSuccess();
     }
-  }, [state, authsession]);
+  }, [state, isPending]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
