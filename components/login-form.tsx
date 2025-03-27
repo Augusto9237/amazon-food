@@ -43,7 +43,7 @@ export function LoginForm() {
       toast.success("Login realizado com sucesso!");
       setTimeout(() => {
         router.refresh()
-      }, 2000)
+      }, 1500)
 
     };
 

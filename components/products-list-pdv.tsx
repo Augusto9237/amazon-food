@@ -4,7 +4,6 @@ import React, { useContext, useEffect, useState } from 'react';
 import { getProductsSnapshot } from '@/lib/firebase/firestore';
 import { useSearchParams } from 'next/navigation';
 import { ProductItem } from './product-item';
-import { ContextPdv } from '@/providers/context-pdv';
 import { ProductType } from '@/providers/provider-pdv';
 import toast from 'react-hot-toast';
 
@@ -19,6 +18,7 @@ import { Button } from './ui/button';
 import { ChevronLeftIcon, ChevronRightIcon } from 'lucide-react';
 import { formaterCurrency } from '@/utils/formater-currency';
 import { applyDiscount } from '@/utils/apply-discount';
+import { ContextPdv } from '@/providers/context-pdv';
 
 interface ProductsListProps {
     initialproducts: DocumentData[];
@@ -167,12 +167,12 @@ export function ProductsListPDV({ initialproducts }: ProductsListProps) {
 
     return (
         <section className="w-full space-y-4">
-            <div className='flex justify-between w-full items-center'>
+            <div className='flex justify-between w-full max-sm:max-w-sm items-center'>
                 <h1 className='text-secondary-foreground font-semibold'>
                     Produtos
                 </h1>
             </div>
-            <div className="grid grid-cols-5 max-[720px]:grid-cols-3  max-[820px]:grid-cols-4 w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <div className="grid grid-cols-5 max-[520px]:grid-cols-2 max-[720px]:grid-cols-3  max-[1660px]:grid-cols-4 w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
                 {products.map((product) => (
                     <ModalItemPdv key={product.id} product={product} />
                 ))}

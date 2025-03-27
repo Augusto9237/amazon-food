@@ -29,7 +29,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
-import { createTable, getUsersSnapshot } from "@/lib/firebase/firestore";
+import { getUsersSnapshot, updateTable } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase/firestore";
 
@@ -75,14 +75,14 @@ export function ModalFormTableEdit({ table }: ModalTableProps) {
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      await createTable(values);
+      await updateTable(table.id, values)
       form.reset();
       setIsOpen(false);
 
-      toast.success("Mesa criada com sucesso!");
+      toast.success("Mesa atualizada com sucesso!");
     } catch (error) {
       console.error(error);
-      toast.error("Erro ao criar categoria, tenta novamente!");
+      toast.error("Erro ao editar mesa, tenta novamente!");
     }
   }
 
