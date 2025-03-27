@@ -26,12 +26,14 @@ export function CategoriesListPDV({ categories }: CategoriesListProps) {
     }
 
     return (
-        <section className="flex w-full overflow-x-auto gap-3 [&::-webkit-scrollbar]:hidden">
-            {categories.map((category) => (
-                <button key={category.id} onClick={() => handleSelectCategory(category.id)}>
-                    <CategoryItem category={category} />
-                </button>
-            ))}
+        <section className="overflow-hidden w-full max-w-screen">
+            <div className='flex items-center overflow-x-scroll pl-5 gap-3 [&::-webkit-scrollbar]:hidden whitespace-nowrap'>
+                {categories.map((category) => (
+                    <div key={category.id} onClick={() => handleSelectCategory(category.id)}>
+                        <CategoryItem category={category} />
+                    </div>
+                ))}
+            </div>
         </section>
     );
 };
