@@ -19,7 +19,7 @@ import { useForm } from "react-hook-form"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Spinner } from "./spinner"
-import { redirect } from "next/navigation";
+import { useRouter } from "next/navigation"
 
 const formSchema = z.object({
   email: z.string().min(2, {
@@ -32,6 +32,7 @@ const formSchema = z.object({
 
 export function LoginForm() {
   const [state, formAction, isPending] = useActionState(loginAction, null);
+  const router = useRouter()
 
   useEffect(() => {
     const handleError = () => {
@@ -40,9 +41,10 @@ export function LoginForm() {
 
     const handleSuccess = () => {
       toast.success("Login realizado com sucesso!");
-      if (isPending === false) {
-        redirect("/admin");
-      }
+      setTimeout(() => {
+        router.refresh()
+      }, 2000)
+
     };
 
     if (state?.success === false) {
@@ -50,7 +52,7 @@ export function LoginForm() {
     } else if (state?.success === true) {
       handleSuccess();
     }
-  }, [state, isPending]);
+  }, [state, isPending, router]);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
