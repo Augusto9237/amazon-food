@@ -1,5 +1,4 @@
 'use client'
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -63,14 +62,20 @@ export function LoginForm() {
   })
 
   return (
-    <div className={cn("flex flex-col gap-6")}>
+    <div className="flex flex-col gap-6">
       <Card className="overflow-hidden">
-        <CardContent className="grid p-0 md:grid-cols-2">
+        <CardContent className="grid md:grid-cols-2 p-5">
+          <h1 className='md:hidden text-2xl font-semibold text-secondary-foreground gap-2 mx-auto mb-5'>
+            Amazon
+            <span className='font-bold text-primary'>
+              Food
+            </span>
+          </h1>
           <FormComponent {...form}>
-            <Form action={formAction} className="p-6 md:p-8">
+            <Form action={formAction} className="md:p-8">
               <div className="flex flex-col gap-6">
                 <div className="flex flex-col items-center text-center">
-                  <h1 className="text-2xl font-bold">Bem-vindo</h1>
+                  <h1 className="text-lg font-bold">Bem-vindo</h1>
                   <p className="text-balance text-muted-foreground text-sm">
                     Acesso restrito - somente colaboradores
                   </p>
@@ -108,7 +113,7 @@ export function LoginForm() {
               </div>
             </Form>
           </FormComponent>
-          <div className="flex bg-muted justify-center items-center">
+          <div className="max-md:hidden flex bg-muted justify-center items-center">
             <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
               Amazon
               <span className='font-bold text-primary'>
