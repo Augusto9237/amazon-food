@@ -12,15 +12,13 @@ import { DocumentData } from "firebase-admin/firestore";
 import { createOrder, getTable } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { useSession } from "next-auth/react";
-import { useIsMobile } from "@/hooks/use-mobile";
-import { clsx } from "clsx"
-
 import {
     Sheet,
     SheetContent,
     SheetTitle,
     SheetTrigger,
 } from "@/components/ui/sheet"
+import { Spinner } from "./spinner";
 
 export function CartPDV() {
     const { cart, setCart, handleDecrementCartItem, handleAddToCart, deleteCartItemById, handleClearCart } = useContext(ContextPdv)
@@ -28,7 +26,12 @@ export function CartPDV() {
     const [total, setTotal] = useState(0);
     const [rate, setRate] = useState(0);
     const { data: session } = useSession()
-    const isMobile = useIsMobile()
+    const [windowReady, setWindowReady] = useState(false);
+
+    useEffect(() => {
+        // Mark that the client-side window is ready
+        setWindowReady(true);
+    }, []);
 
     useEffect(() => {
         const fetchTable = async () => {
@@ -38,7 +41,9 @@ export function CartPDV() {
             }
         };
         fetchTable();
-    }, [cart?.tableId, isMobile]);
+    }, [cart?.tableId]);
+
+
 
     useEffect(() => {
         if (cart) {
@@ -91,20 +96,30 @@ export function CartPDV() {
         }
 
     }
+
+    if (!windowReady) {
+        return (
+            <div className="flex flex-col h-full px-5 justify-center items-center max-[1180px]:hidden max-[1180px]:px-0  w-full max-w-md max-[1180px]:w-0">
+                <Spinner/>
+            </div>
+        
+        )
+    }
+
     return (
-        <div className="flex flex-col flex-1 h-full">
+        <div className="flex flex-col h-full px-5 max-[1180px]:px-0 max-w-md max-[1180px]:w-0 ">
             {cart === null ?
                 <ModalFormNewOrder />
                 :
                 <>
                     <Sheet>
-                        <SheetTrigger asChild className={clsx('hidden', { 'absolute bottom-5 right-5': isMobile })}>
-                            <Button className={clsx({ 'rounded-full h-12 flex': isMobile, 'hidden': !isMobile })}>
-                                {cart?.cartItems?.length > 0 && (
+                        <SheetTrigger asChild className="min-[1180px]:hidden absolute bottom-5 right-5">
+                            <Button className="rounded-full h-12 flex ">
+                                {cart?.cartItems?.length > 0 ? (
                                     <div className="absolute top-0 right-0 bg-background border-[1px] border-primary h-5 w-5 rounded-full text-sm text-primary">
                                         {cart?.cartItems?.length}
                                     </div>
-                                )}
+                                ) : null}
                                 <ShoppingCart size={20} />
                             </Button>
                         </SheetTrigger>

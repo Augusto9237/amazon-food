@@ -32,7 +32,7 @@ interface ExcludedIngredientsProps {
     values: { index: number, name: string }
 }
 
-const ModalItemPdv = ({ product }: ModalIdemPdvProps) => {
+export function ModalItemPdv({ product }: ModalIdemPdvProps) {
     const { handleAddToCart } = useContext(ContextPdv);
     const [quantity, setQuantity] = useState(1);
     const [excludedIngredients, setExcludedIngredients] = useState<ExcludedIngredientsProps['values'][]>([]);

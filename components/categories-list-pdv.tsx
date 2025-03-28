@@ -26,8 +26,8 @@ export function CategoriesListPDV({ categories }: CategoriesListProps) {
     }
 
     return (
-        <section className="overflow-hidden w-full max-w-screen">
-            <div className='flex items-center overflow-x-scroll pl-5 gap-3 [&::-webkit-scrollbar]:hidden whitespace-nowrap'>
+        <section className="overflow-hidden max-w-screen flex flex-1">
+            <div className='flex items-center overflow-x-scroll pl-5 gap-3 [&::-webkit-scrollbar]:hidden'>
                 {categories.map((category) => (
                     <div key={category.id} onClick={() => handleSelectCategory(category.id)}>
                         <CategoryItem category={category} />
