@@ -1,5 +1,5 @@
 'use client';
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { CategoryItem } from './category-item';
 import { DocumentData } from 'firebase/firestore';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
@@ -11,14 +11,37 @@ interface CategoriesListProps {
 export function CategoriesListPDV({ categories }: CategoriesListProps) {
     const { replace } = useRouter();
     const searchParams = useSearchParams();
-    const path = usePathname()
+    const path = usePathname();
     const category = searchParams.get("category");
+
+    // Estado para armazenar a largura da tela, inicialmente como 0
+    const [screenWidth, setScreenWidth] = useState<number>(0);
+
+    useEffect(() => {
+        // Apenas executa no lado do cliente
+        if (typeof window !== 'undefined') {
+            setScreenWidth(window.innerWidth);
+
+            // Função para atualizar a largura da tela
+            const handleResize = () => {
+                setScreenWidth(window.innerWidth);
+            };
+
+            // Adicionar o event listener para o redimensionamento da janela
+            window.addEventListener('resize', handleResize);
+
+            // Limpar o event listener quando o componente for desmontado
+            return () => {
+                window.removeEventListener('resize', handleResize);
+            };
+        }
+    }, []); // O array de dependências vazio faz isso ser executado apenas uma vez após o componente ser montado
 
     function handleSelectCategory(categoryId: string) {
         const params = new URLSearchParams();
 
         if (categoryId === category) {
-            replace(path)
+            replace(path);
         } else if (categoryId && category !== categoryId) {
             params.set("category", categoryId);
             replace(`?${params.toString()}`);
@@ -26,8 +49,11 @@ export function CategoriesListPDV({ categories }: CategoriesListProps) {
     }
 
     return (
-        <section className="overflow-hidden max-w-screen flex flex-1">
-            <div className='flex items-center overflow-x-scroll pl-5 gap-3 [&::-webkit-scrollbar]:hidden'>
+        <section className="overflow-hidden flex">
+            <div
+                className="flex items-center overflow-x-scroll px-5 gap-3 [&::-webkit-scrollbar]:hidden"
+                style={{ maxWidth: screenWidth }} // Limita a largura para a largura da tela
+            >
                 {categories.map((category) => (
                     <div key={category.id} onClick={() => handleSelectCategory(category.id)}>
                         <CategoryItem category={category} />

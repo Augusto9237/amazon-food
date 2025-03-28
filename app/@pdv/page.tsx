@@ -14,14 +14,16 @@ export default async function Pdv() {
 
     return (
         <Suspense fallback={<Spinner />}>
-            <main className="p-5 h-full flex gap-5 max-[1180px]:gap-0 items-center justify-between relative">
-                <div className="space-y-5 w-full h-full px-5 max-[820px]:px-0 overflow-x-hidden">
-
-                    <InputSearch />
+            <main className="py-5 md:pl-5 h-full flex gap-5 max-[1180px]:gap-0 items-center justify-between relative">
+                <div className="flex flex-col h-full w-full overflow-x-hidden gap-5">
+                    <div className="px-5">
+                        <InputSearch />
+                    </div>
 
                     <CategoriesListPDV categories={categories} />
-
-                    <ProductsListPDV initialproducts={products} />
+                    <div className="px-5">
+                        <ProductsListPDV initialproducts={products} />
+                    </div>
                 </div>
 
                 <Separator orientation="vertical" className="max-[1180px]:hidden" />

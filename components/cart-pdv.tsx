@@ -107,7 +107,7 @@ export function CartPDV() {
     }
 
     return (
-        <div className="flex flex-col h-full px-5 max-[1180px]:px-0 max-w-md max-[1180px]:w-0 ">
+        <div className="flex flex-col h-full w-full max-w-md max-[1180px]:w-0 px-5 max-[1180px]:px-0  ">
             {cart === null ?
                 <ModalFormNewOrder />
                 :
