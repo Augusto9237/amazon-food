@@ -12,7 +12,7 @@ interface ActiveLinkProps {
 
 
 export function ActiveLink({ children, href }: ActiveLinkProps) {
-    const { cartItems } = useContext(ContextCostumer);
+    const { cartItems, tableData } = useContext(ContextCostumer);
     const router = useRouter()
     const path = usePathname()
     const style = clsx('relative flex flex-col text-center items-center rounded-none border-b-2 border-transparent', path === href ? 'text-primary border-b-2 border-primary' : 'text-secondary-foreground')
@@ -24,7 +24,7 @@ export function ActiveLink({ children, href }: ActiveLinkProps) {
 
     return (
         <Button size="icon" variant="link" onClick={handleClick} className={style}>
-            {href === '/cart' && cartItems.length > 0 && (
+            {href === `/${tableData?.id}/cart` && cartItems.length > 0 && (
                 <span className="absolute top-0 right-0 bg-primary text-background px-1 rounded-full text-xs">
                     {cartItems.length}
                 </span>
