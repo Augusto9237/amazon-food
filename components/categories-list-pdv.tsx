@@ -1,6 +1,6 @@
 'use client';
 import React, { useState, useEffect } from 'react';
-import { CategoryItem } from './category-item';
+import { CategoryItem, CategoryItemSkeleton } from './category-item';
 import { DocumentData } from 'firebase/firestore';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 
@@ -46,6 +46,18 @@ export function CategoriesListPDV({ categories }: CategoriesListProps) {
             params.set("category", categoryId);
             replace(`?${params.toString()}`);
         }
+    }
+
+    if (screenWidth === 0) {
+        return (
+            <section className="overflow-hidden  w-full max-w-[100vw]">
+                <div className="overflow-x-hidden flex px-5 gap-3 ">
+                    {Array.from({ length: 14 }).map((_, index) => (
+                        <CategoryItemSkeleton key={index} />
+                    ))}
+                </div>
+            </section>
+        )
     }
 
     return (

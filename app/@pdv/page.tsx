@@ -21,6 +21,7 @@ export default async function Pdv() {
                     </div>
 
                     <CategoriesListPDV categories={categories} />
+                    
                     <div className="px-5">
                         <ProductsListPDV initialproducts={products} />
                     </div>

@@ -123,7 +123,7 @@ export function CartPDV() {
                                 <ShoppingCart size={20} />
                             </Button>
                         </SheetTrigger>
-                        <SheetContent className="min-[821px]:hidden">
+                        <SheetContent className="min-[821px]:hidden w-full max-w-[400px]">
                             <SheetTitle />
 
                             <div className="flex flex-col flex-1 h-full">

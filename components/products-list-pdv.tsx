@@ -172,7 +172,7 @@ export function ProductsListPDV({ initialproducts }: ProductsListProps) {
                     Produtos
                 </h1>
             </div>
-            <div className="grid grid-cols-5 max-[520px]:grid-cols-2 max-[520px]:space-x-4  max-[720px]:grid-cols-3  max-[1660px]:grid-cols-4 w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
+            <div className="grid grid-cols-5 max-[520px]:grid-cols-2 gap-4  max-[720px]:grid-cols-3  max-[1660px]:grid-cols-4 w-full overflow-x-auto [&::-webkit-scrollbar]:hidden">
                 {products.map((product) => (
                     <ModalItemPdv key={product.id} product={product} />
                 ))}
