@@ -20,9 +20,9 @@ export function CategoryItem({ category }: CategoryItemProps) {
 
 export function CategoryItemSkeleton() {
     return (
-        <div className="flex flex-col gap-1 items-center justify-center">
-            <Skeleton className="w-16 h-16 rounded-full" />
-            <Skeleton className="w-16 h-3" />
+        <div className="flex flex-col gap-2 items-center justify-center">
+            <Skeleton className="w-16 h-16 rounded-full p-1.5" />
+            <Skeleton className="w-16 h-4" />
         </div>
     )
 }
