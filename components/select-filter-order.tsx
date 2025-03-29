@@ -78,7 +78,7 @@ export function SelectFilterOrder({
           onValueChange={(value) => handleSelectFilter(value)}
           defaultValue={filter ? filter : ""}
         >
-          <SelectTrigger className="w-[120px]">
+          <SelectTrigger className="w-[120px] max-sm:w-[100px]">
             <SelectValue placeholder="Filtrar por" />
           </SelectTrigger>
           <SelectContent>
