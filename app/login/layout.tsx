@@ -17,10 +17,15 @@ export default async function RootLayout({
 
   const authsession = await auth();
 
-  if (authsession?.user) {
+  if (!authsession?.user) {
+    redirect('/login');
+  }
+
+  if (authsession?.user?.role) {
     if (authsession.user.role === 'admin') {
       redirect('/admin');
-    } else {
+    }
+    if (authsession.user.role === 'attendant') {
       redirect('/attendant');
     }
   }
