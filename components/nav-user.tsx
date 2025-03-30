@@ -104,11 +104,11 @@ export function NavUser({
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <button onClick={handleLogout} className="flex items-center gap-2">
-                <LogOut />
-                Sair
-              </button>
+            <DropdownMenuItem onClick={handleLogout}>
+
+              <LogOut />
+              Sair
+
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

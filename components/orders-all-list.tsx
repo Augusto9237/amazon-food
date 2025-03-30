@@ -242,11 +242,13 @@ export function OrdersAllList({ initialOrders, attendants }: OrdersAllListProps)
                         "default"
                       }
                     >
-                      {(order.status === "onHold" && "Em espera") ||
-                        (order.status === "inPreparation" && "Em preparação") ||
-                        (order.status === "ready" && "Pronto") ||
-                        (order.status === "paid" && "Pago") ||
-                        (order.status === "finished" && "Finalizado")}
+                      <p className="text-ellipsis whitespace-nowrap">
+                        {(order.status === "onHold" && "Em espera") ||
+                          (order.status === "inPreparation" && "Em preparação") ||
+                          (order.status === "ready" && "Pronto") ||
+                          (order.status === "paid" && "Pago") ||
+                          (order.status === "finished" && "Finalizado")}
+                      </p>
                     </Badge>
                   </TableCell>
                   <TableCell>

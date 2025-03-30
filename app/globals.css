@@ -89,3 +89,16 @@ body {
     @apply bg-background text-secondary-foreground;
   }
 }
+
+
+
+
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

@@ -77,7 +77,12 @@ export function ModalFormAttendants() {
       <DialogTrigger asChild>
         <Button>
           <Plus />
-          Adicionar Atendente
+          <div>
+            <span className="hidden md:inline-block">
+              Adicionar
+            </span>
+            Atendente
+          </div>
         </Button>
       </DialogTrigger>
 

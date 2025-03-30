@@ -78,7 +78,12 @@ export function ModalFormTable() {
             <DialogTrigger asChild>
                 <Button>
                     <Plus />
-                    Adicionar Mesa
+                    <div>
+                        <span className="hidden md:inline-block">
+                            Adicionar
+                        </span>
+                        Mesa
+                    </div>
                 </Button>
             </DialogTrigger>
 
