@@ -20,6 +20,7 @@ import {
 import Link from "next/link"
 import { useSession } from "next-auth/react"
 import { NavUser } from "./nav-user"
+import { usePathname, useRouter } from "next/navigation"
 
 
 // This is sample data
@@ -129,7 +130,8 @@ const data = {
 
 export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) {
     const { data: session } = useSession()
-    const [activeItem, setActiveItem] = React.useState(data.navMain[0])
+    const router = useRouter()
+    const path = usePathname()
     const { setOpen } = useSidebar()
 
     return (
@@ -170,10 +172,10 @@ export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) 
                                                 hidden: false,
                                             }}
                                             onClick={() => {
-
-                                                setOpen(true)
+                                                router.push(item.url)
+                                                setOpen(false)
                                             }}
-                                            isActive={activeItem?.title === item.title}
+                                            isActive={path === item.url}
                                             className="px-2.5 md:px-2"
                                         >
                                             <item.icon />
