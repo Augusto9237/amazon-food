@@ -70,6 +70,10 @@ export function CartPDV() {
 
 
     async function handleOrderSubmit() {
+        if (!session?.user?.role) {
+            toast.error('Faça o login para continuar!')
+            return
+        }
         try {
             const data: DocumentData = {
                 customerName: cart.customerName,
@@ -100,9 +104,9 @@ export function CartPDV() {
     if (!windowReady) {
         return (
             <div className="flex flex-col h-full px-5 justify-center items-center max-[1180px]:hidden max-[1180px]:px-0  w-full max-w-md max-[1180px]:w-0">
-                <Spinner/>
+                <Spinner />
             </div>
-        
+
         )
     }
 

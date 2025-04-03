@@ -8,6 +8,7 @@ import {
 import "../globals.css";
 import { AuthProvider } from "@/providers/session-provider";
 import { AppSidebar2 } from "@/components/app-sidebar-2";
+import { Toaster } from "react-hot-toast";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +26,7 @@ export default async function RootLayout({
         <html lang="pt-br">
             <body>
                 <AuthProvider>
+                    <Toaster position="top-right" />
                     <SidebarProvider
                         style={
                             {
