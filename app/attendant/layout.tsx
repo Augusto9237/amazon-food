@@ -9,6 +9,8 @@ import "../globals.css";
 import { AuthProvider } from "@/providers/session-provider";
 import { AppSidebar2 } from "@/components/app-sidebar-2";
 import { Toaster } from "react-hot-toast";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +24,9 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
+    const authsession = await auth();
+    if (authsession?.user?.role !== 'attendant') return redirect('/login')
+
     return (
         <html lang="pt-br">
             <body>

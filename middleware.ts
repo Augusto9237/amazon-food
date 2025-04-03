@@ -18,5 +18,5 @@ export default auth((req) => {
 });
 
 export const config = {
-    matcher: ['/admin/:path*'], // Inclui paths para ambos papéis
+    matcher: ['/admin/:path*', '/attendant/:path*'], // Inclui paths para ambos papéis
 };
