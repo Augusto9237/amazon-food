@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { DollarSign, Inbox, Settings } from "lucide-react"
+import { DollarSign, Inbox } from "lucide-react"
 
 
 import {
@@ -21,6 +21,7 @@ import Link from "next/link"
 import { useSession } from "next-auth/react"
 import { NavUser } from "./nav-user"
 import { usePathname, useRouter } from "next/navigation"
+import Image from "next/image"
 
 
 // This is sample data
@@ -140,22 +141,26 @@ export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) 
             className="overflow-hidden [&>[data-sidebar=sidebar]]:flex-row"
             {...props}
         >
-            {/* This is the first sidebar */}
-            {/* We disable collapsible and adjust width to icon. */}
-            {/* This will make the sidebar appear as icons. */}
             <Sidebar
                 collapsible="none"
-                className="!w-[calc(var(--sidebar-width-icon)_+_1px)] border-r pt-2"
+                className="!w-[calc(var(--sidebar-width-icon)_+_1px)] pt-2"
             >
-                <SidebarHeader>
+                <SidebarHeader className="">
                     <SidebarMenu>
-                        <SidebarMenuItem>
+                        <SidebarMenuItem className="p-0">
                             <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
                                 <Link href="/attendant">
-                                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                                        <Settings className="size-4" />
+                                    <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-primary text-sidebar-primary-foreground">
+                                        <Image src="/logo icon.png" alt="Logo" width={0} height={0} sizes="100vw" className="w-7 h-7" />
                                     </div>
+                                    <span>
+                                        <h1 className="text-xl font-semibold text-secondary-foreground leading-relaxed">
+                                            Amazon
+                                            <span className="font-bold text-primary">Food</span>
+                                        </h1>
+                                    </span>
                                 </Link>
+                                
                             </SidebarMenuButton>
                         </SidebarMenuItem>
                     </SidebarMenu>
@@ -194,11 +199,9 @@ export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) 
 
             </Sidebar>
 
-            {/* This is the second sidebar */}
-            {/* We disable collapsible and let it fill remaining space */}
             <Sidebar collapsible="none" className="hidden flex-1 md:flex">
-                <SidebarHeader className="gap-3.5 border-b p-4">
-                    <h1 className="text-xl font-semibold text-secondary-foreground gap-2">
+                <SidebarHeader className="py-4">
+                    <h1 className="text-xl font-semibold text-secondary-foreground leading-relaxed">
                         Amazon
                         <span className="font-bold text-primary">Food</span>
                     </h1>
@@ -207,7 +210,7 @@ export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) 
                     <SidebarGroup>
                         <SidebarGroupContent className="flex flex-col gap-4">
                             {data.navMain.map((item, i) => (
-                                <Link key={i} href={item.url} className="font-semibold p-[1px]">{item.title}</Link>
+                                <Link key={i} href={item.url} className="font-semibold -mt-[1px]">{item.title}</Link>
                             ))}
                         </SidebarGroupContent>
                     </SidebarGroup>

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Separator } from "@/components/ui/separator"
 import {
     SidebarInset,
     SidebarProvider,
@@ -41,9 +40,8 @@ export default async function RootLayout({
                     >
                         <AppSidebar2 />
                         <SidebarInset>
-                            <header className="sticky top-0 flex shrink-0 items-center gap-2 border-b bg-background p-4">
-                                <SidebarTrigger className="-ml-1" />
-                                <Separator orientation="vertical" className="mr-2 h-4" />
+                            <header className="sticky top-0 flex shrink-0 items-center gap-2  bg-background p-4">
+                                <SidebarTrigger  />
                                 <h1>Home</h1>
                             </header>
                             {children}
