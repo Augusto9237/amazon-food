@@ -160,7 +160,7 @@ export function AppSidebar2({ ...props }: React.ComponentProps<typeof Sidebar>) 
                                         </h1>
                                     </span>
                                 </Link>
-                                
+
                             </SidebarMenuButton>
                         </SidebarMenuItem>
                     </SidebarMenu>

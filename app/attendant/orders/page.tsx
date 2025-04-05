@@ -1,18 +1,19 @@
-import { OrdersAllList } from "@/components/orders-all-list";
+import { auth } from "@/auth";
+import { OrdersAllListAttendant } from "@/components/orders-all-list-attendant";
 import { Spinner } from "@/components/spinner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-import { getOrders, getUsers } from "@/lib/firebase/firestore";
+import { getOrders} from "@/lib/firebase/firestore";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
 import { Suspense } from "react";
 
 export default async function Page() {
-  const orders: DocumentData[] = await getOrders({ limit: 12 });
-  const attendants: DocumentData[] = await getUsers({ role: "attendant" });
+  const session = await auth();
+  const orders: DocumentData[] = await getOrders({ attendantId: session?.user?.email, limit: 12 });
 
   return (
     <Suspense fallback={
@@ -30,7 +31,7 @@ export default async function Page() {
 
             {/* <SelectFilterOrder tables={tables} attendants={attendants} /> */}
           </div>
-          <OrdersAllList initialOrders={serializeOrders(orders)} attendants={attendants} />
+          <OrdersAllListAttendant initialOrders={serializeOrders(orders)}/>
         </Card>
       </main>
     </Suspense>

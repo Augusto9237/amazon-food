@@ -63,7 +63,7 @@ function applyQueryFilters(
   }
 
   if (tableId) {
-    q = query(q, where("tableId]", "==", tableId));
+    q = query(q, where("tableId", "==", tableId));
   }
 
   if (attendantId) {
