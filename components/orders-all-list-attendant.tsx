@@ -145,7 +145,7 @@ export function OrdersAllListAttendant({ initialOrders }: OrdersAllListProps) {
       );
     }
     setLoading(false);
-  }, []);
+  }, [session]);
 
   // function getQueryFilters(filter: string | null, value: string | null) {
   //   switch (filter) {
