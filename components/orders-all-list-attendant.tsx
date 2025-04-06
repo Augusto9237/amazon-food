@@ -128,8 +128,6 @@ export function OrdersAllListAttendant({ initialOrders }: OrdersAllListProps) {
   // const value = searchParams.get('value');
   // const limit = searchParams.get('limit');
 
-  console.log('id user', session?.user?.id)
-
   useEffect(() => {
     setLoading(true);
 

@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { DollarSign, Inbox } from "lucide-react"
+import { DollarSign, Inbox, LayoutGrid } from "lucide-react"
 
 
 import {
@@ -42,6 +42,12 @@ const data = {
             title: "Pedidos",
             url: "/attendant/orders",
             icon: DollarSign,
+            isActive: false,
+        },
+        {
+            title: "Mesas",
+            url: "/attendant/tables",
+            icon: LayoutGrid,
             isActive: false,
         },
     ],

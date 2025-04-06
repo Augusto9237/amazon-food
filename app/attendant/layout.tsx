@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import {
     SidebarInset,
     SidebarProvider,
-    SidebarTrigger,
 } from "@/components/ui/sidebar"
 import "../globals.css";
 import { AuthProvider } from "@/providers/session-provider";
 import { AppSidebar2 } from "@/components/app-sidebar-2";
 import { Toaster } from "react-hot-toast";
 import { auth } from "@/auth";
-import { redirect } from "next/navigation";
-import { headers } from "next/headers";
+import { redirect, } from "next/navigation";
+import HeaderAttendant from "@/components/header-attedant";
 
 export const dynamic = "force-dynamic";
 
@@ -24,10 +23,6 @@ export default async function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    const headersPath = headers();
-    const fullUrl = (await headersPath).get("referer") || "";
-    const url = new URL(fullUrl);
-    const path = url.pathname
     const authsession = await auth();
     if (authsession?.user?.role !== 'attendant') return redirect('/login')
 
@@ -46,19 +41,7 @@ export default async function RootLayout({
                     >
                         <AppSidebar2 />
                         <SidebarInset>
-                            <header className="sticky top-0 flex shrink-0 items-center gap-2  bg-background p-4">
-                                <SidebarTrigger />
-                                <h1>
-                                    {
-                                        (path === "/attendant" && "Home") ||
-                                        (path === "/attendant/orders" && "Pedidos")
-                                    }
-                                </h1>
-
-                                <div className="flex-1 w-full flex justify-end">
-                                    <h1>Olá! {authsession?.user?.name}</h1>
-                                </div>
-                            </header>
+                            <HeaderAttendant />
                             {children}
                         </SidebarInset>
                     </SidebarProvider>
