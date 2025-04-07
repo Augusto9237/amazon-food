@@ -1,11 +1,12 @@
 import { auth } from "@/auth";
 import { OrdersAllListAttendant } from "@/components/orders-all-list-attendant";
 import { Spinner } from "@/components/spinner";
+import TotalOrdersAttendants from "@/components/total-orders-attendants";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-import { getOrders} from "@/lib/firebase/firestore";
+import { getOrders } from "@/lib/firebase/firestore";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
@@ -13,7 +14,7 @@ import { Suspense } from "react";
 
 export default async function Page() {
   const session = await auth();
-  const orders: DocumentData[] = await getOrders({ attendantId: session?.user?.email, limit: 12 });
+  const orders: DocumentData[] = await getOrders({ attendantId: session?.user?.id, limit: 12 });
 
   return (
     <Suspense fallback={
@@ -21,7 +22,7 @@ export default async function Page() {
     }>
       <main className="p-5 w-full max-md:max-w-[100vw] overflow-hidden">
         <Card className="p-5 space-y-4">
-          <div className="flex items-center p-0 gap-4">
+          <div className="flex items-center p-0 justify-between gap-4">
             <div className="flex w-full lg:max-w-screen-md relative">
               <Input placeholder="Pesquisar pedido" />
               <Button size="icon" className="absolute right-0">
@@ -29,9 +30,9 @@ export default async function Page() {
               </Button>
             </div>
 
-            {/* <SelectFilterOrder tables={tables} attendants={attendants} /> */}
+            <TotalOrdersAttendants initialOrders={serializeOrders(orders)}/>
           </div>
-          <OrdersAllListAttendant initialOrders={serializeOrders(orders)}/>
+          <OrdersAllListAttendant initialOrders={serializeOrders(orders)} />
         </Card>
       </main>
     </Suspense>

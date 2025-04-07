@@ -14,7 +14,8 @@ export default function HeaderAttendant() {
             <h1 className="font-semibold text-lg leading-none">
                 {
                     (path === "/attendant" && "Home") ||
-                    (path === "/attendant/orders" && "Pedidos")
+                    (path === "/attendant/orders" && "Pedidos") ||
+                    (path === "/attendant/tables" && "Mesas")
                 }
             </h1>
 

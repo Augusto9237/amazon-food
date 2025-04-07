@@ -29,6 +29,7 @@ import {
   Printer,
   SquareArrowOutUpRight,
   Trash2Icon,
+  UserRound,
 } from "lucide-react";
 import toast from "react-hot-toast";
 import { ModalOrderEdit } from "./modal-form-order-edit";
@@ -145,18 +146,6 @@ export function OrdersAllListAttendant({ initialOrders }: OrdersAllListProps) {
     setLoading(false);
   }, [session]);
 
-  // function getQueryFilters(filter: string | null, value: string | null) {
-  //   switch (filter) {
-  //     case 'table':
-  //       return { tableNumber: value };
-  //     case 'status':
-  //       return { statusOrder: value };
-  //     case 'attendant':
-  //       return { attendantId: value };
-  //     default:
-  //       return {};
-  //   }
-  // }
 
   async function handleDeleteOrder(order: DocumentData) {
     try {
@@ -203,7 +192,9 @@ export function OrdersAllListAttendant({ initialOrders }: OrdersAllListProps) {
                   <TableCell className="flex items-center gap-2">
                     <Avatar className="h-8 w-8">
                       <AvatarImage src={order.customerPhoto} />
-                      <AvatarFallback>{order.customerName}</AvatarFallback>
+                      <AvatarFallback>
+                        <UserRound />
+                      </AvatarFallback>
                     </Avatar>
                     {order.customerName}
                   </TableCell>

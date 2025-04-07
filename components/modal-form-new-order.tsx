@@ -21,6 +21,7 @@ import { getTablesSnapshot } from "@/lib/firebase/firestore";
 import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 import { ContextPdv } from "@/providers/context-pdv";
+import { useSession } from "next-auth/react";
 
 const formSchema = z.object({
     tableId: z.string().min(0, {
@@ -33,21 +34,32 @@ const formSchema = z.object({
 })
 
 export function ModalFormNewOrder() {
+    const { data: session } = useSession()
     const { setIsLoadingCart } = useContext(ContextPdv)
     const [isOpen, setIsOpen] = useState(false);
     const [tables, setTables] = useState<DocumentData[]>([]);
 
     useEffect(() => {
-        const unsubscribe = getTablesSnapshot((data: DocumentData[]) => {
-            setTables(data);
-        })
+        if (!session?.user?.id) return;
+
+        const setupTableSubscription = () => {
+            const filters = session?.user?.role === 'admin' 
+                ? {}
+                : { attendantId: session?.user?.id ?? '' };
+
+            return getTablesSnapshot((data: DocumentData[]) => {
+                setTables(data);
+            }, filters);
+        };
+
+        const unsubscribe = setupTableSubscription();
 
         return () => {
             if (unsubscribe) {
                 unsubscribe();
             }
         };
-    }, []);
+    }, [session?.user?.id, session?.user?.role]);
 
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
