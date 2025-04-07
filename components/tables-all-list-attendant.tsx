@@ -103,22 +103,29 @@ export function TablesAllListAttendant({
   const [loading, setLoading] = useState(false);
 
 
-  useEffect(() => {
-    setLoading(true);
+    useEffect(() => {
+      if (!session?.user?.id) return;
+      const setupTableSubscription = () => {
+        setLoading(true);
+        const filters = session?.user?.role === 'admin' 
+          ? {}
+          : { attendantId: session?.user?.id ?? '' };
 
-    if (session?.user?.id) {
-      getTablesSnapshot(
-        (data: DocumentData) => {
-          setTables(data.results);
+        return getTablesSnapshot((data: DocumentData[]) => {
+          setTables(data);
           setLoading(false);
-        },
-        {
-          attendantId: session.user.id,
+        }, filters);
+      };
+
+      const unsubscribe = setupTableSubscription();
+
+      return () => {
+        if (unsubscribe) {
+          unsubscribe();
+          setLoading(false);
         }
-      );
-    }
-    setLoading(false);
-  }, [session]);
+      };
+    }, [session?.user?.id, session?.user?.role]);
 
 
   async function handleUpdateTableStatus(
