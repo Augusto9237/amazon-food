@@ -11,7 +11,7 @@ export default function HeaderAttendant() {
     return (
         <header className="sticky top-0 flex shrink-0 items-center gap-2  bg-background p-4">
             <SidebarTrigger />
-            <h1 className="font-semibold text-lg leading-none">
+            <h1 className="font-semibold text-lg leading-none text-secondary-foreground">
                 {
                     (path === "/attendant" && "Home") ||
                     (path === "/attendant/orders" && "Pedidos") ||

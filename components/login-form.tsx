@@ -19,6 +19,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { z } from "zod"
 import { Spinner } from "./spinner"
 import { useRouter } from "next/navigation"
+import Image from "next/image"
 
 const formSchema = z.object({
   email: z.string().min(2, {
@@ -113,13 +114,8 @@ export function LoginForm() {
               </div>
             </Form>
           </FormComponent>
-          <div className="max-md:hidden flex bg-muted justify-center items-center">
-            <h1 className='text-xl font-semibold text-secondary-foreground gap-2'>
-              Amazon
-              <span className='font-bold text-primary'>
-                Food
-              </span>
-            </h1>
+          <div className="max-md:hidden flex  justify-center items-center">
+           <Image src="/logo-login.png" alt="Amazon Food" width={260} height={260} />
           </div>
         </CardContent>
       </Card>

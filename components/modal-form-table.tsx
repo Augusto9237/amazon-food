@@ -78,7 +78,7 @@ export function ModalFormTable() {
             <DialogTrigger asChild>
                 <Button>
                     <Plus />
-                    <div>
+                    <div className="flex items-center gap-2">
                         <span className="hidden md:inline-block">
                             Adicionar
                         </span>
