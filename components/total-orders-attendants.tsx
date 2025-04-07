@@ -40,7 +40,7 @@ export default function TotalOrdersAttendants({ initialOrders }: TotalOrdersAtte
                 loading && <Skeleton className="h-[18px] w-20" />
             }
             {!loading && (
-                <h1 className="text-lg font-bold text-center">
+                <h1 className="text-lg max-sm:text-sm max-md:text-base font-bold text-center text-nowrap">
                     Total: {formaterCurrency(Number(total))}
                 </h1>)
             }
