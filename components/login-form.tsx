@@ -66,12 +66,9 @@ export function LoginForm() {
     <div className="flex flex-col gap-6">
       <Card className="overflow-hidden">
         <CardContent className="grid md:grid-cols-2 p-5">
-          <h1 className='md:hidden text-2xl font-semibold text-secondary-foreground gap-2 mx-auto mb-5'>
-            Amazon
-            <span className='font-bold text-primary'>
-              Food
-            </span>
-          </h1>
+          <div className="md:hidden flex  justify-center items-center max-h-[80px] overflow-hidden">
+            <Image src="/logo-login.png" alt="Amazon Food" width={140} height={140} />
+          </div>
           <FormComponent {...form}>
             <Form action={formAction} className="md:p-8">
               <div className="flex flex-col gap-6">
@@ -115,7 +112,7 @@ export function LoginForm() {
             </Form>
           </FormComponent>
           <div className="max-md:hidden flex  justify-center items-center">
-           <Image src="/logo-login.png" alt="Amazon Food" width={260} height={260} />
+            <Image src="/logo-login.png" alt="Amazon Food" width={260} height={260} />
           </div>
         </CardContent>
       </Card>
