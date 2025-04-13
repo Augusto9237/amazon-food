@@ -15,6 +15,8 @@ import {
     FormLabel,
     FormMessage,
 } from "@/components/ui/form"
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+
 import { Input } from "@/components/ui/input"
 import { useContext, useEffect, useState } from "react";
 import { getTablesSnapshot } from "@/lib/firebase/firestore";
@@ -22,6 +24,7 @@ import toast from "react-hot-toast";
 import { DocumentData } from "firebase-admin/firestore";
 import { ContextPdv } from "@/providers/context-pdv";
 import { useSession } from "next-auth/react";
+import clsx from "clsx";
 
 const formSchema = z.object({
     tableId: z.string().min(0, {
@@ -43,7 +46,7 @@ export function ModalFormNewOrder() {
         if (!session?.user?.id) return;
 
         const setupTableSubscription = () => {
-            const filters = session?.user?.role === 'admin' 
+            const filters = session?.user?.role === 'admin'
                 ? {}
                 : { attendantId: session?.user?.id ?? '' };
 
@@ -111,22 +114,20 @@ export function ModalFormNewOrder() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Mesa</FormLabel>
-                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                        <FormControl>
-                                            <SelectTrigger>
-                                                <SelectValue placeholder="Selecione uma mesa" />
-                                            </SelectTrigger>
-                                        </FormControl>
-                                        <SelectContent>
-                                            {tables.map((table) => (
-                                                <SelectItem key={table.id} value={table.id}>
-                                                    <div className="flex gap-2 items-center">
-                                                        {table.number}
-                                                    </div>
-                                                </SelectItem>
-                                            ))}
-                                        </SelectContent>
-                                    </Select>
+                                    <RadioGroup
+                                        onValueChange={field.onChange}
+                                        defaultValue={field.value}
+                                        className="grid grid-cols-6 sm:grid-cols-8"
+                                    >
+                                        {tables.map((table) => (
+                                            <FormItem className="relative w-12 h-12 text-center flex justify-center" key={table.id}>
+                                                <FormControl>
+                                                    <RadioGroupItem value={table.id} />
+                                                </FormControl>
+                                                <p className={clsx("absolute  top-1 font-semibold mx-auto text-center", table.id === field.value && "text-background", table.id !== field.value && "text-primary")}>{table.number}</p>
+                                            </FormItem>
+                                        ))}
+                                    </RadioGroup>
                                     <FormMessage />
                                 </FormItem>
                             )}
@@ -165,6 +166,6 @@ export function ModalFormNewOrder() {
                 </Form>
 
             </DialogContent>
-        </Dialog>
+        </Dialog >
     )
 }
