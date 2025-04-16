@@ -114,20 +114,18 @@ export function ModalFormNewOrder() {
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>Mesa</FormLabel>
-                                    <RadioGroup
-                                        onValueChange={field.onChange}
-                                        defaultValue={field.value}
-                                        className="grid grid-cols-6 sm:grid-cols-8"
-                                    >
+                                    <div className="grid grid-cols-5 sm:grid-cols-6 gap-2">
                                         {tables.map((table) => (
-                                            <FormItem className="relative w-12 h-12 text-center flex justify-center" key={table.id}>
-                                                <FormControl>
-                                                    <RadioGroupItem value={table.id} />
-                                                </FormControl>
-                                                <p className={clsx("absolute  top-1 font-semibold mx-auto text-center", table.id === field.value && "text-background", table.id !== field.value && "text-primary")}>{table.number}</p>
-                                            </FormItem>
+                                            <Button
+                                                variant={field.value === table.id ? 'default' : 'secondary'}
+                                                size="lg"
+                                                type="button"
+                                                key={table.id}
+                                                onClick={() => field.onChange(table.id)}
+                                            >{table.number}
+                                            </Button>
                                         ))}
-                                    </RadioGroup>
+                                    </div>
                                     <FormMessage />
                                 </FormItem>
                             )}
