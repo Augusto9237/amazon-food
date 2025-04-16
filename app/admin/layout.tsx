@@ -29,7 +29,7 @@ export default async function RootLayout({
           <Toaster position="top-right" />
           <SidebarProvider>
             <AppSidebar />
-            <SidebarInset>
+            <SidebarInset className="relative pt-[60px]">
               <HeaderAdmin />
               {children}
             </SidebarInset>
