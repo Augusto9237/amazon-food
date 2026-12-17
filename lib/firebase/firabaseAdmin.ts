@@ -1,3 +1,5 @@
+import "server-only";
+
 // utils/firebaseAdmin.js
 import admin from 'firebase-admin';
 
