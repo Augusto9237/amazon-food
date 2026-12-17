@@ -1,5 +1,5 @@
 import { ProductItem } from '@/components/product-item'
-import { getCategory, getProducts } from '@/lib/firebase/firestore';
+import { getCategory, getProducts } from '@/lib/firebase/firestore-admin';
 
 interface Category {
     id: string;
