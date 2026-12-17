@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { getOrders, getTables } from "@/lib/firebase/firestore-admin";
 import { getAllUsers } from "@/lib/firebase/users";
-import { DocumentData } from "firebase/firestore";
+import type { DocumentData } from "firebase/firestore";
 import { ChevronRight, TrendingUp, Users } from "lucide-react";
 import Link from "next/link";
 
