@@ -2,7 +2,7 @@ import { ButtonAddcart } from "@/components/button-addcart";
 import { ButtonBack } from "@/components/button-back";
 import ButtonFavorite from "@/components/button-favorite";
 import { ProductItem } from "@/components/product-item";
-import { getProductById, getProducts } from "@/lib/firebase/firestore";
+import { getProductById, getProducts } from "@/lib/firebase/firestore-admin";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
