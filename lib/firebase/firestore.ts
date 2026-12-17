@@ -513,7 +513,7 @@ export function getOrdersSnapshot(cb: (data: { results: DocumentData[]; changes:
 
 export async function updateOrder(orderId: string, updatedFields: DocumentData) {
   const db = firedb;
-  // Validate input parameters
+
   if (!orderId) {
     throw new Error("orderId is required");
   }
@@ -522,20 +522,13 @@ export async function updateOrder(orderId: string, updatedFields: DocumentData) 
   }
 
   try {
-    // Get a reference to the document using the orderId
-    const orderRef = doc(db, "orders", orderId);
-
-    // Check if the document exists
-    const docSnap = await getDoc(orderRef);
-    if (!docSnap.exists()) {
-      throw new Error(`Order with id ${orderId} does not exist`);
-    }
-
-    // Update only the fields that were passed in the `updatedFields` object
-    await updateDoc(orderRef, updatedFields);
-    console.log(`Pedido atualizado com sucesso!`);
+    // updateDoc validates the document directly; an extra getDoc request is
+    // unnecessary and can fail when the browser is temporarily offline.
+    await updateDoc(doc(db, "orders", orderId), updatedFields);
+    console.log("Pedido atualizado com sucesso!");
   } catch (error) {
     console.error("Erro ao atualizar pedido: ", error);
+    throw error;
   }
 }
 
