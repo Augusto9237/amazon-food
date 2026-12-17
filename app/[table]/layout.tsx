@@ -23,9 +23,7 @@ export default async function RootLayout({
   params: Promise<{ table: string }>;
 }>) {
   const { table } = await params;
-  const tableData = await getTable(table)
-  const attendant = tableData?.attendantId ? await getUser(tableData.attendantId) : null;
-  const initialTableData = tableData ? { ...tableData, attendant: attendant?.name ?? null } : null;
+  const tableData = await getTable(table);
   if (!tableData) {
     return (
       <html lang="pt-br">
@@ -44,6 +42,14 @@ export default async function RootLayout({
       </html>
     );
   } else {
+    const attendant = tableData.attendantId
+      ? await getUser(tableData.attendantId)
+      : null;
+    const initialTableData = {
+      ...tableData,
+      attendant: attendant?.name ?? null,
+    };
+
     return (
       <html lang="pt-br">
         <body
