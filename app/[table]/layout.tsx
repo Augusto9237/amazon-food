@@ -5,7 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
-import { getTable } from "@/lib/firebase/firestore";
+import { getTable } from "@/lib/firebase/firestore-admin";
 import { AuthProvider } from "@/providers/session-provider";
 
 export const dynamic = "force-dynamic";
