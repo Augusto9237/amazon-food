@@ -1,6 +1,6 @@
 'use server'
-import { createOrder } from "@/lib/firebase/firestore";
-import { DocumentData } from "firebase/firestore";
+import { createOrder } from "@/lib/firebase/firestore-admin";
+import type { DocumentData } from "firebase-admin/firestore";
 import { revalidatePath } from "next/cache";
 
 export async function addOrder(data: DocumentData) {
