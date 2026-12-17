@@ -12,7 +12,7 @@ import { Search } from "lucide-react";
 import { Suspense } from "react";
 
 export default async function Page() {
-  const orders: DocumentData[] = await getOrders({ limit: 12 });
+  const orders: DocumentData[] = await getOrders({}, 12);
   const tables: DocumentData[] = await getTables();
   const attendants: DocumentData[] = await getUsers({ role: "attendant" });
 
