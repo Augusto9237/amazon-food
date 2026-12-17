@@ -14,7 +14,7 @@ import { Suspense } from "react";
 
 export default async function Page() {
   const session = await auth();
-  const orders: DocumentData[] = await getOrders({ attendantId: session?.user?.id, limit: 12 });
+  const orders: DocumentData[] = await getOrders({ attendantId: session?.user?.id }, 12);
 
   return (
     <Suspense fallback={
