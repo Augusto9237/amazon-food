@@ -3,7 +3,7 @@ import { ProductsAllList } from "@/components/products-all-list";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getProducts } from "@/lib/firebase/firestore";
+import { getProducts } from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 
 export default async function page() {
