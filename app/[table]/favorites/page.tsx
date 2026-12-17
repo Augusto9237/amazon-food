@@ -1,5 +1,5 @@
 import { ProductItem } from "@/components/product-item";
-import { getFavorites } from "@/lib/firebase/firestore";
+import { getFavorites } from "@/lib/firebase/firestore-admin";
 import { DocumentData} from "firebase/firestore";
 import { cookies } from "next/headers";
 
