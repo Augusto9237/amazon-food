@@ -1,5 +1,5 @@
 import { ProductItem } from '@/components/product-item'
-import { getProducts } from '@/lib/firebase/firestore';
+import { getProducts } from '@/lib/firebase/firestore-admin';
 
 export default async function Page({
     params,
