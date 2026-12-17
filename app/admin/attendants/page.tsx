@@ -3,7 +3,7 @@ import { ModalFormAttendants } from "@/components/modal-form-attendants";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getUsers } from "@/lib/firebase/firestore";
+import { getUsers } from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 
 export default async function Page(){
