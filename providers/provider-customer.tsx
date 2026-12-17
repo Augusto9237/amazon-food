@@ -40,23 +40,40 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
     const { data: session } = useSession()
 
     useEffect(() => {
+        const customerEmail = session?.user?.email;
+        if (!customerEmail) return;
+
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
-            if (data.changes[0]?.type === "modified") {
+            const modifiedOrder = data.changes.find(
+                (change: DocumentData) => change.type === "modified"
+            );
 
-                setToastNotifications({
-                    title: `Pedido Nº ${data.changes[0].doc.numberOrder} teve seu status alterado`,
-                    description: `O pedido está ${data.changes[0].doc.status === 'onHold' && 'Em espera' || data.changes[0].doc.status === 'inPreparation' && 'Em preparação' || data.changes[0].doc.status === 'ready' && 'Pronto' || data.changes[0].doc.status === 'paid' && 'Pago' || data.changes[0].doc.status === 'finished' && 'Finalizado'}`,
-                    variant: `${data.changes[0].doc.status === 'onHold' && "default" || data.changes[0].doc.status === 'inPreparation' && "sent" || data.changes[0].doc.status === 'ready' && 'success' || data.changes[0].doc.status === 'paid' && 'finished' || 'default'}`
-                })
-            }
-        }, { email: session?.user?.email });
+            if (!modifiedOrder) return;
 
-        return () => {
-            if (unsubscribe) {
-                unsubscribe();
-            }
-        };
-    }, []);
+            const statusLabels: Record<string, string> = {
+                onHold: "Em espera",
+                inPreparation: "Em preparação",
+                ready: "Pronto",
+                paid: "Pago",
+                finished: "Finalizado",
+            };
+            const statusVariants: Record<string, ToastNotificationsProps["variant"]> = {
+                onHold: "default",
+                inPreparation: "sent",
+                ready: "success",
+                paid: "finished",
+                finished: "default",
+            };
+
+            setToastNotifications({
+                title: `Pedido Nº ${modifiedOrder.doc.numberOrder} teve seu status alterado`,
+                description: `O pedido está ${statusLabels[modifiedOrder.doc.status] ?? modifiedOrder.doc.status}`,
+                variant: statusVariants[modifiedOrder.doc.status] ?? "default",
+            });
+        }, { email: customerEmail });
+
+        return () => unsubscribe?.();
+    }, [session?.user?.email]);
 
 
     useEffect(() => {
