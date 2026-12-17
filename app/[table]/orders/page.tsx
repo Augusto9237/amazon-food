@@ -1,7 +1,7 @@
 
 import { auth } from "@/auth";
 import { OrderList } from "@/components/orders-list";
-import { getOrders } from "@/lib/firebase/firestore";
+import { getOrders } from "@/lib/firebase/firestore-admin";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData} from "firebase/firestore";
 import { redirect } from 'next/navigation'
