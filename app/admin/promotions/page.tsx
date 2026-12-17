@@ -3,7 +3,7 @@ import { ModalFormBanner } from "@/components/modal-form-banner";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getBanners } from "@/lib/firebase/firestore";
+import { getBanners } from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 
 export default async function page() {
