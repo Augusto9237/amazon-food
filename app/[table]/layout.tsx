@@ -5,7 +5,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { ProviderCostumer } from "@/providers/provider-customer";
 import { Toaster } from "@/components/ui/toaster";
-import { getTable } from "@/lib/firebase/firestore-admin";
+import { getTable, getUser } from "@/lib/firebase/firestore-admin";
 import { AuthProvider } from "@/providers/session-provider";
 
 export const dynamic = "force-dynamic";
@@ -24,6 +24,8 @@ export default async function RootLayout({
 }>) {
   const { table } = await params;
   const tableData = await getTable(table)
+  const attendant = tableData?.attendantId ? await getUser(tableData.attendantId) : null;
+  const initialTableData = tableData ? { ...tableData, attendant: attendant?.name ?? null } : null;
   if (!tableData) {
     return (
       <html lang="pt-br">
@@ -48,7 +50,7 @@ export default async function RootLayout({
           className={` antialiased`}
         >
           <AuthProvider>
-            <ProviderCostumer table={tableData}>
+            <ProviderCostumer table={initialTableData}>
               <Header />
               <Container>
                 {children}
