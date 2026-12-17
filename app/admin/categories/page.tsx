@@ -3,7 +3,7 @@ import { ModalFormCategory } from "@/components/modal-form-category";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getCategories } from "@/lib/firebase/firestore";
+import { getCategories } from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 
 export default async function page() {
