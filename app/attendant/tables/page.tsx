@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getTables} from "@/lib/firebase/firestore";
+import { getTables} from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 import { auth } from "@/auth";
 import { TablesAllListAttendant } from "@/components/tables-all-list-attendant";
