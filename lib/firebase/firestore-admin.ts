@@ -239,6 +239,9 @@ export async function getUserByEmail(email: string) {
 }
 
 export async function getFavorites(filters: QueryFilters = {}) {
+  // Never return every customer's favorites when the session/email is missing.
+  if (!filters.email) return [];
+
   const db = getDb();
   const snapshot = await applyQueryFilters(
     db.collection("favorites"),
