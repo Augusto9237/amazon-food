@@ -4,7 +4,7 @@ import { InputSearch } from "@/components/input-search";
 import { ProductsListPDV } from "@/components/products-list-pdv";
 import { Spinner } from "@/components/spinner";
 import { Separator } from "@/components/ui/separator";
-import { getCategories, getProducts } from "@/lib/firebase/firestore";
+import { getCategories, getProducts } from "@/lib/firebase/firestore-admin";
 import { Suspense } from "react";
 
 
