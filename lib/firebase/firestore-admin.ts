@@ -5,7 +5,7 @@ import {
   type DocumentData,
   type Firestore,
   type Query,
-  type QueryDocumentSnapshot,
+  type DocumentSnapshot,
 } from "firebase-admin/firestore";
 import { getFirebaseAdmin } from "./firabaseAdmin";
 
@@ -116,7 +116,7 @@ function toPlainValue(value: unknown): unknown {
 }
 
 function mapDocument(
-  snapshot: QueryDocumentSnapshot<DocumentData>
+  snapshot: DocumentSnapshot<DocumentData>
 ): DocumentData {
   return {
     id: snapshot.id,
