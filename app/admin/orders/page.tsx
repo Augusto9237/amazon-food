@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 
-import { getOrders, getTables, getUsers } from "@/lib/firebase/firestore";
+import { getOrders, getTables, getUsers } from "@/lib/firebase/firestore-admin";
 import { serializeOrders } from "@/utils/serialize-orders";
 import { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
