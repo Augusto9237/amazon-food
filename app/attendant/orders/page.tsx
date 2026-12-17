@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 
 import { getOrders } from "@/lib/firebase/firestore-admin";
 import { serializeOrders } from "@/utils/serialize-orders";
-import { DocumentData } from "firebase/firestore";
+import type { DocumentData } from "firebase/firestore";
 import { Search } from "lucide-react";
 import { Suspense } from "react";
 
