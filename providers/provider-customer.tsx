@@ -2,7 +2,7 @@
 "use client";
 import { ReactNode, useEffect, useState } from "react";
 import { ContextCostumer } from "./context-customers";
-import { getOrdersSnapshot, getUser } from "@/lib/firebase/firestore";
+import { getOrdersSnapshot } from "@/lib/firebase/firestore";
 import { DocumentData } from "firebase/firestore";
 import { useSession } from "next-auth/react";
 
@@ -38,15 +38,6 @@ export const ProviderCostumer = ({ table, children }: GlobalsProps) => {
     const [isLoadingCart, setIsLoadingCart] = useState(true);
     const [toastNotifications, setToastNotifications] = useState<ToastNotificationsProps>({ title: '', description: '', variant: "default" });
     const { data: session } = useSession()
-
-    useEffect(() => {
-        if (table) {
-            (async () => {
-                const user: DocumentData = await getUser(table.attendantId);
-                setTableData({ ...table, attendant: user.name });
-            })();
-        }
-    }, [table]);
 
     useEffect(() => {
         const unsubscribe = getOrdersSnapshot((data: DocumentData) => {
