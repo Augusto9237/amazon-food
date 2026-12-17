@@ -1,6 +1,6 @@
 import { ProductItem } from "@/components/product-item";
 import { getFavorites } from "@/lib/firebase/firestore-admin";
-import { DocumentData} from "firebase/firestore";
+import type { DocumentData } from "firebase/firestore";
 import { cookies } from "next/headers";
 
 export default async function Page() {
