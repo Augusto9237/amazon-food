@@ -5,6 +5,7 @@ import {
   type DocumentData,
   type Firestore,
   type Query,
+  type QueryDocumentSnapshot,
 } from "firebase-admin/firestore";
 import { getFirebaseAdmin } from "./firabaseAdmin";
 
@@ -115,7 +116,7 @@ function toPlainValue(value: unknown): unknown {
 }
 
 function mapDocument(
-  snapshot: FirebaseFirestore.QueryDocumentSnapshot<DocumentData>
+  snapshot: QueryDocumentSnapshot<DocumentData>
 ): DocumentData {
   return {
     id: snapshot.id,
@@ -205,6 +206,15 @@ export async function getUsers(filters: QueryFilters = {}) {
   ).get();
 
   return snapshot.docs.map(mapDocument);
+}
+
+
+export async function getUser(userId: string) {
+  if (!userId) return null;
+
+  const snapshot = await getDb().collection("users").doc(userId).get();
+
+  return snapshot.exists ? mapDocument(snapshot) : null;
 }
 
 export async function getUserByEmail(email: string) {
