@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { getOrders, getTables } from "@/lib/firebase/firestore";
+import { getOrders, getTables } from "@/lib/firebase/firestore-admin";
 import { getAllUsers } from "@/lib/firebase/users";
 import { DocumentData } from "firebase/firestore";
 import { ChevronRight, TrendingUp, Users } from "lucide-react";
