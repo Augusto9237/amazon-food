@@ -4,7 +4,7 @@ import { TablesAllList } from "@/components/tables-all-list";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { getTables, getUsers } from "@/lib/firebase/firestore";
+import { getTables, getUsers } from "@/lib/firebase/firestore-admin";
 import { Search } from "lucide-react";
 
 export default async function page() {
