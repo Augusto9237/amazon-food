@@ -2,8 +2,7 @@ import { CarouselPromo } from "@/components/carousel-promo";
 import { CategoryItem } from "@/components/category-item";
 import { InputSearch } from "@/components/input-search";
 import { ProductItem } from "@/components/product-item";
-import { getBanners, getCategories, getProducts, getTable } from "@/lib/firebase/firestore";
-import { DocumentData, getFirestore } from "firebase/firestore";
+import { getBanners, getCategories, getProducts } from "@/lib/firebase/firestore-admin";
 import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 
@@ -12,10 +11,12 @@ export default async function Page({
 }: {
   params: Promise<{ table: string }>
 }) {
-  const table = (await getTable((await params).table)) as DocumentData;
-  const categories = await getCategories(getFirestore());
-  const products = await getProducts(getFirestore());
-  const banners = await getBanners(getFirestore());
+  const table = { id: (await params).table };
+  const [categories, products, banners] = await Promise.all([
+    getCategories(),
+    getProducts(),
+    getBanners(),
+  ]);
 
 
   return (
